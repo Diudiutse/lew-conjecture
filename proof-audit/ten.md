@@ -1,0 +1,41 @@
+# Rank ten
+
+## SC1 Largest compression eigenvalue
+
+Write $P=VV^*$ and let $H=V_A^*V_A$ be the smaller-trace compression with trace $x$ and top value $d$. The other compression is $I-H$, so the crossing square satisfies $\Phi=\operatorname{tr}(H-H^2)\le x-d^2-(x-d)^2/(k-1)$. For $d\le y\le1,y>0$ the positive contraction $P_A/y$ has trace $x/y$. Interpolating proper-subfamily prefixes with $\beta(j)=C_j=\binom j2$ and linear segments bounds this side's contribution by $y(|A|+\beta(x/y))$. Use $y=1$ opposite. For $p\le|A|$, put $B=C_k-\beta(k-x)$. Twice the crossing contribution strictly exceeds $B+p(1-y)-y\beta(x/y)$. At $x=0$ there is no crossing, contradicting this for $y<1$. Take $y=\max(d,x/l)$ for $x\le l$ to get $B+p-(p+C_l)x/l$ or $B+p-jx-(p-C_{j+1})d$, the latter for $j\le x/d\le j+1$, $j<l$.
+
+## SC2 Layer quadratic form
+
+Write $H_i$ for layer compressions, $w_i$ for their traces, $x_i$ for tail traces from $i$ and $\phi_i=\operatorname{tr}(H_{i-1}H_i)$. Since $\sum H_i=I$,
+$$\sum w_i z_i^2-\|\sum(-1)^iz_iH_i\|_F^2=\sum_{i<j}\mathrm{tr}(H_i H_j)(z_i-(-1)^{j-i}z_j)^2.$$
+Keep only adjacent terms. Work backward fixing $z_{i-1}$ and allowing successive ratios $\rho\in\{0,1/2,1,2\}$. The optimal sum of adjacent terms less subsequent trace terms is $(R_i-x_i)z_{i-1}^2$ since fixing $z_i$ gives $\phi_i(z_{i-1}+z_i)^2+(R_{i+1}-x_i)z_i^2$. Start the recurrence at zero and maximize $(1-\rho^2)x_i+(1+\rho)^2\phi_i+\rho^2R_{i+1}$. Set previous entries zero and $z_i=1$ to get $R_{i+1}+\phi_i\le x_i$. Taking ratio zero and using only the preceding and subsequent layers gives $x_i+\phi_i\le R_i\le x_i+w_{i-1}\le k$. For intermediate cuts merge end layers beyond the range. Edges still cross only adjacent layers. Use merged $\phi$ or the smaller original adjacent block square when checking individual layer capacity.
+
+## SC3 Single-cut table
+
+Set $Q=32,K=kQ$. Use closed unit cells indexed by tail trace $u$, smaller trace $z=\min(u,K-u-1)$ and largest compression eigenvalue $v$. Let $s$ be a size floor on the smaller-trace side and $l$ largest with $C_l\le s$. In SC1 substitute $v+1$ for $Qd$ since its coefficient is nonpositive. Minimize over both formulas and the additional $j=0$ to get concave $U$, then maximize with interpolation $P_0$ of DV1. For $X=Qx\ge Q$, replacing $v+1$ by $Q$ and using $\beta$ as the maximum of affine continuations yields $U\ge P_0$ for each $j$. The first expression is $j=l-1$ with $X/l$ replacing $v+1$. For $X\le Q$, if $v+1\le X$ use $X$ and $C_{j+1}\ge j$ to obtain the same bound. Otherwise $j=0$ gives $U\le P_0$. All dividing points are integers, so take the endpoint minimum in each cell. If $z+1>Ql$ use only $P_0$.
+
+Let $f$ be the resulting integer floor. Complete the square in SC1 with $d\ge x/k$, relaxing by the upper $x$ and lower $d$ endpoints, to get $k(k-1)Q^2\Phi\le D=(k-1)(z+1)(K-z-1)-(kv-z-1)_+^2$. Thus $4eD>k(k-1)f^2$. The squared projection crossing from a layer of $b$ faces is at most $b/4$, requiring $f^2<beQ^2$. For each $v$ the cell routine sorts by minimum edge count and keeps strict decreases in $f^2$. At given $e$ take the last admissible entry and set $F=\lfloor4f^2/(eQ)\rfloor\le16Q\phi$.
+
+## SC4 Recursion certificate
+
+At each $u$ transfer selects the side according to whether the tail exceeds half and rounds the size floor down to 1–21, 30 or 45. For incoming $I\le QR_{i+1}$ SC2 requires $I\le u+1-\lceil F/16\rceil$ and $F\le16(K-u)$. Scaling by $16Q$ gives constant terms $16u+F,12u+\lfloor9F/4\rfloor,4F,9F-48(u+1)$ with slopes 0, 4, 16, 64. Take suffix minima according to maximum input, then the largest resulting bound divided by sixteen and rounded down. This is nondecreasing in the input. Use sentinel 321 and key digits $b<150,s<50,e<22000$. At most 146 faces, weight sum at most 10731 and integer products below $2^{42}$ suffice.
+
+The grow routine builds outward from the deep side with NX6 dominance. Use NX5 for the first two cuts and first layer at least 41 for $b=r$. Screening by ordinary edge products is valid since larger edge caps cannot increase $f$ or $F$ and only relax the recursion. After a real square root estimates an integer root, check that the next integer is impossible. Verify the omission floor $T$ separately by LL1. The file schur10.json gives the targets. The programs schur10.py and schur10.js exclude $n$ from $T$ to one below each target. Distance mode keeps only $D-1$ intermediate layers, targets layer count, requires at least ten faces beyond each end and checks totals 1–146. Connectivity excludes empty remainder. The log logs/schur10.json covers all $b$ in dimensions 16–30 and gives floors 1, 17, 23, 34, 47, 62, 78, 95, 113, 132, 147 for distances 2–12.
+
+## TK1 Initialization and fourth moment
+
+D15, K9 and JE7 give $16\le r\le93$. Adapt NX1 to ten terms with threshold 31. CI5 and H8 give first degree at least eleven and tenth at most 119. FSZ2 gives $20p>m+125$. In FSZ1 take $H=\min(U+2,\lceil2m/9\rceil)$ and use $200f((m+35)/10)$ and $4A$. For $U\le30$ take $L(b)$ as the minimum of column $b+r-R$ over corresponding SC4 rows $r$. First degree is at most $m-L(R)$. Modify NX3 using $(1+8u)^2-36u(1-u)=(1-10u)^2$, giving at least ten neighbors. Since $X$ and neighbors retain $r+1-s$ vertices, nonneighbor deficit is at least $2L(\max(0,R+1-s))$. With $H=U+2$, sharpen uses NX4 for each $v$, first minimizing row cost for fixed neighbor count and then taking $4J$ for each $c$ to check
+$$10(200f)^2+10000m(4J-4c^2-(32+16v)(m-1))\ge0.$$
+Step by four in $v$ from $\max(0,8p-4U+8)$ through $8p$ and $c$ from $2p$ through $4p$, requiring $B,K>0$.
+
+## TK2 Removing small components
+
+There are $c=h-a$ components, with total internal intersection loss at most $d$. Put $b=R-d$. SV5 gives $n\ge b-2(c-1)$. Delete components with fewer than ten assigned faces. The first clique remains. If $q$ components remain the exterior size is at most $n+9(c-q)$. For $q=1$ use floor $L(b)$. For $q>1$ join groups at distances below $t$ as in NX7, giving floor $\min(L(b-(q-1)t),G_t)$ with $G_t$ the greater of MC1 and SC4. Maximize all constraints for each $q$, subtract $9(c-q)$ and minimize across $q$. When all cliques have size at least ten fix $q=c$. By LL2 if $n<43-2h$, at most $2a$ floors reach ten. Omit the table for $U>30$.
+
+## TK3 Retaining intersection points
+
+Set $d=a-g$. A new ridge $S$ merges $q=w-a$ old components with intersections $C_i$. Total loss increases by at most $\sum(|S-C_i|-r+|C_i|)=\sum|C_i-S|\le q$. If one $C_i\subseteq S$, increase $g$ by one. Otherwise each participating component has a unique outside vertex $y_i$ and ridges adjacent to $S$ have form $S-x+y_i$. The $x$ are distinct within groups. Equal $x$ across groups would make the ridges adjacent, so all are distinct. At most $q$ old extensions occur. For each new face $S+z$ with $z$ distinct from the $y_i$, contacts on related ridges can only delete $z$ or the corresponding $x$. Positive triangles across groups must delete the same point, thus only $z$. In NX7 replace $J$ by $j+\binom u2$ and cap $u$ by $q$. Use the two alternatives only for $R\le18,h\ge2,w>a$, updating TK2 with actual $g$ in both. Ancestors and batch bounds still take $g=0$.
+
+## K10 Full recomputation
+
+In ten.py use SX2 percentages 21, 366, 378, 403, 410, 431, 440, 464, 477, 476, 493 for residual caps 308, 298, 288, 277, 266, 254, 242, 229, 216, 203, 189. The ten.js program adapts NX2 and NX8 to ten terms, retaining ancestors and TK3's $g$. Clique eleven allows only increment deductions. A new comparison with zero remainder raises an error. Each cap covers maximum residual degrees at most $p$, allowing early stopping. Reselect for $h<10,p\le30$. Combined recursion requires $h\le10,p\le30,c\le4$, so initially fewer than ten cliques occurred. Also apply EIT1 for $R\ge55$. Key bounds $h,a\le11,p\le119,c\le18$ use bases 12, 120, 19, 12. TK2 keys use component count at most eleven. Unit 25200 and ten-term total at most 1543 give equal-tail cubic numerator below $10^{14}$. Each of at most eleven deductions is at most $119^3+6(10\binom{119}2+100\cdot119)$. Check linear combinations and square numerators separately for safe integers. The last TK1 step uses BigInt or integer checks as in NX2. All ranges 72–93, 55–71, 41–54, 35–40, 30–34, 26–29, 22–25, 20–21, 19, 18, 17, 16 pass in logs/ten.json.

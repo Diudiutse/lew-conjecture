@@ -1,0 +1,7 @@
+{
+  "file": "incidence.py",
+  "sha256": "c46e7b251b918ee7e5585e7f307187fa62536549b21f0e03f778585855cfccde",
+  "exit": 0,
+  "seconds": 46.44,
+  "stdout": "[7, 8, 9]\r\n7 11\r\n8 42\r\n9 356\r\n"
+}

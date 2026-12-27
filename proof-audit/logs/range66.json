@@ -1,0 +1,7 @@
+{
+  "file": "range66.py",
+  "sha256": "0f6052e657cf4614adc762bd8c018a78f47b8672d1ac6444a7694a60a62b4dd7",
+  "exit": 0,
+  "seconds": 30.93,
+  "stdout": "126\r\nCounter({'full': 24536, 'medium': 17325, 'small': 1189, 'water': 1048, 'refined': 227})\r\n"
+}

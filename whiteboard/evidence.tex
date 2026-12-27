@@ -1,0 +1,3091 @@
+\clearpage\section{The spectral reduction and the rank cutoff}
+The following proof notes condense the arguments by their original identifiers. Each entry records a local estimate or a step in the case split. Letters in the displayed calculations are local to the indicated argument. In particular, $p$ often denotes a ridge degree, whereas in the link calculation in Section~3 it denotes $r+k-2$. A ridge clique consists of faces containing a fixed ridge. A negative clique consists of faces in one set of size $d+1$. Distance between equal-sized sets is the number of exchanges needed to pass from one to the other.
+  
+The input lists refer to preceding steps. File names lead to the certificate index. The full case calculations and the exact inputs to each program are identified by these same keys in the English proof ledger and certificate table. The graph estimate is an external theorem.
+\evidence{G1}{Positive spectra}
+The maps $D$ and $\mu^{-1}D^{\mathsf T}$ identify the two positive eigenspaces at $\mu$. Keep only the positive shifted terms as in Lemma~\ref{translation}.
+
+\evidence{G2}{Coning}
+\refs{Inputs: \nd{G1}}
+The added identity block increases both the Gram matrix and its scalar shift by $I$. See \eqref{cone}.
+
+\evidence{G3}{First failure}
+\refs{Inputs: \nd{G1}, \nd{G2}}
+Minimize rank before family size. Equation~\eqref{first} gives the lower gap. The direct-sum argument in Section~2 gives connectivity.
+
+\evidence{G4}{Maximum excess}
+\refs{Inputs: \nd{G1}, \nd{G2}}
+Minimize size first. The two one-sided differences in \eqref{peak} apply only to this choice.
+
+\evidence{Sign}{Signed triangles}
+\refs{Inputs: \nd{G1}}
+In the exchange array, rows give positive triangles and columns negative triangles. Two exchanges allow only four intermediate cells.
+
+\evidence{Inv1}{Local resolvent}
+\refs{Inputs: \nd{Sign}}
+The first zero of a row variable would force the sum of column variables to be at least $t$, although \eqref{biglambda} bounds it strictly below $t$.
+
+\evidence{Inv2}{Four-cell cancellation}
+\refs{Inputs: \nd{Inv1}}
+The alternating sum of a row potential minus a column potential vanishes on a rectangle. Three occupied cells cost at most the missing term. See Lemma~\ref{inv}.
+
+\evidence{PC1}{Fourth moment}
+\refs{Inputs: \nd{Inv2}, \nd{Sign}}
+Write $M=N-I$, $x$ for the ordered edge count and $U,V,I$ for the totals over ordered nonedges of common neighbors, squared signed two-step sums and edges among common neighbors. Sum over both signs of cliques of size $s$, with $r(s)=s(s-2)_+$. The diagonal degree squares and like-sign extensions contribute $r(s)^2+r(s)$ per clique. Opposite extensions subtract $2I$.
+\[\operatorname{tr}M^4=x+U+V-2I+\sum_s(r(s)^2+r(s)).\]
+
+\evidence{PC2}{Clique residuals}
+\refs{Inputs: \nd{PC1}\quad Checks: \hyperlink{cpivcover}{\texttt{pivcover.py}}}
+Scale signed clique indicators by $\sqrt{(s-2)_+}$ to form the positive clique matrix $B$. Let $p_i$ be the ridge degrees in decreasing order, $t_i=(p_i-1)_+$, and $(\lambda_a,u_a)$ the positive eigenpairs of $M$ with orthonormal eigenvectors. For $F=M_+^2-BB^{\mathsf T}$, double contacts cancel. The terminal difference element allows at most two single contacts per ordered nonedge. Expand the two squared errors for $M$ and $-M$ and check the sixteen four-cell supports, with $L=m(m-1)$.
+\[R=\sum_{a,i}(\lambda_a-t_i)^2|u_a^\top B_i|^2.\]
+\[\|F\|_F^2+2R\le x+3U+V-2I\le x+10(L-x).\]
+
+\evidence{PC3}{Integrating two thresholds}
+\refs{Inputs: \nd{PC2}\quad Checks: \hyperlink{cpivcover}{\texttt{pivcover.py}}}
+Compress to the excess dimension given by the difference of the threshold counts. Integrating twice over the triangle recovers the squared positive part. Use $e^3/12$ up to one and the Bernstein bound $7/80$ thereafter. The coefficient is $2(1-14/80)+70/80=101/40$.
+\[\sigma^4\int_0^{\min(1,e)}(\sqrt{1+e-u}-1)^2\,du.\]
+\[\operatorname{tr}(QN)\le\sum_i w_i\max(\tau,p_i)+1.59m\|Q\|_F/(\tau-1).\]
+
+\evidence{PC4}{Truncated projection}
+\refs{Inputs: \nd{G1}}
+For complementary diagonal weights $a_i+p_i\le1$, concavity of the harmonic mean gives $x\le ap/n$. At zero trace $x=0$. Centering the spectrum bounds the positive deviation by $\sqrt h/2$ times its Euclidean norm.
+\[kx=\sum a_ip_i\le\sum a_ip_i/(a_i+p_i)\le kap/n\]
+
+\evidence{H0}{Covering by ridges}
+\refs{Inputs: \nd{G1}}
+A face covered $b$ times uses $\binom b2\ge b-1$ pairs. Removing the common ridge rows leaves a matching for adjacent ridges. An outside face meets at most two members of each ridge clique.
+
+\evidence{H6}{Row-space error}
+\refs{Inputs: \nd{Sign}, \nd{H0}}
+With minimum degree $S$, normalized off-diagonal Gram entries have modulus at most $1/S$. Internal diagonal squares total at most $(h-1)^2$. Orthogonality of the compressed and mixed blocks gives the error $\sqrt{V(A+4\delta)}$.
+\[\|WQ\|_F^2\le \|WZ\|_F^2/(1-(h-1)/S)\le V= h(h-1+((h-1)^2+y)/S)/(1-(h-1)/S).\]
+\[y+\binom k2-\binom h2+\Delta+(S-3(h-1))\delta <\operatorname{tr}FW+\sqrt{V(A+4\delta)} .\]
+
+\evidence{PC5}{Single contacts}
+\refs{Inputs: \nd{PC4}, \nd{H6}, \nd{H0}}
+Center the projection in a common eigenbasis of $T,S$. The normalized coefficient difference is at most $|\delta|$. Charge single contacts to $\ell k^2/s$ and distant edges to $\Delta+2k(a-x)$.
+\[\operatorname{tr}((P-Q)W)=\langle WT^{1/2},(2I-T)PT^{1/2}\rangle\le2M_0\sqrt{hu}\|WV\|_F.\]
+
+\evidence{PC6}{Ordering the remainder}
+\refs{Inputs: \nd{PC3}, \nd{PC5}}
+After removing $h$ leading columns the ordered remaining degrees are bounded by the original tail. Use $hj+\binom j2\le jT'k$ and absorb excess weight in the loss in $\sigma$.
+\[s(1-t-a)+b_s v\sqrt{p-x},\quad b_s=1.59/[(s-1/k)\sqrt k].\]
+\[t^2/2+S(1-t)+tH\sqrt u+(t-S)a+2(a-x)/k-(1-z-b\sqrt{p-x})v-zY_0+c_0\ell+2\sqrt{(2tv-\ell)x}.\]
+
+\evidence{Graph}{Graph boundary case}
+\refs{Inputs: \nd{G1}, \nd{G2}\quad \hyperlink{external}{Kothari--Tudose, Theorem 3.1}}
+The reduced edges form a simple graph. Subtracting $j$ from its Laplacian bound replaces $\binom{j+1}2$ by $\binom j2$. See the \hyperlink{external}{graph case}.
+
+\evidence{PV1}{Layers of the extremal family}
+\refs{Inputs: \nd{G4}, \nd{Graph}}
+Use the maximum-excess choice. Mark vertices of omission trace at most $q$. An exchange restoring one marked vertex reduces the number missing by exactly one. Separate the empty marked set and small faces.
+
+\evidence{PC7}{Global and local bounds}
+\refs{Inputs: \nd{PC6}, \nd{PV1}\quad Checks: \hyperlink{cpivcover}{\texttt{pivcover.py}}}
+Complete the squares so the coefficients of $\ell,v$ are nonpositive. Use $x/n=\alpha(1-\alpha)$. At fixed $\alpha,u$ the remaining quadratic is convex. A positive affine denominator permits endpoint checks after clearing it.
+\[\begin{gathered}R\le t^2/2+S(1-t)+tH\sqrt u+(1-tu)J-(1-b-2t/\theta)Y_0,\\J=(\theta+t-S+2/k-bY_0)_+^2/(4\theta).\end{gathered}\]
+\[v<\frac{t^2/2+E(1-t)+tH/2+(\theta+t-e+2/268)^2/(4\theta)-267/536}{1-b_e-2t/\theta}\]
+
+\evidence{PC9}{Degree in position \texorpdfstring{$k+1$}{k+1}}
+\refs{Inputs: \nd{PV1}, \nd{Sign}}
+Apply the Gram bound first at multiplicity seventeen. Combine both charges for the remaining high-multiplicity union. An edge of low multiplicity has endpoint degree sum at most $k+31$.
+
+\evidence{PC10}{Threshold choice}
+\refs{Inputs: \nd{PC7}, \nd{PC9}}
+Choose $0.39<j/k\le0.4$. Each of the three stopping rules bounds the residual degree by the threshold. A full selection uses the preceding degree estimate.
+
+\evidence{PN1}{Number of columns}
+\refs{Inputs: \nd{PC10}}
+The surplus $u-m\ge8(b-1)$ pays for extra groups. For maximum degree at most three use $2f-q\le(9f-f^2)/2$, otherwise extract a large star. Having $2k$ columns would leave more than $1.26k^2$ uncovered.
+
+\evidence{PW1}{Residual degrees}
+\refs{Inputs: \nd{PN1}}
+A nontrivial connected component has at most one more vertex than edges. Two edges in distinct components determine their union. This bounds the squared Frobenius norm of $J$ by $w^2$.
+\[J_X=(D_X-\delta_X-wk-1)_+/k,\ U_S=(R_S/k-r-t)_+,\ V_X=(D_X/k-w-2t-J_X)_+.\]
+
+\evidence{PW2}{Four-step counts}
+\refs{Inputs: \nd{PW1}}
+Without an immediate return, distance two permits at most four paths. At distance one the insertion or deletion agrees. Marking the final step leaves two orders. Apply Cauchy--Schwarz to common rows.
+\[A=4y_A+2y_B+2Ewk^2.\]
+\[\begin{gathered}\sum \rho(\rho-1)\le c_0ky_A,\quad\sum\delta(\delta-1)\le c_0ky_B,\\c_0=(E+\sqrt{E^2+16(Y_0+E)})/2.\end{gathered}\]
+\[O_A+O_B\le(y_A A+y_B B)/k^4\le\zeta(4\zeta+2Ew+4rt).\]
+
+\evidence{PW3}{Three-step matching}
+\refs{Inputs: \nd{PW1}, \nd{Sign}}
+Restore the intersection of the return events. Exchanging the inserted vertices reverses the sign, leaving entries of modulus at most one. Separate nested supports from the diagonal matching.
+
+\evidence{PN2}{Repeated counts}
+\refs{Inputs: \nd{PN1}}
+Two rows share at most one column. Count column pairs only once in the diagonal square sum. The truncation ratio peaks at $4/3$ and the off-block projection has norm at most $1/2$.
+\[I=\min(l/K+r^2/2,r/K+l\sqrt{r/K}).\]
+
+\evidence{PN5}{Common support}
+\refs{Inputs: \nd{PN2}, \nd{Sign}}
+Split common rows inside the union from low-degree rows outside. For nested pairs only equal inserted elements survive deletion. Use the positive root of the resulting quadratic.
+\[L=J+2rw/(eK)+d+\sqrt{d^2+p^2c\zeta/K},\quad d=\zeta/(2eK).\]
+
+\evidence{PW4}{Mixed blocks}
+\refs{Inputs: \nd{PW2}, \nd{PW3}, \nd{PN5}}
+For the first bound use $E^2>1.26+E+t$. For the second use $\rho\le1+\sqrt{\rho(\rho-1)}$ at positive integer degree and add the matching cost $\sqrt{rwt}$ before Cauchy--Schwarz.
+\[B_2=(\zeta+A_1+2Ew)^2/4+r\zeta\sqrt{c_0t}/2+2(\zeta+t)J_0+4Erwt.\]
+\[(\|UT\|_F+\|TV\|_F)/k^2\le D_*=\sqrt{c_0t\zeta(\zeta+E(r+2w))}.\]
+
+\evidence{PW5}{Joint Gram bound}
+\refs{Inputs: \nd{PW2}, \nd{PW3}}
+Congruence by a positive contraction cannot increase the ordered positive eigenvalues. Unique common columns control off-diagonal terms. Equal-row terms return to the opposite block.
+\[\frac{pU_S}{Ea(1-g_A)k}\sum_{X\sim S}V_X.\]
+\[\|F_A\|_F^2\le[O_A+(p/E)^2(O_B+b\zeta^2/(2a))]/(1-g_A)^2.\]
+
+\evidence{PC11}{A single column}
+\refs{Inputs: \nd{PC10}, \nd{Sign}}
+Only the diagonal remains inside a clique. Between groups there is a matching or at most four pairs. Use $te+E(1-t)\le E$ after weighting.
+\[\begin{gathered}\|WZ_i\|^2/k^2\le h^2+tu_i+\min(\zeta,Y_0+E(1-t))\le A^2u_i/e,\\A^2=h^2+\min(he+\zeta,Y_0+E).\end{gathered}\]
+
+\evidence{PC12}{Two column classes}
+\refs{Inputs: \nd{PC11}}
+Split at $6k$. Use a Gram bound below the split and sum high columns separately. Check the left endpoint and the stationary point of $\sqrt{(h-z)(6+h)}+zL$ when applicable.
+\[\|QZ_i\|\le (A\sqrt{u_i/e}+R_*)/(u_i-1).\]
+
+\evidence{PN6}{Angular correction}
+\refs{Inputs: \nd{PN5}, \nd{PC12}}
+Normalize the matrices in Frobenius norm. The perpendicular term $t\sqrt{1-t^2}$ is increasing for $0\le t\le1/\sqrt2$. The trace-free Gram estimate saves $n^{3/2}/(2ek)$.
+\[[r(1-1/(eK))-I/e-L_A/b_*^2]_+,\quad [w-J/e-L_B/b_*^2]_+.\]
+\[(1-c^2)\sqrt v-c\sqrt{(1-c^2)(p-v)}.\]
+
+\evidence{PN3}{Negative cliques}
+\refs{Inputs: \nd{PN2}, \nd{Sign}}
+The internal residual vanishes. An unselected but covered intersection ridge admits at most three insertions. Use $n^2\le hkn$ for the remaining squares.
+\[\|f-Z\alpha\|^2/k^2\le\zeta+3h/K+hn/k,\qquad\sum_X n\le lk^2(w+I/l).\]
+
+\evidence{PN4}{Projection onto negative cliques}
+\refs{Inputs: \nd{PN3}, \nd{PC11}}
+Add the covered and uncovered squared norms by orthogonality. The shifted lower bound $k(D+1-3/K)$ on the projected space permits the triangle inequality for the negative part.
+\[\|Wz\|/k\le B\sqrt{n/k},\quad B^2=(3hf_0)^2+h\zeta/(e+D-h-2/K)^2.\]
+\[\sum_X\|Pc\|^2\le lkH_-^2,\quad H_-=\sqrt{\zeta+3h/K+ha_0}/\Delta+\sqrt{a_0}(f_0+B/\Delta).\]
+
+\evidence{PC13}{Overlap integral}
+\refs{Inputs: \nd{PC12}}
+Center the inverse on its spectral interval and use the nonpositive diagonal. The two Frobenius bounds and exponential decay give $h(A+R)\sqrt r/(g^2\sqrt k)$.
+\[v_i^\top P(Z_i-v_i)=1-v_i^\top Pv_i+v_i^\top R_i(WZ_i+Zb_i).\]
+\[\int_0^\infty\operatorname{tr}(D_\tau V^\top\exp(\tau N)QZ B)\,d\tau.\]
+\[(1+A/(2g))r+h(A+R)\sqrt r/(g^2\sqrt k).\]
+
+\evidence{PV2}{Empty core and small faces}
+\refs{Inputs: \nd{PV1}\quad Checks: \hyperlink{cpivotlayers}{\texttt{pivotlayers.py}}}
+Subtract the two singular-vector equations at a present vertex. The inclusion block remains and $q'\le17\alpha$. The remaining multi-affine minimum reduces to the endpoints.
+
+\evidence{RU1}{Removing rows}
+\refs{Inputs: \nd{G1}, \nd{Sign}}
+All edges between the two classes use deleted ridges. Interlacing leaves the residual bound $b$, and the squared cross norm is at most $2hb$. Each new connected ridge introduces at most one vertex.
+
+\evidence{PV3}{Small trace in shallow layers}
+\refs{Inputs: \nd{PV1}, \nd{RU1}, \nd{G2}}
+The squared partial boundaries sum to at most $hs|A|$. Bound the reciprocal remainder using $(\ell+b)(\ell-b/2)\le9\ell^2/8$.
+
+\evidence{PV4}{General shallow layers}
+\refs{Inputs: \nd{PV3}}
+Interpolate between consecutive integers at cost at most $1/8$. Split the first layer at $0.9$ and use convexity above it. For $h\ge2$, $h^2/(h-1)$ is nondecreasing.
+\[h+h\gamma+[(a+z-1/2)^2/2+bz]/a.\]
+\[H_n=n+\frac{n^2q}{(n-1)z}+[(a+z-1/2)^2/2+(n+1)z]/a.\]
+
+\evidence{UN1}{Complement quadratic form}
+\refs{Inputs: \nd{G1}, \nd{Sign}, \nd{RU1}}
+Decompose by components. Use the two color classes on a tree, the coefficient $5/3$ for orders two and three and $2/t$ for the residual terms of larger components.
+\[-A_{\bar G}=I+A_G-J.\]
+\[Q=(t+2-n)I+\operatorname{diag}(\deg_{\bar H})+A_{\bar H}.\]
+
+\evidence{UN2}{Weighted replacement}
+\refs{Inputs: \nd{UN1}}
+Orient each replacement along its ridge. A diagonal matrix plus a rank-one term bounds the edge Gram matrix. For $c\ge4$, $3c-2\ge5c/2$ absorbs multiple edges.
+\[\sum_i w_i/(c+1-w_i)=a/c+5q/(3c-2)\le1,\]
+
+\evidence{PV6}{Internal groups}
+\refs{Inputs: \nd{PV1}, \nd{UN1}, \nd{UN2}}
+Each retained group has trace greater than $1/2$ and at least $J-1-t$ marks. For $J\ge6$ use $2+2D_1+D_2<4M$. Bound the total replacement weight by $D_2$.
+\[2+2D_1+D_2<4M.\]
+
+\evidence{PV7}{Between layers}
+\refs{Inputs: \nd{PV6}}
+At most $i$ new shallow coordinates occur. Each remaining shallow endpoint has at most two neighbors per group. The two maximum degrees bound the squared operator norm.
+
+\evidence{PV5}{Weighted resolvent}
+\refs{Inputs: \nd{Inv1}, \nd{Inv2}}
+A first zero row would require $t\le bQ/(t-s)$, contrary to the local hypothesis. Four terms of modulus at most one summing to zero have weighted sum of modulus at most two for weights in $[0,1]$.
+
+\evidence{PV8}{Weights on the residual block}
+\refs{Inputs: \nd{PV7}, \nd{PV5}}
+Complete squares separately in $1/\sqrt p$ and $\sqrt p$. Use $MD=\alpha J^2$ at the boundary. Zero projection trace forces the whole row to vanish.
+\[w_Z^{-1}=1/p+M(a+\epsilon r_Z^2)-2r_Z\sqrt{d_Z/p}.\]
+\[Mw_Z\le1/(a-(h-\epsilon)_+),\qquad w_Z/p\le c/(c-h).\]
+
+\evidence{PV9}{Local sufficient conditions}
+\refs{Inputs: \nd{PV8}}
+Count exchanges preserving marks in both directions. Beyond two layers there are no boundary neighbors. In the next layer at most $i+1$ cells in a row can fill a vacancy.
+\[d_Z/M\le H_t=4\min(1-a_t\mu,(1-\mu)/a_t),\quad a_t=(J-2-t)/(J-2).\]
+\[\max(r,s)/2+Q/\min(B,b+v)\le1.\]
+\[r/2+Q/b+(J+1)(1-r/s)_+/(M_0B)\le1.\]
+
+\evidence{PV10}{Existence of a cut}
+\refs{Inputs: \nd{PV2}, \nd{PV4}, \nd{PV9}\quad Checks: \hyperlink{cpivotlayers}{\texttt{pivotlayers.py}}}
+Combine the preceding-layer surcharge and the shallow-layer estimate. Check the common parameter on each convex interval up to $q_0$, then scale the last bound by $\alpha$. The alternative without a cut gives $\tr(PN)\le m+k(k-1)/2$.
+\[a_*=\max(1-n^2/(B_0-n),R_+/(R_++9n/8)),\quad R=B_0-n-n^2-(n+1)/2.\]
+
+\evidence{PC8}{Lower bound on the cross trace}
+\refs{Inputs: \nd{PV10}\quad Checks: \hyperlink{cpivcover}{\texttt{pivcover.py}}}
+Each compression loses at most $1/8$ by interpolation. The minimum of $ab/k$ occurs at an endpoint. See \eqref{lower}.
+\[T/\sqrt{kab}>(1-1/(4Ku))\sqrt u/2\ge907200185327411/520710000000000=C.\]
+
+\evidence{PN7}{Total trace after truncation}
+\refs{Inputs: \nd{PN6}, \nd{PN4}, \nd{PC13}, \nd{PC8}}
+Use orthogonality for disjoint outputs and Cauchy--Schwarz for deleted rows. Completing the square on the remaining term costs $\ell kH_-^2/(4J)$.
+\[\begin{gathered}\sqrt{1-\delta v_1/a-kD_A/a},\\\sqrt{(1-\delta v_1/a)(1-kD_B/b)},\\\delta=1-b_0^{-2}.\end{gathered}\]
+
+\evidence{PW6}{Tangent comparison}
+\refs{Inputs: \nd{PW4}, \nd{PW5}, \nd{PN7}}
+Bound the second derivative at the base point. Above $\theta$ test both conditions locating the cubic minimum. Split $sj=zj+\xi j$ before truncating to the leading $k$ terms.
+\[s(s^2-G-q)\le |u^\top Tv|/k^{3/2}+sj.\]
+\[m^2=(a\|Tv\|^2+b\|T^\top u\|^2)/((a+b)k^3),\quad d=\tau|u^\top(UT+TV)v|/((a+b)k^{3/2}).\]
+\[l(s-z)\le xm+d+sj+e'b_* /(b_*^2+p).\]
+\[\phi(c)>\min(B_*,\theta B_*+\tau D_* /(a+b))+\epsilon b_* /(b_*^2+p)+zw_+\sqrt t+(c-z)w_+,\]
+
+\evidence{PW7}{Closed interval check}
+\refs{Inputs: \nd{PW6}\quad Checks: \hyperlink{ccut267}{\texttt{cut267.py}}}
+Keep both children at every threshold split. Verify each proposed tangency with rational arithmetic. Round square roots outwards at scale $10^{12}$. The narrowest rectangle has side $1/512$.
+
+\evidence{P267}{First failing rank}
+\refs{Inputs: \nd{PW7}, \nd{PC8}}
+Apply the contradiction to the first maximizer of excess. This proves Lemma~\ref{rank} without assuming the upper gap for the new extremizer.
+
+\clearpage\section{Ranks one through four}
+\evidence{LT1}{Completing labels}
+\refs{Inputs: \nd{G3}, \nd{Sign}}
+After completion the constant clique vector has eigenvalue $\ell$ and is orthogonal to the positive block spectrum. Take $j+1$ terms and subtract $\ell$. The incomplete block is a principal compression.
+
+\evidence{LK2}{Opposite pairing}
+\refs{Inputs: \nd{G1}, \nd{LT1}, \nd{RU1}}
+Projection onto the kernel loses at least $(X-1)/H$. The mixed derivative has numerator $-2B(X+AY-2XY/H)\le0$, so exchanging an ordered pair favors opposite order.
+\[\Phi(X,Y)-r,\quad 2\Phi=X+Y+\sqrt{F},\quad F=(X-Y)^2+4Y(1-(X-1)/H).\]
+\[2S_5(N)\le\sum_{i+j=6}\left[u_i+v_j+\sqrt{(u_i-v_j)^2+4(m-u_i)(v_j+r)/(m+r-1)}\right].\]
+
+\evidence{AN1}{Local support}
+\refs{Inputs: \nd{LK2}}
+After a maximal clique each step adds at most two vertices. Separate components remain disjoint after applying the boundary again. This gives the support bound on $DC$.
+\[C^\top(I+X/N)C\preceq Y,\qquad \lambda_1(Y)\le r+t\le N.\]
+
+\evidence{LK3}{Leading eigenvalue recursion}
+\refs{Inputs: \nd{Inv2}, \nd{Sign}\quad Checks: \hyperlink{clink5}{\texttt{link5.py}}}
+At most $r_0-1$ other double columns have the same support. The Gram row sum is at most $a+r_0$. Check the endpoints and the single break after elimination.
+\[(z-y)z(z-d)\ge(z-d)\min(2a-l,a+r_0)+l.\]
+
+\evidence{H1}{Full block bound}
+\refs{Inputs: \nd{Sign}, \nd{H0}}
+Choose one representative per complement component to obtain $\binom q2\le p$. The Schur remainder has off-diagonal modulus at most $y+1+h+p$. If the remainder is empty, use the covered block alone.
+
+\evidence{K1}{Rank one}
+\refs{Inputs: \nd{G1}}
+At a largest coordinate in modulus, the eigenvalue is bounded by the absolute row sum, at most $m$.
+
+\evidence{R2a}{Contact with a largest clique}
+\refs{Inputs: \nd{K1}, \nd{Sign}}
+For $T=y+1$, the eliminated block has row sum at most $T+2+(y-1)(T+1)=T^2$. A member without outside contact gives a trace at most $1+\max(S_2(A),p-1+T)\le m+1$.
+
+\evidence{B0}{Completion and size}
+\refs{Inputs: \nd{R2a}, \nd{Inv2}, \nd{Sign}}
+Completion preserves the trace on old coordinates. Double contacts cancel in opposite signs. The bound $\|C^{\mathsf T}C\|/\lambda_1<4$ rules out $z\ge p+16$ after squaring.
+
+\evidence{R2b}{Deleting a face}
+\refs{Inputs: \nd{R2a}, \nd{Inv2}}
+The deletion loss $(w-q)/(1-q)>1$ implies $w>1$. The root bound gives $y\le p+4$ and $\lambda_2>y-2$. A nonedge then has at least $y-6$ and at most four common neighbors, so $y\le10$.
+
+\evidence{R2d}{Moment test}
+\refs{Inputs: \nd{R2b}, \nd{Sign}}
+Count excluded triples by inclusion and exclusion over nonedges. Mixed positive triangles consume available extensions. Bound the cubic tail by the cube of its Euclidean norm.
+
+\evidence{B1}{Combined moments}
+\refs{Inputs: \nd{B0}, \nd{R2d}}
+The degree sum at each edge gives a lower bound on common neighbors. Subtracting the negative triangles leaves cost at most thirteen per added vertex.
+
+\evidence{R2c}{Complete remainder}
+\refs{Inputs: \nd{R2a}, \nd{Sign}}
+A family in one upper simplex uses at most $d+2$ vertices in total. In the common-ridge case the square trace forces more than $y$ cross edges. Saturation of the matching in the adjacent case forces $m=2y+1$.
+
+\evidence{C2}{Integer breakpoints}
+\refs{Inputs: \nd{R2d}\quad Checks: \hyperlink{ctwo}{\texttt{two.py}}}
+The positive triangle bound is piecewise linear. Test the endpoints and both neighboring integers at $L$ and $(p-3)e/3$. The smallest squared margin is $44$.
+
+\evidence{K2}{Rank two}
+\refs{Inputs: \nd{R2c}, \nd{C2}}
+Use the complete-remainder argument or the integer test according as the remainder is complete or not. With fewer than two positive terms use rank one.
+
+\evidence{B2}{Adjacent ridges}
+\refs{Inputs: \nd{B1}, \nd{K2}}
+The star Gram matrix $I+J$ has leading eigenvalue $p+1$ and all remaining eigenvalues one. Reserve $p$ negative units and $p-2$ positive units in the tail.
+
+\evidence{B3}{Distant ridges}
+\refs{Inputs: \nd{B1}}
+Double-contact columns at distance two have opposite signs. Only $j=1$ contributes the mixed cubic correction six. At degrees two and three exclude reuse as a positive triangle.
+
+\evidence{B4}{Tail reduction}
+\refs{Inputs: \nd{B2}, \nd{B3}}
+For $p>z+3$ the balancing term vanishes and the bound saturates. Reduce to $p=z+3$, then normalize by $z^2$ for the monotone tail.
+
+\evidence{BC}{Scalar comparison}
+\refs{Inputs: \nd{B4}\quad Checks: \hyperlink{cresidual}{\texttt{residual.py}}}
+Nonincreasing slopes allow binary search by consecutive differences. After the low-degree range $y\le2p+15$ and $z\le63$, only $0\le d\le15$ remains.
+
+\evidence{DS1}{Equalizing coordinates}
+\refs{Inputs: \nd{BC}}
+Split at $w=b$ and $b+w=2a$. Raising a starting value cannot increase the loss. Strict excess of the sum gives strict lower bounds on both moments.
+
+\evidence{RG1}{Graph contribution}
+\refs{Inputs: \nd{BC}, \nd{Graph}, \nd{Sign}}
+Completion gives the row Gram matrix $L+I$. Correct missing edges between stars by $s(s-1)$ and the remaining single face by $(1-4f)^2$.
+
+\evidence{RG2}{Tail signs}
+\refs{Inputs: \nd{RG1}}
+Pay for raising the third entry to three from the leading graph pair. At $q=2$ the vector $(4,2,3)$ changes the two moments by $2,18$.
+
+\evidence{SM1}{Initial spectra}
+\refs{Inputs: \nd{RG1}, \nd{RG2}, \nd{Inv2}\quad Checks: \hyperlink{csmall3}{\texttt{small3.py}}}
+Raise to the allowed total before truncation. At fixed sum, the largest and smallest entries determine majorization in three coordinates. Six times the common level is integral.
+
+\evidence{SM2}{Degree pairs}
+\refs{Inputs: \nd{SM1}}
+Adjacent high centers have same-sign energy $32/3$ with squared norm at most $8/3$. Opposite signs give quotient five. Removing a star bounds the distant cases at orders six to eight by $12,15,19$.
+
+\evidence{RG3}{Maximum degree two}
+\refs{Inputs: \nd{RG1}}
+There are no internal positive triangles. Each outside vertex uses two ridges, giving at most $n$ outside positive triangles. Double contacts add $4n$ to the square trace.
+
+\evidence{SM3}{Mixed signs}
+\refs{Inputs: \nd{B0}, \nd{SM2}, \nd{RG3}\quad Checks: \hyperlink{csmall3}{\texttt{small3.py}}}
+At most four intermediate faces join nonadjacent endpoints. A mixed triple of neighbors in one group forces three negative triangles. The slope bound two preserves the estimate after removing cross-group pairs.
+
+\evidence{SM4}{Partitions}
+\refs{Inputs: \nd{SM3}\quad Checks: \hyperlink{csmall3}{\texttt{small3.py}}}
+Generate nonincreasing partitions by multiplicity. Equal insertions between groups form matchings. Retain $(5,5)$ for the double star. At degree six the triangle filter leaves $1619$ cases.
+
+\evidence{SM5}{Six-face cliques}
+\refs{Inputs: \nd{SM4}\quad Checks: \hyperlink{csmall3}{\texttt{small3.py}}}
+Separate contacts from different groups and those inside one group. Test up to $2n$ contacts. At full degree six no further positive extension is available.
+
+\evidence{SM6}{Double stars}
+\refs{Inputs: \nd{SM5}\quad Checks: \hyperlink{csmall3}{\texttt{small3.py}}}
+For a near clique keep three positive and six negative triangles. Subtract $324$ and $432$ from the two moments. The zero-sum compression of a double star has cross norm at most $\sqrt2$.
+
+\evidence{DS2}{Residual edges}
+\refs{Inputs: \nd{RG2}, \nd{DS1}}
+Each internal edge has $q-2$ extension slots and the two external cliques add two. Removing the three incidences of each triangle leaves $qe-3j$ slots.
+
+\evidence{DS3}{Separated pair}
+\refs{Inputs: \nd{DS1}, \nd{RG1}, \nd{B3}}
+The cross block is at most two by two. Double contacts cancel. At $i=1$ retain $m-3$ positive and $m$ negative units.
+
+\evidence{DS5}{One clique}
+\refs{Inputs: \nd{DS2}, \nd{DS3}, \nd{B2}}
+In the near case $\ell\ge q-1$. At least $M$ mixed edges leave at most $e-M$ graph edges. The distant constant is $8-36=-28$.
+
+\evidence{DS4}{Six contacts}
+\refs{Inputs: \nd{DS2}, \nd{DS3}}
+Six contacts require the near core and a pair of leaves. One missing element gives $h(q-h)$ or $2(q-1-s)$ incidences. At $i=1$ the correction is $18-25=-7$.
+\[W=D_2-2r+\begin{cases}-12&i=0\\-7+2\min(z,\max(3,2q-4))&i=1\end{cases}>0,\]
+\[w^3-D_3-6e-6G-(42+37z\text{ or }25+43z)<(W+i)^{3/2}.\]
+
+\evidence{DS6}{Large parameters}
+\refs{Inputs: \nd{DS4}, \nd{H0}, \nd{Inv2}}
+The two ratio bounds at $n=88$ imply $z-q\le41$. The normalized derivative has the required sign for $z>2d$.
+
+\evidence{DS7}{Separated ridges}
+\refs{Inputs: \nd{DS5}, \nd{DS6}\quad Checks: \hyperlink{cdisjoint}{\texttt{disjoint.py}}}
+Loss and allowance stabilize at $q\ge z+6$. Recheck both positions of the remaining 31 pairs at $i=1$. For $q\le1$ use the square test for an independent remainder.
+
+\evidence{NS1}{Two near stars}
+\refs{Inputs: \nd{DS1}, \nd{B0}, \nd{SM6}, \nd{DS7}}
+Let $p\ge7$ and $2\le q\le p$. Two distant centers near the designated ridge $R$ have the form $R-i+a$ and $R-j+b$, where $i\ne j$ and $a\ne b$. By \nd{B0}, orient the columns meeting the designated block as $e_a-e_x$ for $x\in I$ and $e_b-e_y$ for $y\in J$. Here $|I|=p$ and $|J|=q$. The only possible edge between the stars has sign $+1$ and indicator $\eta=[b\in I][a\in J]$. Put $u=p+1$ and $v=q+1$. The column sums satisfy
+\begin{align*}
+ z&=pe_a-\sum_{x\in I}e_x,\qquad w=qe_b-\sum_{y\in J}e_y,\\
+ T&=z^\top w=|I\cap J|-p[a\in J]-q[b\in I]. \why{expand the inner product}
+\end{align*}
+Use the vectors $(z/u,\mathbf1_p,0)$ and $(w/v,0,\mathbf1_q)$. Write $A=p(u+1)/u$, $B=q(v+1)/v$ and $c=T/(uv)$. Their Gram matrix $G$ and the matrix $H$ of the restricted quadratic form are
+\[
+G=\begin{pmatrix} A&c\\c&B\end{pmatrix},\qquad
+H=\begin{pmatrix}uA&\eta+(u+v)c\\\eta+(u+v)c&vB\end{pmatrix}.
+\]
+Consequently
+\begin{align*}
+\lambda_1&\ge u, \why{first Rayleigh quotient}\\
+\lambda_1+\lambda_2&\ge\tr(G^{-1}H) \why{Ky Fan's principle}\\
+&=u+v-\frac{(u+v)T^2+2uv\eta T}{pquv(u+1)(v+1)-T^2}. \why{invert $G$}
+\end{align*}
+Since $|T|\le p+q$ and $pquv(u+v+1)\ge(p+q)^2$, the denominator is at least $pqu^2v^2$. We bound the numerator by $2pqu^2/3$.
+
+If $\eta=0$, at most one subtraction occurs in $T$, so $|T|\le p$. The desired estimate follows from
+\[
+2q(p+1)^2-3p(p+q+2)=(p-2)^2+(q-2)(2(p+1)^2-3p)\ge0.
+\]
+If $\eta=1$, convexity on $[-p-q,0]$ bounds the numerator by $(p+q)(p^2+q^2-2)$. In descending powers of $p-q$, the coefficients of $2pqu^2-3(p+q)(p^2+q^2-2)$ are
+\[
+2q-3,\quad 6q^2-8q,\quad 6q^3-10q^2+2q+6,\quad 2q(q+1)(q-2)(q-3).
+\]
+All are nonnegative for integral $q\ge2$. Thus $\lambda_1+\lambda_2\ge u+v-\delta$ with $\delta=2/(3v^2)$. Raising the second value, if needed, to $u+v-\lambda_1\le v$ costs at most $2v\delta$ in the square and $3v^2\delta$ in the cube. Both costs are at most two. Apply \nd{DS1} with its parameter $w=z+4$ and decrease each moment bound by two.
+
+
+\evidence{NS2}{Reflected path}
+\refs{Inputs: \nd{NS1}}
+The rank-two update costs at most six in the negative square tail. The reflection block has spectrum $-2,\sqrt2,-\sqrt2,0$. The remaining cubic lower bound is $-8-6\sqrt2>-17$.
+
+\evidence{PA1}{Two ridges}
+\refs{Inputs: \nd{H1}, \nd{Inv2}, \nd{Sign}, \nd{NS2}, \nd{DS2}}
+The second eigenvalue exceeds $3-\epsilon$. Elimination gives $4y/(\lambda_1-2)<8$. At $z=p+27$ the squared difference is $19p+28.25>0$, forcing $z\le p+26$.
+\[w=A-2r-R_2>0,\qquad R_3-B-6e-6G<(w+d)^{3/2}.\]
+
+\evidence{PA2}{Three distant cases}
+\refs{Inputs: \nd{PA1}, \nd{DS3}, \nd{DS2}}
+For $i=2$ the cross Gram matrix is $2(I+J)$. The cubic factors with roots $p+2,\pm\sqrt2$. Retain the remaining negative pair.
+\[A=z^2+12z+(24,17,2),\quad B=(24+49z,18+49z,-5+37z),\quad d=(0,2,4).\]
+
+\evidence{T1}{Minimum degree}
+\refs{Inputs: \nd{K2}, \nd{Inv2}, \nd{B0}}
+Testing $a=5$ would give $25\le23$. At $b=7$ the gap is $4q-2>0$. Each residual face misses at most seventeen others. A nonedge forces $z\le38$.
+
+\evidence{B5}{Three directions}
+\refs{Inputs: \nd{BC}}
+Keep the first two directions in the old block. Balance the final cross term against the unused projection weight. Both endpoint coefficients are at most $m+2$.
+
+\evidence{T2}{Cover by three cliques}
+\refs{Inputs: \nd{T1}, \nd{Graph}, \nd{B5}}
+The upper-simplex case gives $\lambda_3\le2+2\sqrt z$. In the remaining case the bound $24/37+246/(37\cdot29)<1$ at $z=39$ decreases thereafter.
+
+\evidence{I1}{Low ridge degree}
+\refs{Inputs: \nd{Inv2}, \nd{K2}}
+The inverse bound excludes $m=21$. Deleting one row gives the square $(1-3a)^2$ and hence degree at least three. Complementation conjugates the signed adjacency to its negative.
+
+\evidence{I2}{Discrete moments}
+\refs{Inputs: \nd{I1}, \nd{Sign}\quad Checks: \hyperlink{cincidence}{\texttt{incidence.py}}}
+Equalize the integral degrees. Nonreturning paths to nonadjacent endpoints have multiplicity at most four. Rounding $L$ upwards weakens the lower bound in the cubic remainder.
+
+\evidence{I3}{Grid enumeration}
+\refs{Inputs: \nd{I2}}
+Label row pairs first and columns by first occurrence. At most three remaining faces require at most that many new labels on each side. Use exact power sums and a positive-root test.
+\[q=(p*p*p-3((2^jp_j)_j*p)+2(3^jp_j)_j)/6 .\]
+
+\evidence{IC}{Minimum largest degree}
+\refs{Inputs: \nd{I3}\quad Checks: \hyperlink{cincidence}{\texttt{incidence.py}}}
+Only $m=7,8,9$ survive the low-degree screen. Newton identities exclude the corresponding $11,42,356$ families, so a largest ridge has degree at least four.
+
+\evidence{T3}{Rank-three moments}
+\refs{Inputs: \nd{T2}, \nd{IC}, \nd{R2c}, \nd{B1}}
+When the lower bound on $p$ is inactive, increasing $p$ only reduces the loss. For $q\le2$ there are no internal positive triangles.
+
+\evidence{T4}{Adjacent ridges}
+\refs{Inputs: \nd{T3}, \nd{Graph}, \nd{Sign}}
+A lone nongraph face gives the orientation of a three-cycle. With several such faces count unmatched insertions. This yields $B_*\ge\max(3\ell,\ell+M_0)$.
+
+\evidence{T5}{Matching loss}
+\refs{Inputs: \nd{T4}}
+The zero-sum matching gives pairs of opposite unit eigenvalues. With the union face present the two-column inverse has denominator $ps-1$. Use $6B_*-3M_0\ge12\ell$.
+
+\evidence{T6}{Distant exceptions}
+\refs{Inputs: \nd{T3}, \nd{Sign}}
+The signed four-edge block can be oriented to have rank one. Its positive spectral sum is $\sqrt j$. At $p=j=4$ the exceptional directions have degree at most three and no triangle.
+
+\evidence{C3}{Six branches}
+\refs{Inputs: \nd{T5}, \nd{T6}\quad Checks: \hyperlink{cthree}{\texttt{three.py}}}
+For $q\ge z+4$ the leading constraint stabilizes. Clear $2w-1$ in the near case with the union face. Enumerate all distant exceptions starting at zero.
+
+\evidence{K3}{Rank three}
+\refs{Inputs: \nd{C3}}
+Low degree is excluded by \nd{IC}, $z\ge39$ by \nd{T2}, and the remaining six cases by \nd{C3}. Fewer positive terms reduce to rank two.
+
+\evidence{RG4}{Finite scalar test}
+\refs{Inputs: \nd{RG2}, \nd{RG3}\quad Checks: \hyperlink{cgraph3}{\texttt{graph3.py}}}
+Scale by $w=3W,v=9V$. After squaring compare with $3(w+3)^3$ or $3w^3$ through $n=63$.
+
+\evidence{RG5}{Infinite range}
+\refs{Inputs: \nd{RG2}, \nd{RG3}\quad Checks: \hyperlink{cgraph3}{\texttt{graph3.py}}}
+The normalized quadratic coefficient is $27(1+2a)-54a-7=20$. Project the vertex of the parabola onto the allowed interval. For $a\ge2/3$ use $1-a\ge3t$.
+
+\evidence{RG6}{Common core}
+\refs{Inputs: \nd{RG4}, \nd{RG5}}
+Removing the center edge gives $\alpha_2\ge s$. For $s\le1$ the two square differences are $(z-4)^2/2+5/2$ and $(z^2-9z+27)/3$, both positive.
+
+\evidence{AS1}{Starting values}
+\refs{Inputs: \nd{H1}, \nd{RG1}, \nd{DS1}, \nd{RG6}}
+Classify three ridges lacking a common core by the number of near pairs. Raise the smaller coordinate first. In a distant tie add one half to each.
+
+\evidence{AS2}{Triangle}
+\refs{Inputs: \nd{AS1}, \nd{NS2}}
+A matching at a common center has negative sign. Removing the rows separates the central $-2$ from the negative triangles. Discarding two negative and three positive terms costs at most eleven squares.
+
+\evidence{AS3}{Path}
+\refs{Inputs: \nd{AS1}, \nd{NS2}}
+Only the middle admissible group contacts the far side. Its two negative triangles produce $-12h\ell$. Use the reflected path estimate for the exceptional tail.
+
+\evidence{AS4}{Distant ridge}
+\refs{Inputs: \nd{AS1}, \nd{NS2}, \nd{B3}}
+At most two matching edges form positive triangles. The zero-sum block yields $t-1$ pairs of opposite units. Retain $2t-3$ squares and cubic contribution $-1$.
+
+\evidence{AS5}{Remaining faces}
+\refs{Inputs: \nd{AS2}, \nd{AS3}, \nd{AS4}, \nd{DS2}, \nd{DS3}}
+The three contact counts are four, five and six. When the corresponding leaf is present two triangles are negative. The common square corrections are eight and seven.
+
+\evidence{NS3}{Remaining near-star faces}
+\refs{Inputs: \nd{NS2}, \nd{DS2}}
+A shared outside vertex forces two negative triangles when both omissions lie on one star. At most five neighbors in three cliques contribute at most four. The corrected constant in $W$ is $-6$.
+
+\evidence{AS6}{Residual rank three}
+\refs{Inputs: \nd{AS5}, \nd{NS3}, \nd{DS7}, \nd{SM6}, \nd{RG6}\quad Checks: \hyperlink{cstars}{\texttt{stars.py}}}
+Use $b=4$ for paths and double stars and $b=5$ for distant cases. Recheck the eight exceptional pairs at $q=2$. Test the tail for $0\le d\le41$.
+
+\evidence{L1}{One-face endpoint}
+\refs{Inputs: \nd{G1}}
+The old-space projection is orthogonal to the last direction. Complete the cross-term square. At full weight compress $A-bb^{\mathsf T}$ directly.
+
+\evidence{FC1}{Rank-four minimality}
+\refs{Inputs: \nd{G3}, \nd{K3}, \nd{AS6}, \nd{L1}}
+The square $(1-4a)^2$ forces degree at least four. Each component has at least three faces and $3(0.55)^2>0.9$. There are at most eight groups and $p\le n+8$.
+
+\evidence{FC2}{Block trace}
+\refs{Inputs: \nd{FC1}, \nd{Inv2}\quad Checks: \hyperlink{ccap}{\texttt{cap.py}}}
+Use nested spectral weights and complete each square against $1-r_j$. Any positive gap parameter is admissible, so an upward rational approximation suffices.
+\[S_t\le b_t+D/g+\sum(g+a-b_j+b_{j-1})_+^2/(4g).\]
+
+\evidence{PA3}{Near graph block}
+\refs{Inputs: \nd{PA1}, \nd{Graph}}
+The matching and negative isolated vertices give $H^2=I$. One nongraph face with two neighbors gives upper bound $g+4+\sqrt3$. Three require a cycle orientation.
+
+\evidence{PA4}{Main near block}
+\refs{Inputs: \nd{PA3}}
+At $p+1$ the Schur complement on the constant vector gives $\rho-1$. Its orthogonal complement yields $p-2$ pairs with modulus $\sqrt2$. Opposite double contacts cancel.
+
+\evidence{PA5}{Mixed contacts}
+\refs{Inputs: \nd{PA4}, \nd{DS5}}
+For a face missing one core point, count ordinary insertions and the forced graph face together. The bound $4+2u+2(p-1-u)=2p+2$ also admits the cap $8+z$. The corrected budget is $z^2+10z+18+2\min(z,2(p-3))$.
+\[\sum_V m_X+\sum_Z(q_X+m_X)\le 8+b+5z.\]
+
+\evidence{PA6}{Small degree}
+\refs{Inputs: \nd{PA2}, \nd{PA5}}
+At $p=2$ there are four additional distant pairs. In the near zero case graph neighbors contribute at most $c(p-2)$ and same-type positive extensions at most $2\ell(p-2)$.
+
+\evidence{PA7}{Three deficit ranges}
+\refs{Inputs: \nd{PA6}\quad Checks: \hyperlink{cpair}{\texttt{pair.py}}}
+Enumerate through $\max(z+6,22-z)$ to reach both saturation and the strongest deficit range. For $z\ge104$ use $p\ge78$ and split the second near case at $c=z/2$.
+
+\evidence{H3}{Projection loss}
+\refs{Inputs: \nd{H0}}
+A compression of rank at most $j$ and trace $f$ satisfies $\tr(P_{AA}-P_{AA}^2)\le f-f^2/j$. Replace a nonpositive lower Gram bound by zero.
+\[\operatorname{tr} Z^\top(I-P_{AA}-P_{AX}P_{XA})Z =\|(I-P_{AA})Z\|_F^2\ge(s-l+1)v .\]
+
+\evidence{H4}{Residual trace}
+\refs{Inputs: \nd{H3}, \nd{Inv2}}
+The covered spectral bound is $2\ell-3$. Cross degrees are bounded by $2\ell,q$. Use $v-v^2/j$ for the residual projection.
+\[\binom l2+wl+(2l-3)r+(l-1)v+2\sqrt{2lqr(j-f)} +(v/\sqrt2+\sqrt{(2l+q)v(1-v/j)})^2 .\]
+
+\evidence{H5}{Positive contractions}
+\refs{Inputs: \nd{H4}}
+Distinct ridges meet in at most one face. Apply $\sqrt{z(1-z)}\le1/2$ to the last cross term. Its maximum increment is $(3+2\sqrt2)/14$.
+\[\begin{gathered}2(h-1)(t-f)+f+\binom l2+hl+(2l-3)r+(l-1)v\\{}+4\sqrt{lhr(t-f)}+(v/\sqrt2+\sqrt{(2l+2h)v(1-v/t)})^2 .\end{gathered}\]
+
+\evidence{H7}{Cubic improvement}
+\refs{Inputs: \nd{H5}, \nd{H6}, \nd{Inv2}\quad Checks: \hyperlink{ccover}{\texttt{cover.py}}}
+Keep the actual degree $s_k$ until the loss cancels. Beyond $a=6$ the slope is below one. Iterate the estimates with $D=4$ and $25/9$.
+\[\Delta/k+(9+3/k-D)\delta<\sqrt{C(1/144+4\delta)}.\]
+
+\evidence{H2}{Weighted concentration}
+\refs{Inputs: \nd{H0}}
+Weight a clique of size $b$ by $2/b$. The degree sum becomes $h(h-1)-2\Delta$. Bound endpoint sums by $h+h_0-2$ before applying Cauchy--Schwarz.
+
+\evidence{H8}{The last selected degree}
+\refs{Inputs: \nd{H7}, \nd{Graph}, \nd{H2}}
+For $\Delta<0.36k$ at most one exception is possible. It can create only one repeated count, forcing a common core. At rank four the endpoint $0.13$ still has positive margin.
+
+\evidence{H9}{Full coverage}
+\refs{Inputs: \nd{H0}, \nd{Inv2}}
+Use the polar decomposition to complete the trace along $I-T$. Keep the actual residual degree until the loss cancels. At rank four test zero and three distant pairs.
+\[z+e<A(1-p)+pg+2\sqrt{2czp(1-p)}\]
+
+\evidence{H10}{Six endpoints}
+\refs{Inputs: \nd{H8}, \nd{H9}\quad Checks: \hyperlink{ccover}{\texttt{cover.py}}}
+At the lower limit of $z$ the radical is the norm of an affine vector. Concavity of the difference reduces the test to six endpoints. Removing one ridge adds at most $ak$ faces.
+
+\evidence{H11}{Distant gap}
+\refs{Inputs: \nd{H1}}
+Evaluate the two-dimensional compression polynomial at $h+3p/4$. For $h=3,p=2$ use $7/4$. For $p\ge4$ use the Frobenius bound.
+
+\evidence{H12}{Near gap}
+\refs{Inputs: \nd{H1}, \nd{H8}}
+At $\Delta=0$ three selected ridges cannot share a face. A nongraph row has at most three graph neighbors. For $g\ge5$ use $L/g\le0.645<57/80$.
+
+\evidence{H13}{Three quadratics}
+\refs{Inputs: \nd{H5}\quad Checks: \hyperlink{ccover}{\texttt{cover.py}}}
+Set $\ell=t$ to relax the estimate. Weighted Cauchy--Schwarz with weights four and $4/3$ gives concave quadratics with maxima below $9/2,6,27/4$.
+\[3+a/2+2a(1-z)+(x-2)z+z(2xz+8(1+x)(1-z)/3).\]
+
+\evidence{H14}{Concentration}
+\refs{Inputs: \nd{H6}, \nd{H10}, \nd{H11}, \nd{H12}, \nd{H13}\quad Checks: \hyperlink{ccover}{\texttt{cover.py}}}
+The discriminants are negative for ranks four through seven. For $k\ge8$, $D=24k$ gives $\eta/k<0.058$, incompatible with $\Delta/4\ge(k-1)/8$ without a common core.
+
+\evidence{H15}{Penultimate degree}
+\refs{Inputs: \nd{H14}\quad Checks: \hyperlink{ccover}{\texttt{cover.py}}}
+All noncore faces lie in the remainder. If $f>1$ the upper bound is negative for $n\ge23k$. Otherwise the allowance is at most $0.115k+6<k-1$ for $k\ge8$.
+
+\evidence{PA8}{Leading degree constraints}
+\refs{Inputs: \nd{PA7}, \nd{H15}\quad Checks: \hyperlink{cpair}{\texttt{pair.py}}}
+At $h=2$ insert $x=2$ into \nd{H13}. The resulting $27/4+25/16<9$ leaves room for the second-rank correction.
+
+\evidence{FC3}{Two-ridge projection}
+\refs{Inputs: \nd{FC2}, \nd{PA8}, \nd{PA7}}
+The two-column Gram inverse contributes $-hM/(ps-h)$. The covered residual is at most $2j-j^2/s-j^2/p\le M$. Use $M\le2y$ before combining penalties.
+\[E=\min((y+6)/2,\max(0,\max_{t=3,4}(\mathcal C(s,y,2,t,a)-y-5+\epsilon)/(t-2)))\]
+
+\evidence{FC4}{At most 138 faces}
+\refs{Inputs: \nd{FC3}\quad Checks: \hyperlink{ccap}{\texttt{cap.py}}}
+Eliminating the zero-sum directions costs $2n/p$. Double-contact cancellation reduces the constant-direction cost to $n/p$. Both bounds decrease with $p$, so use $\max(s,139-n)$.
+
+\evidence{FD1}{Half-size bound}
+\refs{Inputs: \nd{FC1}, \nd{H1}, \nd{BC}, \nd{AS6}}
+Excess labels force a complete group, with contact vector perpendicular to constants. At $j=4$ with no residual group the square trace $\ell^2+4\ell<4p^2$ excludes the case.
+
+\evidence{FD2}{Small remainders}
+\refs{Inputs: \nd{PA7}\quad Checks: \hyperlink{cdeficit}{\texttt{deficit.py}}}
+For sizes five through fifteen add the near deficit $1/10$. At $p=2$ the graph edges form a matching. Three outside points contain at most one matched pair.
+
+\evidence{FD3}{Adjacency deficit}
+\refs{Inputs: \nd{FC4}, \nd{FD1}, \nd{FD2}}
+Use $f$ for both single neighbors and unmatched faces. The near residual peaks at $ps/(p+s)$. The first surviving $f$ supplies only a lower bound.
+\[V_0\le\min(y,f)/(s-1)+(f-y)_+/(p-1)+ps/((p+s)(s-1)).\]
+
+\evidence{FP1}{Third clique}
+\refs{Inputs: \nd{FD1}}
+Both neighbors of a double contact lie in the union. Beyond distance two only one group can meet the second clique. The cross-edge count is at most $z+k$.
+
+\evidence{FP2}{Initial deficit}
+\refs{Inputs: \nd{FD3}, \nd{FP1}, \nd{PA7}}
+The Gram determinant is bounded below by $ps(p-s+1)-p^2\ge0$. Round the third-prefix penalty up to $1/80$. An improvement must hold in all three cases.
+
+\evidence{FD4}{Negative cliques}
+\refs{Inputs: \nd{FC1}, \nd{Sign}}
+A negative clique has upper spectral endpoint two. Split the edge recursion according to existence of a clique of size $L$. Inside a negative clique the positive extension count is at most $n-j$.
+
+\evidence{FD5}{Concave envelope}
+\refs{Inputs: \nd{FD3}, \nd{FD4}, \nd{AS4}, \nd{DS3}, \nd{SM3}}
+Choose the farthest maximizing slope. The resulting prefixes majorize the actual ones. Keep $2t-4$ squares from the matching tail.
+
+\evidence{FP3}{Two levels of signs}
+\refs{Inputs: \nd{FP1}, \nd{FD5}}
+Deduct the forced incidences before updating the remaining extension count. A third clique has at most $\min(2,s-q)$ outside contacts. Matching or four-edge bounds give $x\le2z-b$.
+\[G\le K+u\min(2,s-q)-J+ P((L_0-K-J)_+,H-K,2(e-u),\min(q,s-2)(e-u)).\]
+
+\evidence{FP4}{Global moment test}
+\refs{Inputs: \nd{FD4}, \nd{SM3}\quad Checks: \hyperlink{cparam}{\texttt{param.py}}}
+For largest negative clique size $j$ the ordered path coefficient is $p+j-7$. A negative eigenvalue has magnitude at least $j-2$, so its square must be reserved.
+
+\evidence{FD6}{Sizes 80 through 138}
+\refs{Inputs: \nd{FD5}\quad Checks: \hyperlink{cdeficit}{\texttt{deficit.py}}}
+Here $p\le69$. Decrease the edge count until the square allowance becomes nonpositive. Check the sign of the cubic difference before squaring.
+
+\evidence{FP5}{Sizes 50 through 79}
+\refs{Inputs: \nd{FP2}, \nd{FP3}, \nd{FP4}, \nd{FD6}\quad Checks: \hyperlink{cparam}{\texttt{param.py}}}
+Test $1\le q\le\min(y,s)$. Screen by the largest edge count and the mean, then recompute the gap allowing one overlapping negative unit in the near case.
+
+\evidence{FS1}{Distant pairs}
+\refs{Inputs: \nd{PA2}, \nd{FP5}}
+The capacity for double extensions is $\min(q,s-2)$. Concentrate same-ridge edges by quotient and remainder. With only double extensions a negative triangle offsets a positive one.
+
+\evidence{FS2}{Three contacts}
+\refs{Inputs: \nd{FP5}, \nd{PA3}, \nd{Graph}}
+Three graph neighbors put the cross column in the graph boundary kernel. For $\ell=2,3$ the square trace $\ell^2+6\ell$ suffices.
+
+\evidence{FS3}{Combined loss}
+\refs{Inputs: \nd{FS2}, \nd{FD5}}
+Three covered neighbors require the union face and a full matching. They cannot meet the residual graph. After mixed terms the loss is $4-d_X+\binom{d_X}2$.
+
+\evidence{K4}{Rank four}
+\refs{Inputs: \nd{FS1}, \nd{FS3}\quad Checks: \hyperlink{cfour}{\texttt{four.py}}}
+The trace handles at most four faces. The finite ranges are $5$--$49$, $50$--$79$ and $80$--$138$. The size bound excludes $m\ge139$.
+
+\clearpage\section{Rank five}
+\evidence{LK4}{Dominating prefixes}
+\refs{Inputs: \nd{LK3}, \nd{K4}, \nd{LK2}}
+At a tight prefix $u_j\ge j-1$ and $u_{j+1}\le j$. For $i\ge2$ the crossing occurs at $(c_i-L)/(i-1)$. The scale $60Q$ clears the denominators.
+
+\evidence{AN2}{Variance and pairing}
+\refs{Inputs: \nd{AN1}, \nd{LK4}}
+Use two independent copies to express variance by squared differences. Decompose the doubly stochastic matrix into permutations and retain the five largest values.
+\[1-q_x^2=4y[b+c(a-y)-c^2y]/q^2,\quad 1-q_y^2=4b(a-b)/q^2.\]
+\[-b[a+y+(a(a-y)+2by)/(N+x)]/q^3<0\]
+\[(\mathbb E q)^2\ge (1+\mathbb E Z-y)^2+4y\,\mathbb E b(Z).\]
+\[u+v+\sqrt{(u-v)^2+4(v+r)N/(N+u+r-1)}.\]
+
+\evidence{LL4}{Local angle bound}
+\refs{Inputs: \nd{AN1}, \nd{AN2}}
+Products of the two spectral weights sum to $k$ with each marginal at most one. Fill the leading $k$ slots and pair them in reverse order.
+\[\psi(u,v)=\frac{u+v+\sqrt{(u-v)^2+4(v+r)N/(N+u+r-1)}}2.\]
+
+\evidence{LL5}{Reducing a large block}
+\refs{Inputs: \nd{LL4}, \nd{Inv2}, \nd{G3}}
+At saturation the excess is $n-g$. The condition $D\le L/2$ orders the first two entries. The switch occurs at $g-2q=2\delta-n_0$.
+\[n_*=\max(n_0,g),\ L=n_*-g,\ D=\min(L/2,(\delta+q-g)_+).\]
+
+\evidence{LI1}{Inertia comparison}
+\refs{Inputs: \nd{LK2}, \nd{K4}}
+Both pivots are negative definite. Hold the parameter fixed while raising the spectral threshold, then reduce it. Integrate the positive counts as in \eqref{inertia}.
+\[M(u)-zI=\begin{pmatrix}A&uU\\uU^\top&Y+u^2H\end{pmatrix}-zI.\]
+
+\evidence{LI2}{Positive trace}
+\refs{Inputs: \nd{LI1}}
+A cross column has squared norm $h(r+1-h)$. Average the diagonal and cross contributions together and use $4h(r+1+x-h)\le(r+1+x)^2$.
+\[[\operatorname{tr} B+\sqrt{t(\operatorname{tr}B^2+4\|V\|_F^2)}]/2.\]
+\[4x(x+j-1)\ge(r+1+x)^2/p+(t-1)(1+1/p)^2,\]
+
+\evidence{LL6}{Fixed profile}
+\refs{Inputs: \nd{LL4}, \nd{LL5}, \nd{LI1}, \nd{LI2}, \nd{LK3}, \nd{LK4}\quad Checks: \hyperlink{cranges}{\texttt{ranges.py}}}
+The lower block uses $H\preceq Y+rI$. Increasing elimination parameters make the telescoping remainder nonpositive. Equalize marginal costs between successive square differences.
+\[S_k\le F_k(u_k)+\sum_{i<k}(F_i(u_i)-F_i(u_{i+1}))\le F_k(1/\sqrt{k+r-1}).\]
+\[2S_k\le\sum(x_i+z_i)+\max_{\sum e_i\le E}\sum\sqrt{(x_i-z_i)^2+4e_i}.\]
+
+\evidence{LL1}{Omission bound}
+\refs{Inputs: \nd{LI1}, \nd{LI2}, \nd{G3}, \nd{P267}\quad Checks: \hyperlink{comit}{\texttt{omit.py}}}
+The split of $\binom k2$ remains valid at $j=k-1$. Convexity in the shifted denominator reduces \eqref{omit} to the two dimension endpoints.
+\[4x(x+j-1)\ge (r+1+x)^2/p+(T-1)(1+1/p)^2.\]
+
+\evidence{DO1}{Ordered vertex losses}
+\refs{Inputs: \nd{G2}, \nd{LT1}}
+Lose at most one vertex within a close component and at most two in each other group. One face must lose at least $r+2-2h+o$ vertices.
+
+\evidence{SQ1}{Adding a face back}
+\refs{Inputs: \nd{G1}}
+The complementary trace is $j+\delta$. Interpolate between two prefixes and maximize $2\sqrt\delta\|Au\|-\delta(s-L)$.
+
+\evidence{CQ1}{Truncated square cost}
+\refs{Inputs: \nd{FD4}\quad Checks: \hyperlink{ccore}{\texttt{core.py}}}
+Complete the square in each eigendirection. The block error counts the cross squares twice. Recurse separately according to presence or absence of the clique.
+
+\evidence{CQ2}{Graph truncation}
+\refs{Inputs: \nd{PA3}, \nd{Graph}}
+Three graph neighbors form a cycle annihilated by the boundary. An incomplete column has image norm squared two. Use convexity of $\beta(t)+t$.
+
+\evidence{CQ3}{Short intervals}
+\refs{Inputs: \nd{CQ1}, \nd{CQ2}}
+Bound the negative quadratic by its midpoint tangent. The remaining reciprocal term is convex. Split at every breakpoint of $\beta$ and check the endpoints.
+\[(c+v)f+(u-v)f^2/d+\Phi(N_A)/(4u)-n+3n/(v+\eta)\le\binom k2-\beta(k-f).\]
+
+\evidence{CQ4}{Two tangents}
+\refs{Inputs: \nd{Sign}}
+The trace and square constraints give $\lambda_k\ge-k$. Below tail square $c^2$ keep one negative magnitude and equalize the remaining $n-1$ entries.
+
+\evidence{CQ5}{Near and distant moments}
+\refs{Inputs: \nd{CQ3}, \nd{CQ4}, \nd{FP4}, \nd{SM3}}
+A label of multiplicity $w$ and its $v$ neighbors give a negative clique. Use $2h+\ell\le(j-1)t$ and charge two mixed edges per mixed positive triangle.
+\[\begin{gathered}\lfloor(\min(q,p)-2)_+ b/3\rfloor+\min(b,\lfloor(p-2)\ell/2\rfloor)+\lfloor(p-2)a/3\rfloor\\{}+\min(\lfloor(p-2)d/2\rfloor,\lfloor d/2\rfloor+2a).\end{gathered}\]
+
+\evidence{FL1}{Edges leaving a clique}
+\refs{Inputs: \nd{K4}\quad Checks: \hyperlink{clayers}{\texttt{layers.py}}}
+Express $10-\beta(5-t)$ as the lower envelope of five lines. Separate the principal direction and clear the eighth-grid denominators by $256$.
+\[4\ell>4\eta(j+\binom{5-j}2)-(\eta-p+j)_+^2-\min(4,p-1)(\eta-j)_+^2.\]
+
+\evidence{FL2}{Second clique}
+\refs{Inputs: \nd{CQ5}, \nd{FL1}, \nd{FS2}}
+A second clique larger than $g-p$ must be distant, with at most four cross edges. A label removes $w,wv,\binom w2$ from the three counts.
+
+\evidence{PE1}{Deleting a clique}
+\refs{Inputs: \nd{FL2}}
+Delete the full clique and count positive triangles by pairs of extensions at each other ridge. The first residual capacity is $\min(r,t+1-r)$.
+\[E=\binom s2+e+l,\qquad B=\binom s3+B_Z+x-L.\]
+
+\evidence{PE2}{Mixed negative triangles}
+\refs{Inputs: \nd{PE1}}
+Charge only cross contributions in $L=W_2+h_1+2h_2$. The two integer lower bounds follow from $2h_a\le(j-1-a)W_a$.
+\[L=W_2+h_1+2h_2=l-t+W_0+h_1+2h_2.\]
+
+\evidence{WT1}{Directional graph estimate}
+\refs{Inputs: \nd{CQ2}}
+The projection identity gives $Q-Q^2$ for the cross squares. Decompose squared basis coefficients into permutations and use convexity at fixed $x$.
+\[D/w+w\operatorname{tr}[(I+M/2)^{-1}(Q-Q^2)].\]
+\[(l-1)(1-x)+2wx(1-x)/(l+2).\]
+
+\evidence{ST1}{Star compression}
+\refs{Inputs: \nd{FL2}}
+Give centers and leaves opposite signs and remove the mean. Enlarging the star block to $\tau I$ reduces the negative contribution. At most $k$ positive directions remain.
+\[s+l/s-(s-l)^2/(sp)\]
+
+\evidence{RU2}{Three ridges}
+\refs{Inputs: \nd{RU1}, \nd{FL1}}
+Close connected triples use at most $d+2$ vertices. Bound the sum of two singular values by $\sqrt2\|C\|_F$. The boundary case gives a fourth and fifth sum at most eleven.
+
+\evidence{FL3}{Extension corrections}
+\refs{Inputs: \nd{FL2}}
+A negative clique can give three near extensions, a positive one at most two. At $\ell=2$ the extra cost is at most $\binom{w+1}2$.
+\[(w+4)a/3+d/2,\quad (w-2)a/3+\min(2a,(w-1)d/2)+\min(d/2,wH),\quad (w+1)a/3+\binom{w+1}2H .\]
+
+\evidence{FL4}{Signed allowance}
+\refs{Inputs: \nd{FL3}}
+Use $i+\ell\le p$ to distribute distant positive terms. Deduct purely distant negatives before comparing with the separate distant bound.
+
+\evidence{FL5}{Largest graph core}
+\refs{Inputs: \nd{FL3}}
+Cliques larger than $(g+1)/2$ are mutually exclusive. Each crossing triangle uses two star edges. Outside columns have at most three graph neighbors.
+
+\evidence{CQ6}{Small families}
+\refs{Inputs: \nd{CQ5}\quad Checks: \hyperlink{ccore}{\texttt{core.py}}}
+Use the tail bound only when $n=m-k>0$. Enumerate $2\le p\le m-a_0$ through $j=m-p+2$ for ranks five through twelve.
+
+\evidence{FL6}{First restrictions}
+\refs{Inputs: \nd{FL4}, \nd{FL5}, \nd{CQ6}\quad Checks: \hyperlink{clayers}{\texttt{layers.py}}}
+Reserve the negative magnitude $j-2$ before equalizing the remaining sum. At $m=66$ one has $m^2-65m-50>0$. The surviving cases require $m\ge23$ and $p\ge8$.
+
+\evidence{FB2}{Unbounded first degree}
+\refs{Inputs: \nd{FL2}, \nd{FL6}}
+The first degree and optional second prefix dominate the remaining mean. Cancel $p^3$ before comparing with $\sqrt{kW^3}$. Round strict integer bounds in the weaker direction.
+\[W=k(y+2x-S^2)-(a-S)^2.\]
+\[6k^2(B-\binom p3)>k^2(S^3-y-6x)+(a-S)^3-\sqrt{kW^3}.\]
+
+\evidence{ST2}{Matching units}
+\refs{Inputs: \nd{ST1}, \nd{RU2}, \nd{FB2}}
+A matching of length $L$ gives $L-1$ units of each sign. A center adds another negative unit. Concentrate the residual negative square mass.
+\[6(B-\binom p3)>B_0-y-6x+a-b+1-(1+W)^{3/2}.\]
+
+\evidence{FB1}{Near pairs}
+\refs{Inputs: \nd{FL4}}
+Four, five or six contacts in two triples force at least two, four or six distinct label pairs. Each determines the distant face. Use costs $\binom i2$ within a group.
+
+\evidence{ST3}{Triple capacity}
+\refs{Inputs: \nd{FB1}, \nd{FL3}}
+Charge the two largest group stars at their actual sizes. Without an internal triangle each contact beyond two forces a unique pair of distinct labels.
+
+\evidence{ST4}{Whole stars}
+\refs{Inputs: \nd{ST3}}
+A star or single-edge class has capacity $i-1$. Two stars with $h\ge2$ share their center. Four contacts require two common leaves.
+
+\evidence{FL7}{Graph lower bound}
+\refs{Inputs: \nd{FL6}, \nd{Graph}}
+For a nonstar tree test $b+g/b$ at both degree endpoints. Its upper bound $g+0.1$ allows the saving $(g-10)b$ after normalization.
+
+\evidence{FL8}{Stronger cross term}
+\refs{Inputs: \nd{FL7}, \nd{CQ2}}
+At most five directions occur. Bound four residual quadratics at their peaks. For ten faces use $\min(40-s,20+s/2)$.
+
+\evidence{FL9}{Rational intervals}
+\refs{Inputs: \nd{FL8}\quad Checks: \hyperlink{cfloor5}{\texttt{floor5.py}}}
+Split at each integer and test any interior quadratic minimum. The 56 intervals cover the eight- and nine-face checks, the 23-face exclusion and the ten-face check.
+\[(c+v)f+(u-v)f^2/4+\Phi/(4u)-n+D/(v+\alpha\eta)+\eta(\alpha-1)^2/\alpha\le10-\beta(5-f).\]
+
+\evidence{FB3}{Outside size}
+\refs{Inputs: \nd{FB1}, \nd{FB2}, \nd{FL9}\quad Checks: \hyperlink{cboundary5}{\texttt{boundary5.py}}}
+For $y\le18$ use the bound $y+2$ for remaining ridges and the largest negative clique. The only remaining pair with $m\le27$ is $(27,8)$, excluded using the same second degree in both tests.
+
+\evidence{ST5}{Sizes 28 through 30}
+\refs{Inputs: \nd{ST2}, \nd{ST4}, \nd{FB3}\quad Checks: \hyperlink{cfaststars}{\texttt{faststars.py}}, \hyperlink{cprofile5}{\texttt{profile5.py}}}
+Check the five pairs at 28 and 29 and two at 30, including $y=19,20$. Thus $m\ge31$ and $y\ge21$.
+
+\evidence{WT2}{Reduced prefix}
+\refs{Inputs: \nd{WT1}, \nd{ST5}, \nd{Inv2}, \nd{Graph}, \nd{FL9}}
+For $p\le g-10$ use $4(g-8)>2(g-1)$. The two bounds $21+s/2$ and $44-s$ intersect at $86/3$.
+
+\evidence{TS2}{Clique columns}
+\refs{Inputs: \nd{WT2}}
+Merging common columns gives at least $v$ eigenvalues at least $3/2$. For $v=5,6$ retain the additional contributions $1,1/2$ respectively.
+\[\|xu+By\|^2+(3/2-\rho)\|y\|^2\ge 2(s-v)x^2/(1+3v/(3-2\rho))\ge\rho x^2\]
+
+\evidence{XC1}{High ridges}
+\refs{Inputs: \nd{G1}, \nd{Sign}}
+Use $(j+2)f=x+1-(f-1)^2$. In the last interval $A=k-1$ and $A+B\ge k^2$ give the two-root sum bound.
+\[H^2w(1-w)\le A+Bw,\quad A=j(k-2-j)(k-3-j)/2,\quad B=H(p-j)-k.\]
+
+\evidence{XC2}{Star degree}
+\refs{Inputs: \nd{XC1}, \nd{FL1}, \nd{FB1}}
+The $r$ difference columns at a present center force $r$ squared singular values at least one. Reserve $(r-k+1)_+$ in the tail to obtain $i\le2t-13$.
+
+\evidence{PF1}{Pairs outside a star}
+\refs{Inputs: \nd{FB1}}
+Pay first for pairs in the opposite group. Equal labels force the third vertex to be the center. Fixing a label leaves at most $t-i-1$ choices.
+
+\evidence{XC3}{Shared leaves}
+\refs{Inputs: \nd{ST5}, \nd{PF1}}
+Account separately for $\binom\ell2,\binom{\ell-1}2,\ell c,\binom c2$. At $\ell=2$ the larger gain consumes four cross edges.
+
+\evidence{XC4}{Triple contacts}
+\refs{Inputs: \nd{FB1}, \nd{ST3}\quad Checks: \hyperlink{cfastcross}{\texttt{fastcross.py}}}
+Run each of the three contact counts through both endpoints. Two common labels determine the triple. The outside contribution is at most $w+\binom w3$.
+\[\begin{gathered}x+y-2-xy+c\le a,\\2(x+y)-5-xy+c-\binom c2\le a+b',\\\binom x2+\binom y2\ge x+y-2+2a+b'.\end{gathered}\]
+
+\evidence{PF2}{Graph degrees}
+\refs{Inputs: \nd{FL5}\quad Checks: \hyperlink{cprofile5}{\texttt{profile5.py}}}
+Generate degrees in decreasing order. Edge switching preserves graphicality. After deleting a vertex subtract the largest degree sum on nonneighbors to bound triangles.
+
+\evidence{PF3}{Excluding degree eight}
+\refs{Inputs: \nd{ST5}, \nd{PF1}, \nd{PF2}, \nd{Inv2}\quad Checks: \hyperlink{cprofile5}{\texttt{profile5.py}}}
+At $m\ge72$ the inverse bound contradicts $m^2-70m-75>0$. In the range 31 through 71 only 366 cases of size 32 reach the final comparison.
+
+\evidence{WT3}{Eleven faces}
+\refs{Inputs: \nd{WT2}, \nd{CQ1}\quad Checks: \hyperlink{cweighted5}{\texttt{weighted5.py}}}
+If tight constraints fail to span the nonzero support, perturb in both directions. The resulting vertex test has ninety cases in three classes.
+
+\evidence{XC5}{Degree nine}
+\refs{Inputs: \nd{XC2}, \nd{XC3}, \nd{XC4}, \nd{PF3}, \nd{WT3}\quad Checks: \hyperlink{cdeg9}{\texttt{deg9.py}}, \hyperlink{cfastcross}{\texttt{fastcross.py}}}
+The quadratic obstruction starts at 77. Check degree nine through size 76 and the case $y=21$ with $q\le9$.
+\[6(R+(\ell-t)_+)<2(p+2)A+2c(e-A)-(2c-3)D.\]
+
+\evidence{TS1}{Joint convexity}
+\refs{Inputs: \nd{WT1}}
+The stationary point is $(b-\ell+t)/(2t)$ clipped to $[0,1]$. Maximization over fixed-$x$ convex functions preserves convexity.
+\[(l-1)(1-x)+(b-1)x+tx(1-x),\quad t=2w/(l+2).\]
+
+\evidence{TS3}{Leading value}
+\refs{Inputs: \nd{XC5}, \nd{TS1}, \nd{Graph}, \nd{Inv2}, \nd{CQ6}}
+For $g\ge16$ and $p\le g-6$ the leading bound is $g-3$. Double contacts cancel and cost only $z/s$ on the complement.
+
+\evidence{TS4}{Exterior sizes}
+\refs{Inputs: \nd{TS2}, \nd{TS3}\quad Checks: \hyperlink{ctwospec}{\texttt{twospec.py}}}
+Pair the 28 reference graph profiles with each permitted $s$. The 81 size and degree combinations include three equality cases, allowed by the weak inequality.
+
+\evidence{EX1}{Outside a largest ridge}
+\refs{Inputs: \nd{TS4}, \nd{XC5}\quad Checks: \hyperlink{cfastcross}{\texttt{fastcross.py}}}
+The outer core has at least seventeen faces. For $y=22,23,24$ limit groups to five, six and seven. The resulting minimum is $y=25$.
+
+\evidence{WG1}{Weighted common rows}
+\refs{Inputs: \nd{EX1}, \nd{TS1}, \nd{TS2}}
+Orient by sums and differences at the two endpoints. The three types of columns have private diagonal contributions $0,1+\alpha,2$.
+
+\evidence{WG2}{Least eigenvalue}
+\refs{Inputs: \nd{WG1}\quad Checks: \hyperlink{cspec19}{\texttt{spec19.py}}}
+Combine identical columns and use the functional $(0,1,0)$. At half weight the alternative $(-1,4,0)$ has squared norm seventeen. Divide only for $d_i>\rho>0$.
+\[(1+2\alpha)(s-v)+(2+2\alpha)u+3(v-u).\]
+\[\begin{gathered}(s-v)(a^\top c_0)^2\ge\rho\left(\|a\|^2+\sum (a^\top c_i)^2/(d_i-\rho)\right),\\\min d_i>\rho.\end{gathered}\]
+
+\evidence{WG3}{Residual moments}
+\refs{Inputs: \nd{WG2}, \nd{TS3}}
+The two remaining faces give at most two eigenvalues of either sign. A square bound of twelve gives positive trace at most $13/3$. Above degree six reserve a seven-clique.
+\[q^3/4-n-6E-6\binom s3-2(t+1)a+6\binom j3<V^{3/2}.\]
+
+\evidence{WG4}{Twenty exterior faces}
+\refs{Inputs: \nd{WG3}\quad Checks: \hyperlink{cspec19}{\texttt{spec19.py}}}
+For nineteen faces split at $s=9,10$. The three margins $17/700,1/9600,29403/3777200$ are positive.
+
+\evidence{PE3}{Sizes 35 through 38}
+\refs{Inputs: \nd{PE2}, \nd{WG4}, \nd{XC5}\quad Checks: \hyperlink{cfastpeel}{\texttt{fastpeel.py}}}
+Enumerate ten pairs by decreasing actual degree and cut size. Each deletion strictly decreases the number of faces. Stop at the global signed bound.
+
+\evidence{TW1}{Weighted graph spectrum}
+\refs{Inputs: \nd{PE3}, \nd{WG2}\quad Checks: \hyperlink{cspec20}{\texttt{spec20.py}}}
+For $g\ge18$ test $a-1+2g/a$ at $3,g-5$. Both are at most $g-3$. A residual eight-clique saves another four.
+
+\evidence{TW2}{First two terms}
+\refs{Inputs: \nd{TW1}, \nd{WG3}}
+At $s=10$ the elimination remainder is $2-r/10-(20-1.1r)/11=2/11$. The net cut term is nondecreasing, allowing $2z$.
+
+\evidence{TW3}{Further prefixes}
+\refs{Inputs: \nd{TW2}}
+Inertia limits both signs to $z$ entries. Split $z=4$ at sum $20.5$. At $z=3$ the extreme cross Gram matrices are $2J$ and $3I-J$.
+\[3x+2\sqrt6\sqrt{x(1-x)+y(1-y)}\le(3+\sqrt{66})/2<5.77,\]
+
+\evidence{TW4}{Twenty-one exterior faces}
+\refs{Inputs: \nd{TW3}\quad Checks: \hyperlink{cspec20}{\texttt{spec20.py}}}
+For twenty faces split at $9,10,11,16,17$ and match the 28 graph vertices to the residual spectrum. The smallest margin is positive at $s=11$.
+
+\evidence{UN3}{General covers}
+\refs{Inputs: \nd{UN2}, \nd{RU1}}
+The exceptional repeated edge gives third-order principal minors 153 or 45. With no other distinct pair, the union has at most $d+L-1$ vertices.
+
+\evidence{SR1}{Main-block increments}
+\refs{Inputs: \nd{G1}}
+The loss after subtracting the leading power decreases with $\alpha$. Pair the interlacing tails at opposite ends and concentrate excess negative square mass at modulus $c$.
+\[G_2=s^2-D^2/2-b^2,\qquad G_3=s^3-3LD^2/4-b^3.\]
+\[G_3-I_3+c^3<(w+c^2)^{3/2}.\]
+
+\evidence{CR1}{Completing three centers}
+\refs{Inputs: \nd{TW4}, \nd{H10}, \nd{H14}, \nd{UN3}, \nd{Inv2}, \nd{SR1}\quad Checks: \hyperlink{ccom3}{\texttt{case\_com3.py}}}
+Each ordinary vertex contributes $J_3-I$. The two graph blocks give six and twelve. The 21-face lower bound limits the cross term to $6y-63$.
+\[L/2<\frac12(p+\sqrt{(p-2)^2+8(y-1)})+\frac{6y-63}{L/2-2}.\]
+
+\evidence{CR2}{Augmented spectra}
+\refs{Inputs: \nd{CR1}}
+Elimination gives $-(2-\rho)(p-\rho)$. The three ordinary roots lie in $(-2,-1),(0,1),(2,2.18)$. Removing the two largest roots costs fewer than ten squares.
+
+\evidence{SR2}{Three ridges without a core}
+\refs{Inputs: \nd{RU1}, \nd{UN3}, \nd{Sign}}
+Distinct outside points would force equal deleted pairs and a common core. Thus at most five neighbors occur. Double contacts with a fourth clique cancel.
+
+\evidence{SR3}{Mixed pairs}
+\refs{Inputs: \nd{SR2}\quad Checks: \hyperlink{csep3}{\texttt{sep3.py}}}
+A nonedge bounds the positive triangles by $(n-2)(p-2)/2$. Count in both directions and divide by $n-p$ when positive.
+\[\max_{0\le t\le h}\left(2t-\max(l,t)+\min(K+e,(p+\nu)e-3t)\right).\]
+
+\evidence{CR3}{Common-core increments}
+\refs{Inputs: \nd{CR2}, \nd{SR3}}
+For $i=3$ use $21(c-3)\le r$. The graph-face cubic contribution is $7+54+36=97$. Mixed pairs lack positive graph extensions.
+
+\evidence{CR4}{Exact moment comparison}
+\refs{Inputs: \nd{CR3}, \nd{SR1}\quad Checks: \hyperlink{ccom3}{\texttt{case\_com3.py}}}
+Scale by $8w,32v$. Compare the squared scaled cubic margin to twice the corrected cube. Enumerate nonedges from the strict $16r$ threshold.
+
+\evidence{CR5}{Third degree with a core}
+\refs{Inputs: \nd{CR4}, \nd{H6}, \nd{Graph}, \nd{H4}}
+The graph spectrum shifts by two. Round the cross term upwards. At degree 73 the choice $D=40$ gives $V/D+DA/4<1/2$, so the degree is at most 72.
+\[\binom{t+1}2+Kt+(t+A-K)^2/(4(A/t-2)).\]
+
+\evidence{SR4}{Two terms without a core}
+\refs{Inputs: \nd{SR1}, \nd{SR3}, \nd{Inv2}\quad Checks: \hyperlink{csep3}{\texttt{sep3.py}}}
+The root bound gives $z\le p+33$. The mean loss vanishes at $p\ge z+6$. For $z\ge80$ test the normalized endpoints for $0\le j\le33$.
+\[L< p+\sqrt{p^2+4p+8z-4}+24.\]
+\[w\le5z+(j+3)^2/2,\quad G_3-I_3\ge4.5z^2+jz(z-1)-79z-3(2z+12)(j+3)^2/4.\]
+
+\evidence{SR5}{Third degree without a core}
+\refs{Inputs: \nd{SR4}, \nd{H14}, \nd{H10}, \nd{H6}, \nd{H4}\quad Checks: \hyperlink{csep3}{\texttt{sep3.py}}}
+The fourth degree is at most 58 and $y\le232$. At third degree 73 the two choices $D=33,26$ both lead to contradictions.
+\[2\gamma+(2t-2)r+2\sqrt{10tr\gamma}\le K(t-v),\]
+
+\evidence{CR6}{Two leading ridges}
+\refs{Inputs: \nd{CR5}, \nd{SR5}, \nd{UN3}}
+The off-diagonal Gram error is at most one. Check $p=1,72$ by convexity. At 311 the smaller determinant margin $18.6\cdot13.6-248.8$ is positive and increasing.
+\[y<3p-8+2(5-f)+gf+2\sqrt{4yf(1-f/5)}.\]
+
+\evidence{MX3}{Three power increments}
+\refs{Inputs: \nd{SR1}}
+At all three equalization levels the gradient is nonpositive and ordered. Moving prefix mass to the first two entries only decreases the objective.
+
+\evidence{DP1}{Single distant clique}
+\refs{Inputs: \nd{CR6}, \nd{PA2}, \nd{PA7}, \nd{UN3}, \nd{MX3}}
+For $i=1$ retain $(p-3)_+$ positive and $p$ negative units. For $i=2$ the two lost positive roots contribute $4\sqrt2<6$.
+
+\evidence{DP2}{Two distant cliques}
+\refs{Inputs: \nd{DP1}, \nd{H6}, \nd{RU1}}
+At $d_0=4$ connectivity is forced. The squared norm bound nine gives lower endpoint $-3$. At $q=23$ the correction $4/(q^2-1)+V/(q-8)$ is below $1/2$.
+
+\evidence{DP3}{Intermediates}
+\refs{Inputs: \nd{DP2}, \nd{SR2}}
+Eight neighbors or four positive extensions would force a common deletion. Each new clique gives at most three positive crossings with $U$ and at most two between them.
+
+\evidence{DP4}{Moment alternatives}
+\refs{Inputs: \nd{DP3}, \nd{SR1}\quad Checks: \hyperlink{cdistant5}{\texttt{distant5.py}}}
+Use both tests for $q\ge23,z\le q+6$. Otherwise use the one-clique test when $n\ge49$, $q=1$ or $q\ge23$.
+
+\evidence{LT2}{Forest comparison}
+\refs{Inputs: \nd{LT1}, \nd{B0}}
+Averaging orientations cancels off-group terms. Telescope the prefixes. Deleting and restoring a nonleaf edge costs two. Multiple edges cost at most the cycle rank.
+
+\evidence{LT3}{Excess labels}
+\refs{Inputs: \nd{LT2}}
+A distant component joining $h$ label components needs at least $2h$ outside vertices. Hence $z\ge2(c-1)$. At equality in the label bound at most two distant faces remain.
+
+\evidence{LT4}{First-failure degrees}
+\refs{Inputs: \nd{LT3}, \nd{L1}, \nd{Inv2}, \nd{FD1}}
+For $2y\le m$ only $a=y$ can escape. Apply the forest and unicyclic estimates. At equality of the halves the inverse and forest bounds give a sum below $m+2k$.
+
+\evidence{LT5}{Matching restrictions}
+\refs{Inputs: \nd{LT4}}
+An oversized block avoiding $D$ is a tree of near ridges. Three outside vertices give disjoint edges. At distance three each difference set supports at most one matching.
+
+\evidence{FR1}{Distant base spectrum}
+\refs{Inputs: \nd{PA3}, \nd{PA4}, \nd{PA7}, \nd{UN3}, \nd{SR1}}
+Discard at most six matched endpoints in contact with the old block. Retain $t-8$ unit pairs. The square allowance is $32+16-1=47$ and the cubic allowance at most 96.
+
+\evidence{GP1}{Graph moments}
+\refs{Inputs: \nd{PA7}, \nd{Graph}, \nd{SR1}, \nd{CR6}}
+Each triangular section has incidence image of squared norm at most two. Raising the three lowest starting values still respects $g+9$.
+
+\evidence{MX1}{Mixed leading pair}
+\refs{Inputs: \nd{GP1}, \nd{SR1}, \nd{RU1}, \nd{UN3}\quad Checks: \hyperlink{cmixed5}{\texttt{mixed5.py}}}
+The unique common edge gives a column Gram bound $J+2I$. Distant column squares total at most twelve. The two-term excess satisfies $2qe+e^2/2\le28$.
+\[C^\top(rI-G)^{-1}C\preceq\frac{f+2+2f/(r-m-2)}{r+1}I,\qquad r>m+2.\]
+
+\evidence{MX2}{Small remainder}
+\refs{Inputs: \nd{MX1}, \nd{SR4}}
+Three distant columns couple to the constant vector at cost at most $18/p$. For $p\ge21,t\le18$ the interpolation remainder is at most $1/4$.
+
+\evidence{MX4}{Mixed extensions}
+\refs{Inputs: \nd{MX2}, \nd{SR3}}
+Two cliques permit at most five nongraph neighbors. Near and distant graph columns allow seven and eight. Missing the second star saves $(q-3)_+$.
+\[P\le2e+(1-\sigma)\min(e,\binom h2,h(q-1))+\rho\min(e,\binom{h_*}2,2\binom q2).\]
+
+\evidence{FR2}{Exterior increment}
+\refs{Inputs: \nd{FR1}, \nd{MX4}}
+Bound extra edge pairs by $\binom{z-21}2$ and use $3t+P\le(q+1)e$ for two cliques. The resulting quadratic has vertex $jz/8$.
+\[c+\min(Le,(B-6)e+8\binom z2-4e^2/z),\]
+
+\evidence{FR3}{Distant small degrees}
+\refs{Inputs: \nd{FR2}, \nd{MX3}, \nd{CR6}\quad Checks: \hyperlink{cfar5}{\texttt{far5.py}}}
+Equal degrees start at $q+1/2$. Otherwise minimize over $p\ge q+1$. Treat $z=0$ separately to avoid division.
+
+\evidence{NP1}{Near spectrum}
+\refs{Inputs: \nd{PA4}, \nd{PA7}, \nd{RU1}, \nd{UN3}, \nd{MX1}}
+The third eigenvalue is at most $z+4$. Use slopes of the concave envelope. Three positive and two negative terms cost at most $5\ell^2$ squares.
+\[x=\max(a,l/2,s/3),\quad u=\max(l-x,(s-x)/2),\quad v=s-x-u.\]
+
+\evidence{NP2}{Two-clique traces}
+\refs{Inputs: \nd{NP1}, \nd{H6}}
+In the cubic expansion of $J+SS^{\mathsf T}$ the mixed graph term cancels the diagonal term. With no common face count the two exclusive columns.
+\[3(\|JS\|_F^2-au_P-bu_Q+2G_{12}M_{12}).\]
+
+\evidence{NP3}{Near nongraph ridges}
+\refs{Inputs: \nd{NP2}, \nd{MX4}, \nd{CR6}\quad Checks: \hyperlink{cnear5}{\texttt{near5.py}}}
+Enforce edge, nonedge and negative-triangle capacities simultaneously. Take the smallest feasible $\rho$ and check all three adjacency indicators for $h=0,1$.
+
+\evidence{MX5}{Mixed cases}
+\refs{Inputs: \nd{MX3}, \nd{MX4}\quad Checks: \hyperlink{cmixed5}{\texttt{mixed5.py}}}
+Enforce $p\ge21-z+g$. Failure of the two-clique size condition forces $q+z-g<21$. Check both placements of a ridge near only the third center.
+
+\evidence{GP2}{Graph stars}
+\refs{Inputs: \nd{GP1}\quad Checks: \hyperlink{cgp5}{\texttt{gp5.py}}}
+The initial right derivative starts at $n-6$. Removing the center edge gives a second diagonal entry at least $q$. The first comparison needs only $0.9q$.
+\[V=B_3+1-7n-(2q+8)e+6(e-3n(q-1)/2)_++(8e^2/n-2(n+q-2)e)_+.\]
+
+\evidence{AP5}{Near-pair residual rank}
+\refs{Inputs: \nd{FR3}, \nd{NP3}, \nd{MX5}, \nd{GP2}, \nd{TW4}}
+Without a second clique remove another row. Two graph stars use \nd{GP2}, mixed pairs use \nd{MX5}, and nongraph pairs split by proximity.
+
+\evidence{TR1}{Exceptional separation}
+\refs{Inputs: \nd{DP4}, \nd{LT5}, \nd{AP5}, \nd{SR4}, \nd{K3}}
+For $n\le48,p\ge33$ the denominator at 18 is at least 15. Use $3+288/15\le25.5$ and $(2+56/33)/15<1/4$.
+\[s+n+15/2+\nu-(s-18)\delta+2\|Ju\|\sqrt\delta\le y+19/2+(2+56/33)/15<y+39/4.\]
+
+\evidence{TR2}{Second degree}
+\refs{Inputs: \nd{TR1}, \nd{PA3}, \nd{K4}\quad Checks: \hyperlink{ctransfer5}{\texttt{transfer5.py}}}
+The trace and determinant give leakage at most $D/(D-1)$ plus $c/(D-1)$ outside the column. At the threshold $(t-1)^2\le128u$ permits $c=2u$.
+\[\|(I-Q)HQ\|_F^2=x(s_1+D-2x)/(s_1D-e)-t^2\le D/(D-1),\]
+
+\evidence{TR3}{At most 160 residual faces}
+\refs{Inputs: \nd{TR2}, \nd{K2}\quad Checks: \hyperlink{ctransfer5}{\texttt{transfer5.py}}}
+Lower the two starting points to $(p-2)_+$ and discard three positive values at most two. Successive deletions give coefficient $18+12=30$, excluding 161 through 310.
+\[\begin{gathered}e\le\binom p2+\binom q2+2(n+z)+r,\\A\le\binom p3+\binom q3+\binom q2+2z+2r+2H-\max(H,L').\end{gathered}\]
+
+\evidence{SQ2}{Necessary costs}
+\refs{Inputs: \nd{SQ1}, \nd{TR3}}
+Combine the second-column output with the covered endpoint. The first elimination uses $10-39/4\le L_1-2t/L_1$. Two costs at most $1/4$ contradict strict failure.
+
+\evidence{P39}{Size 39}
+\refs{Inputs: \nd{TW4}, \nd{PE3}\quad Checks: \hyperlink{ctwentyfive}{\texttt{twentyfive.py}}}
+Test $10\le p\le14$ with $g\le18$. The five survivor counts before the final test are $0,0,3788,303,0$. None passes that test.
+
+\evidence{Y25}{At least 26 outside}
+\refs{Inputs: \nd{P39}, \nd{XC5}\quad Checks: \hyperlink{ctwentyfive}{\texttt{twentyfive.py}}}
+Use $8x-1125>0$ in the tail budget and include both endpoints 141 and 350. The auxiliary degree 27 does not restrict residual ridges.
+
+\evidence{JM1}{Principal powers}
+\refs{Inputs: \nd{SQ2}, \nd{LT4}, \nd{Y25}, \nd{K4}, \nd{UN3}}
+Cross compressions have modulus at most one. Keep entries above the mean, then equalize the rest to minimize the convex sum. Scale by sixty.
+\[a,(d-2)_+,(\min(p,d-1)-2)_+,(\min(q,d-1)-3)_+\]
+
+\evidence{JM2}{Adding a greedy clique}
+\refs{Inputs: \nd{JM1}, \nd{SR2}, \nd{TW4}}
+A new face costs at most $h+2\binom h2=h^2$ in old groups and group pairs. Without a common core save $h-1$.
+\[v+2e+2\sum m_X,\quad v+6e+6G+6\sum B_X.\]
+
+\evidence{DO2}{Exceptional contacts}
+\refs{Inputs: \nd{DO1}, \nd{JM2}}
+After the first neighbor a further exception must lose its unique outside point. Thus at most two occur. Ordinary neighbors are negative in pairs.
+\[2C_0+(h-1)(2\min(b,l_0-1)+h-2)+J_g(D-C_0),\]
+
+\evidence{DO3}{Positive extensions}
+\refs{Inputs: \nd{DO2}, \nd{DP4}}
+A second extension meeting an old group forces two ordinary neighbors. The bound $P+3t\le Ac$ trades each additional positive term for three crossings.
+\[jc+2H_0-\max(H_0,L).\]
+
+\evidence{JM3}{Last batch}
+\refs{Inputs: \nd{JM2}, \nd{DP4}}
+An exterior face positively extends at most one edge inside an upper clique. An old ridge allows at most three insertions. Use the smallest feasible negative-clique parameter.
+\[H=\lfloor\min((s-2)e,(s-2)(e-\binom j2)+v-j)/3\rfloor.\]
+\[G\le\min(2H-L,H-\binom j3)+h(e-(\binom j2-3)_+).\]
+
+\evidence{DO4}{Joint moments}
+\refs{Inputs: \nd{DO3}, \nd{JM3}\quad Checks: \hyperlink{cdim5}{\texttt{dim5.py}}}
+Write $D=e+t-c$ and charge $2hb$ separately. A linear term minus a convex bound plus concave $J$ admits discrete maximization. Subdivide unresolved rectangles to singleton pairs.
+
+\evidence{DO5}{Concentrating increments}
+\refs{Inputs: \nd{JM1}, \nd{G1}}
+Spend the deficit on the first increment before moving to the second. The quotient of cubic and square differences is $u+v^2/(u+v)$.
+
+\evidence{UN4}{Interlacing}
+\refs{Inputs: \nd{UN3}, \nd{K4}}
+Delete up to $k-h-1$ residual faces and apply rank-$h$ interlacing. The strict gap forces $y\ge2(k-h)-1$. Small remainders use rank four.
+
+\evidence{DO6}{Component recursion}
+\refs{Inputs: \nd{DO4}, \nd{DO5}, \nd{LT5}, \nd{TW4}, \nd{UN4}}
+An isolated addition creates at most four cross edges. A joining step leaves at most $o'$ old extensions. At $D=1$ no neighbor outside the first clique exists.
+
+\evidence{DL1}{Tied degrees}
+\refs{Inputs: \nd{DO6}, \nd{LT5}}
+At most $2o$ vertices are nonisolated. A single isolated pair uses at most three external labels. At a tie prefer the near pair.
+
+\evidence{DL2}{Contacts between groups}
+\refs{Inputs: \nd{DL1}, \nd{JM2}}
+Near groups in a positive triangle away from the chosen ridge must delete the same point. One distant group gives at most two positions and two distant groups at most four common choices.
+
+\evidence{DL3}{Distance two}
+\refs{Inputs: \nd{DL1}, \nd{FD4}, \nd{DO4}}
+A distance-two connection costs two missing vertices. Start with a largest component. Each ordinary face has at most $r+1$ neighbors of the specified type.
+
+\evidence{P40}{Size 40}
+\refs{Inputs: \nd{Y25}, \nd{PE3}, \nd{XC3}\quad Checks: \hyperlink{cfaster40}{\texttt{faster40.py}}}
+Three contacts force a triangle. The second distant degree is at most $g+1-s-v$ for a shared distant face and $z-s$ otherwise. Use the larger bound.
+
+\evidence{JP1}{Fourth residual spectrum}
+\refs{Inputs: \nd{UN4}, \nd{CR1}, \nd{TW4}}
+Five overlaps on four ridges force a common core. For $b\ge21$ use $2b/(b-11/4)\le168/73$ and $(23+168/73)/23.25<5/4$.
+\[( (x+1)I-D^\top D)^{-1}=[I+D^\top((x+1)I-DD^\top)^{-1}D]/(x+1).\]
+
+\evidence{JP2}{Negative diagonal}
+\refs{Inputs: \nd{JP1}, \nd{SQ1}, \nd{TR1}, \nd{H6}}
+The compressed diagonal is $-\rho/s$. Subtract $\rho^2/s^2$ from the perpendicular squared norm. Completing the square cancels the quadratic term.
+\[\left[\frac{(i-1)s+c+(i-2)\rho-\rho(s-L)}{s(s-L)-\rho}\right]_+\]
+
+\evidence{RF1}{Exact restoration}
+\refs{Inputs: \nd{JP2}, \nd{SQ2}}
+Add only already covered faces. The two-dimensional compression test checks both diagonal signs and the determinant. The first term uses $L_1^2-2t\ge L_1$.
+\[(x-h)(x-\binom{j+1}2+b)=M\]
+\[(E+\rho/s)(s+E-L)\ge(v+c)/s-\rho^2/s^2\]
+
+\evidence{RF2}{Single contact}
+\refs{Inputs: \nd{RF1}, \nd{AP5}, \nd{PA3}, \nd{TW4}}
+The vectors $(2,-1,1)$ and $(3,-3,0)$ attain equality at the two specified nongraph points. Bound the resolvent numerator by $a(x+1)-c-2\epsilon$.
+\[m_X\le a_X,\quad 2a_X-m_X-k_X\ge c_X+2\epsilon.\]
+\[[M-(c+42)/(x+1)]/(x-1),\]
+\[(sE+1)s(s+E-L_2)\ge s(s+c)-1\]
+
+\evidence{RF4}{Contact deductions}
+\refs{Inputs: \nd{RF2}, \nd{JM3}, \nd{PA2}}
+For a near pair the differences are $3(4-1)$ and $3(8-1)$. Distant double contacts cancel to rank at most one. At $D=7$ the loss $4/(D(D-3))$ is below $1/5$.
+
+\evidence{RF3}{Three distant columns}
+\refs{Inputs: \nd{RF1}, \nd{SR4}}
+Each of the $i$ intersection faces contributes one after completion. The matching and distant contacts contribute $i(s-1)$ and $2(2-i)$.
+
+\evidence{JP4}{Three special steps}
+\refs{Inputs: \nd{SQ1}, \nd{SR4}, \nd{TR1}, \nd{H6}}
+Use $L_3^2+L_3/2-21/2=6n$ and $2+4/(L_2-2)\le7/2$. At $19/2$ the remaining margin is one half.
+\[L_3=(\sqrt{96n+169}-1)/4,\quad L_2=2\sqrt y,\quad L_1(x)=1+\sqrt{2(x+y)}.\]
+\[\frac{2+(4+n)/p}{p-L_3},\quad \frac{y+2}{d(d-L_2)},\quad \frac{1+y/a}{a-L_1(a)}\]
+
+\evidence{JP3}{Scaling columns}
+\refs{Inputs: \nd{JP2}\quad Checks: \hyperlink{cjoint}{\texttt{joint.py}}}
+For $t\ge1$ use $(tx-h)(tx-a)\ge t(x-h)(x-a)$ on the admissible range. An affine ratio with positive denominator has no strict interior maximum.
+
+\evidence{DG1}{Five ridges}
+\refs{Inputs: \nd{TR3}, \nd{TW4}, \nd{H2}, \nd{RU1}, \nd{UN3}}
+A complete near graph without a common center lies in one face, giving at most four repetitions. Three bridges of a unique distant pair cannot fit pairwise in common rows or columns of a two-by-two array.
+\[(0,0,4,4),(1,0,4,5),(6,0,4,5),(3,2,4,22/5),(4,4,5,22/5).\]
+
+\evidence{DG2}{Five-column compression}
+\refs{Inputs: \nd{DG1}, \nd{Sign}\quad Checks: \hyperlink{cfivedeg}{\texttt{fivedeg.py}}}
+Common-face matching terms have negative sign. After congruence the worst near terms use both degrees at $s$. The fractional comparison is strictly below $4.4^2$.
+\[\omega-6\le\sigma K_{ij}\le s_i+s_j-s+\omega-1,\]
+
+\evidence{DG3}{Cross squares}
+\refs{Inputs: \nd{DG2}, \nd{H6}}
+At multiplicity $t\le5$ use $t(t-1)(t-2)\le10\binom{t-1}2$. Deduct $2f(s+3)$ for distant pairs and divide by $s-4$.
+\[4s_i-f_i(s_i-2)+\sum_{X'\supset R_i}[(t_{X'}-1)^2-(t_{X'}-1)].\]
+\[\begin{gathered}S_5(N)-m-10\le-y-D+(R+c/13)/u+5u/289-(s-\omega)\delta\\{}+\operatorname{tr}(P_0W)+u(\delta-\delta^2/5).\end{gathered}\]
+
+\evidence{DG4}{Fifth degree at most 16}
+\refs{Inputs: \nd{DG3}, \nd{Inv2}\quad Checks: \hyperlink{cfivedeg}{\texttt{fivedeg.py}}}
+Order $v_i$ before applying the prefix bound. Use $\delta^2\ge\delta x/2-x^2/16$ with common $u,x$ across ranks.
+\[M_0/k+jh+\sum_{i=1}^j\max_{0\le v\le1}\{(a_i-a_{i-1}-h)v+kv(1-v)\}.\]
+\[y+D-R/u-5u/289+j(17-\omega-u)+ux(8j-x)/80.\]
+
+\evidence{JM4}{Size and remainder}
+\refs{Inputs: \nd{JM3}, \nd{JP4}, \nd{JP3}, \nd{DG4}, \nd{P39}\quad Checks: \hyperlink{cjoint}{\texttt{joint.py}}}
+The two thresholds imply $y\ge46$. The fifth original degree is at most sixteen. At $z=44$ the last residue must satisfy $w\le41$.
+
+\evidence{RF5}{At most 115 faces}
+\refs{Inputs: \nd{RF4}, \nd{RF3}, \nd{JM4}\quad Checks: \hyperlink{cfine5}{\texttt{fine5.py}}}
+At $M=116$ the distant branch needs $y\ge38$. For each $D,e$ raise the first degree to $116+e-y-D$ before testing the first three blocks.
+
+\evidence{DO7}{Dimension at most eight}
+\refs{Inputs: \nd{DO6}, \nd{P40}, \nd{RF5}\quad Checks: \hyperlink{cdim5}{\texttt{dim5.py}}}
+From $41\le3y+4$ obtain $y\ge13$. Then $D\le(116-y)/2$ and $2p\ge y-44$. For $r\ge18$ use the relaxed test at eighteen.
+
+\evidence{DL4}{Dimension at most five}
+\refs{Inputs: \nd{DL2}, \nd{DL3}, \nd{DO7}, \nd{RF5}, \nd{JP3}\quad Checks: \hyperlink{clow5}{\texttt{low5.py}}}
+Both restoration costs decrease with $D$. Already at $y=13$ the distant cost $4/(2\sqrt y-2)$ is below $3/2$. Separate shared faces and singleton degrees.
+
+\evidence{LK1}{Choosing a vertex}
+\refs{Inputs: \nd{XC1}, \nd{TW4}, \nd{LT5}, \nd{RF5}, \nd{P40}}
+Each of nine faces contains one of the two rarest points, forcing at least five extra occurrences at the second. The other $r-1$ points have at least 21 omissions together.
+
+\evidence{LK5}{Dimensions two and three}
+\refs{Inputs: \nd{LK1}, \nd{LK2}, \nd{LK4}\quad Checks: \hyperlink{clink5}{\texttt{link5.py}}}
+Test $11\le t\le m-15$ and $b\le m-t-5$. The common link bound is two. Split off the four highest external degrees.
+
+\evidence{LI3}{Eight omissions}
+\refs{Inputs: \nd{LI2}, \nd{LK3}, \nd{LK1}\quad Checks: \hyperlink{cinertia5}{\texttt{inertia5.py}}}
+At $t=7$ use rank-one interlacing after clique deletion. Rank four controls the next two prefixes with slope three. Only $j=3,4$ remain.
+
+\evidence{AN3}{Near vertex choice}
+\refs{Inputs: \nd{AN2}, \nd{LI3}, \nd{TW4}}
+Before the first ridge missing the core, every clique contains the chosen point. The external maximum degree is $u$ or $u-1$. If no core is missed, retain 21 faces.
+
+\evidence{AN4}{Distant vertex choice}
+\refs{Inputs: \nd{AN2}, \nd{LK1}, \nd{RF3}, \nd{LI3}}
+Both orientations give at least $D+q-2$ outside faces. The large root from eliminating the first clique solves $x(x-1/2)=2y+4-c$.
+
+\evidence{AN5}{Eight faces}
+\refs{Inputs: \nd{DL2}, \nd{LI3}, \nd{TW4}, \nd{DO4}}
+The $c$ common vertices contribute at most $c(v-8)$ occurrences. Each contact needs $c-1$. Connectivity of both groups forces $n-\ell\ge8$.
+\[D_0=2h\max(0,v-\lfloor c(v-8)/(c-1)\rfloor).\]
+
+\evidence{K5}{Rank five}
+\refs{Inputs: \nd{G1}, \nd{DL4}, \nd{LK5}, \nd{AN3}, \nd{AN4}, \nd{AN5}, \nd{Y25}\quad Checks: \hyperlink{cwide4run}{\texttt{wide4run.py}}, \hyperlink{cwide5run}{\texttt{wide5run.py}}}
+Only dimensions four and five remain. Test $41\le m\le115$ with the first degree capped by $t-1,115-t$ and, in the distant case, $y+2$. Retest each surviving degree and common-face choice.
+\[\max(10,D,41-t)\le b\le\min(t-1,115-t),\qquad t=y+D-e,\]
+
+\clearpage\section{Dimension bounds through dimension thirteen}
+\evidence{CI1}{Critical two-step count}
+\refs{Inputs: \nd{G3}, \nd{K1}, \nd{K2}, \nd{K3}, \nd{K4}, \nd{K5}, \nd{P267}, \nd{Sign}, \nd{PC1}}
+Three and four occupied cells have signed sums of modulus at most one and zero. A same-column pair leaves at most $k-2$ choices, so use $r^2\le(k-2)r$.
+\[z\le2x+8n-D_2+kP+2C+\sum(c^2-2rc).\]
+
+\evidence{CI2}{Small negative cliques}
+\refs{Inputs: \nd{CI1}}
+Each column leaves at least $b-2$ cells outside its first two rows. Use $21u+12/u-30\ge2\sqrt{252}-30>1$.
+\[\Psi\le6k\Phi+3k\sum(d-2K)^2.\]
+
+\evidence{CI3}{Quadratic trace}
+\refs{Inputs: \nd{CI2}\quad Checks: \hyperlink{ccritical}{\texttt{critical.py}}}
+Expand $c^2=c(c-1)+c$. The loss is at most $2K\Phi$. Use $E-2K>6k$ and verify the residual quadratic at three points.
+\[B=4k+8-\delta,\ v=B/2+k-5-1/K,\ t=B+2k-7-v,\]
+\[a=1+v+2t/k,\ D=8+4v+4t/k,\ E=k+B+v+2t/k.\]
+\[(1+a-D+E(k-2)-4Ka)x+Dm(m-1)+4K^2am.\]
+\[kf(b)^2<z+By+(B^2/4+2B-8)x+m(B-4)^2.\]
+
+\evidence{CI4}{Large negative cliques}
+\refs{Inputs: \nd{CI3}, \nd{Inv2}\quad Checks: \hyperlink{ccritical}{\texttt{critical.py}}}
+Since $k-3\ge k/2$, completing the square gives $h<H$. Each outside face adds at most two ordered positive extensions.
+\[h<2\sqrt{2(m-h)u(1-u/k)}-u(k-3-u/2)\le2(m-h)/(k-3),\]
+\[z+By\le(2+3k)x+(8+12k)n-(1+3k)D_2+(7k+H)P.\]
+\[L=(7k-H)((k-2)(k+2)(k+1)-2(m-k-2)).\]
+
+\evidence{CI5}{Critical degree}
+\refs{Inputs: \nd{CI4}\quad Checks: \hyperlink{ccritical}{\texttt{critical.py}}}
+The degree of $mA^2$ is at most five. Six equidistant evaluations determine its Bernstein coefficients. Both adjacent intervals include $m=k^2$.
+
+\evidence{LL2}{Star contacts}
+\refs{Inputs: \nd{XC1}, \nd{G3}}
+Use $H(p-k+1)\ge H^2/L$. The single-contact loss is strictly below two. Integrality then forces at least $1+\lfloor(k-1)^2/2\rfloor$ contacts.
+
+\evidence{LL3}{Vertex choice}
+\refs{Inputs: \nd{CI5}, \nd{LL2}, \nd{LT4}, \nd{LT5}, \nd{Graph}}
+Average these contacts over the $r$ vertices of the ridge. Each contributes to at least $r-1$ counts. For distant pairs use $b\le m-b-d+2$.
+\[ra\ge(r-1)(1+\lfloor(k-1)^2/2\rfloor).\]
+\[d\le\min(t,b,\max(a,t+a-b+2)).\]
+
+\evidence{LL7}{Unbounded intervals}
+\refs{Inputs: \nd{LL6}, \nd{LL1}, \nd{LL3}\quad Checks: \hyperlink{cranges}{\texttt{ranges.py}}}
+For small $b$ the derivative is at most $2/\sqrt{792}<1/9$. For $b\ge35$ the deficit is at least $33-a$. Use the weaker dimension endpoint separately in each estimate.
+
+\evidence{LL8}{Finite boxes}
+\refs{Inputs: \nd{LL7}\quad Checks: \hyperlink{cranges}{\texttt{ranges.py}}}
+The bound $b<a+t$ gives terminal value 147. Split the longest side into disjoint parts. At a singleton apply one common test to the full profile.
+
+\evidence{Dmin}{Dimension floor}
+\refs{Inputs: \nd{LL8}\quad Checks: \hyperlink{cranges}{\texttt{ranges.py}}}
+Test ranks six through nine in dimensions two and three and higher ranks through 267 for $r\le k-7$. Removing common vertices only decreases dimension. Thus $k\le r+6$.
+
+\evidence{SC2}{Projection form}
+\refs{Inputs: \nd{G3}}
+Expand alternating weighted squares. The nonadjacent terms are nonnegative. Isolating consecutive layers gives the two endpoint constraints.
+\[\sum w_i z_i^2-\|\sum(-1)^iz_iH_i\|_F^2=\sum_{i<j}\mathrm{tr}(H_i H_j)(z_i-(-1)^{j-i}z_j)^2.\]
+
+\evidence{SC1}{Compressed top eigenvalue}
+\refs{Inputs: \nd{G3}}
+The remaining $k-1$ eigenvalues cost at least $(x-d)^2/(k-1)$ squares. Substitute $y=d,x/\ell$ in the scaled contraction bound.
+
+\evidence{DF1}{Near stars}
+\refs{Inputs: \nd{LL3}, \nd{LI2}}
+For $c\le4$, $c(\sqrt{c+8}-3)\le2$. The first two terms cost at most $d+c+1$. Adding $c$ covers the positive trace.
+
+\evidence{DF2}{Dimension four}
+\refs{Inputs: \nd{DF1}, \nd{Dmin}, \nd{LL1}, \nd{LL7}, \nd{LL8}\quad Checks: \hyperlink{crange4}{\texttt{range4.py}}}
+Beyond thirteen near faces a face missing two points is necessary, giving $4a\ge41$. For $t\ge100,c\le4$ the correction $2c/(t-2c)$ decreases.
+
+\evidence{D4}{Four-dimensional check}
+\refs{Inputs: \nd{DF2}\quad Checks: \hyperlink{crange4}{\texttt{range4.py}}}
+Apply the same endpoint bounds to all five ranks. The preliminary test at $(23,20,22)$ already handles the degree-seventeen cases.
+
+\evidence{DF4}{Rank six in dimension five}
+\refs{Inputs: \nd{D4}, \nd{LL2}, \nd{LL1}}
+The off-block norm is at most $1/2$, forcing rank times edge count above 25. The layer budget gives $n_3\le2$ and final cut product at most sixteen.
+
+\evidence{DF3}{External components}
+\refs{Inputs: \nd{LL1}, \nd{LL4}\quad Checks: \hyperlink{crange5}{\texttt{range5.py}}}
+Only faces containing the chosen vertex cross the cut. The negative clique Gram matrix is $(r+2)I-J$. A distance-two spanning tree introduces at most one extra point per joining step.
+
+\evidence{DF5}{Capped positive trace}
+\refs{Inputs: \nd{DF1}, \nd{LL6}\quad Checks: \hyperlink{crange5}{\texttt{range5.py}}}
+Capping an increasing concave bound preserves both properties. Subtracting the extra size leaves the first coordinate at least $d\ge c+1$. Generate profiles at the shorter endpoint.
+
+\evidence{D5}{Dimension five}
+\refs{Inputs: \nd{DF3}, \nd{DF4}, \nd{DF5}, \nd{LL7}\quad Checks: \hyperlink{crange5}{\texttt{range5.py}}}
+For $t\ge150$ reduce at fixed $c$, taking the support bound at the right endpoint. Monotonicity in successive degrees covers the tail after the first successful test.
+
+\evidence{DSX1}{Layer sizes}
+\refs{Inputs: \nd{D5}, \nd{DF4}, \nd{LL1}, \nd{DF3}}
+A full-rank three-by-three sign block has Gram determinant sixteen and singular values $2,2,1$. The first three rank-six layers cost at least 89. The long rank-seven tail costs at least 133.
+\[n_j\min(n_{j-1},j(j+1))\min(n_j,n_{j-1})>(k-1)^2,\]
+
+\evidence{DV1}{Adjacent cuts}
+\refs{Inputs: \nd{DF4}, \nd{LL3}, \nd{DSX1}}
+Use $P^2=P$ for the external square bound. Two distinct faces have at most $i+1$ common predecessors, giving degree square sum at most $e+(i+1)n_i(n_i-1)$.
+\[2\sqrt{e_i\phi_i}>G(u_i)+y_i(1-u_i)_++(m-y_i)(1-k+u_i)_+.\]
+\[e_i^2\le n_{i-1}(e_i+(i+1)n_i(n_i-1)).\]
+
+\evidence{SC3}{Grid estimates}
+\refs{Inputs: \nd{SC1}, \nd{DV1}}
+Work on $[v,v+1]/32$. Use opposite endpoints for increasing and decreasing factors. The strict condition $4eD>90f^2$ needs the floor plus one.
+
+\evidence{NX3}{Deficit at a retained vertex}
+\refs{Inputs: \nd{LL1}, \nd{DF4}, \nd{G3}\quad Checks: \hyperlink{czero9}{\texttt{zero9.py}}}
+The identity $(1+7u)^2-32u(1-u)=(1-9u)^2$ excludes degree at most eight. At most two first-layer paths contribute, giving loss at least $4n-2a$.
+
+\evidence{NX5}{Trace and cut edges}
+\refs{Inputs: \nd{DV1}, \nd{LL2}, \nd{NX3}}
+Compression gives $\phi\le x-x^2/9$. The smaller inverse root is increasing, convex and zero at the origin. Count common neighbors separately for equal and distinct omissions.
+
+\evidence{NX6}{Layer table}
+\refs{Inputs: \nd{NX5}\quad Checks: \hyperlink{cproj9}{\texttt{proj9.py}}}
+Round the smaller endpoint bound down on each unit interval. At fixed state keep the largest feasible weight since the outgoing lower bound increases the incoming allowance.
+
+\evidence{SC4}{Rank-ten distance}
+\refs{Inputs: \nd{SC2}, \nd{SC3}, \nd{NX6}, \nd{LL1}, \nd{LL2}\quad Checks: \hyperlink{cschur10}{\texttt{schur10.py}}}
+Scale the four slopes to $0,4,16,64$. Evaluate the negative term at $u+1$. A path of distance $D$ needs $D-1$ intermediate layers.
+
+\evidence{FSZ1}{Fourth trace}
+\refs{Inputs: \nd{CI1}, \nd{CI4}}
+After adding $By$ the coefficient of $C$ is $-v$. Insert its lower bound and complete the square at cost $mA^2/[4(1+v)]$.
+\[\mathrm{tr}\, f(M)^2\le mc^2+(8+4v)m(m-1)+Ax-(1+v)D_2,\]
+
+\evidence{FSZ2}{Polynomial check}
+\refs{Inputs: \nd{FSZ1}\quad Checks: \hyperlink{cb15}{\texttt{b15.py}}}
+Clear $4(1+v)(k-1)^4$. The degrees in $k,\rho$ are at most ten and five. Substitute $u/(1+u)$ or $1+u$ to check nonnegative coefficients.
+
+\evidence{SX1}{Keeping the diagonal}
+\refs{Inputs: \nd{PC3}, \nd{PC4}, \nd{PC5}, \nd{PC6}, \nd{UN3}}
+The single-column square error is at most $(h-1)^2/\sigma$, hence the sum is at most $h^3/\sigma$. Linearize the square root by its tangent.
+\[R\le W_*+s(1-t)+tH_0\sqrt u+(t-s)a-(1-b\sqrt{p-x})v+c_0\ell+2\sqrt{(2tv-\ell)x}.\]
+
+\evidence{SX2}{Initial rank-six check}
+\refs{Inputs: \nd{SX1}, \nd{PC7}\quad Checks: \hyperlink{csix}{\texttt{six.py}}}
+Eliminate the mixed term and discard the nonpositive residual. Maximize the concave quadratic by clipping $H_0/(2J)$ to $[0,1/2]$.
+\[R\le W_*+s(1-t)+J+t w(H_0-Jw)-(1-b-2t/\theta)v_*,\]
+
+\evidence{SX3}{Equal tail}
+\refs{Inputs: \nd{G3}, \nd{Sign}}
+The compressed cross entry is at most $\sqrt{f_j/f_i}$ in modulus. The cubic expansion contains $3(h-1)\sum f_i+6\binom h3$. Equalize after lowering initial entries.
+\[H_2=\sum f_i^2+h(h-1),\quad H_3=\sum f_i^3+3(h-1)\sum f_i+6\binom h3+h(h-1-f_h)_+^3.\]
+
+\evidence{SX4}{Negative tails}
+\refs{Inputs: \nd{SX3}, \nd{UN3}}
+For multiplicity $t$ the absolute row sum is at most $t-1+2(h-t)\le2h-2$. The quotient $x+y^2/(x+y)$ increases in both nonnegative variables.
+
+\evidence{SX5}{Adding a clique}
+\refs{Inputs: \nd{SX4}, \nd{JM2}, \nd{JM3}}
+Two new faces in a positive triangle require an old extension of their ridge. There are at most $u\binom p2$ such triples. For remaining rank $d$, $d^2\mid3600$ and $d^3\mid3600^2$, ensuring exact division.
+
+\evidence{DSX2}{Three-ridge intersection}
+\refs{Inputs: \nd{LL2}, \nd{LL3}}
+A two-step chain at distance two retains at least $r-4$ common points. With empty intersection a ridge is isolated. For $p<k$ use $z\ge a-k+1$.
+\[z\ge\min(d,1+\lfloor(k-1)^2/2\rfloor-c,a-k+1).\]
+
+\evidence{DSX3}{Two leading terms}
+\refs{Inputs: \nd{DSX2}, \nd{LK3}, \nd{LT1}, \nd{K3}, \nd{DF1}}
+Separate the constant direction after completion. Rank three bounds the next pair by $a+3$. The square-completion denominator is $b(2b-a-3)$.
+\[T_2\le b+Z+2a/[b(2b-a-3)].\]
+
+\evidence{DV5}{Alternative two-term bounds}
+\refs{Inputs: \nd{DSX3}, \nd{Inv2}}
+The three tangent losses are $4.6,8,13$. Initial errors are below $2.6,3,4$. In the other case the difference of the squared expressions is increasing.
+\[(u+7)/(u-e)+2u/((u-l+1)(u-2l-1)).\]
+
+\evidence{DSX4}{Prefix profiles}
+\refs{Inputs: \nd{DSX3}, \nd{LL5}, \nd{LL6}\quad Checks: \hyperlink{crange6}{\texttt{range6.py}}, \hyperlink{crange66}{\texttt{range66.py}}}
+A sorted prefix is the maximum over subset sums. Endpoint interpolation therefore dominates. Moving $E$ to the third entry requires $D\ge2E$.
+
+\evidence{DV6}{Lower profiles}
+\refs{Inputs: \nd{DV5}, \nd{DSX4}}
+For $D=2,5,9$ the crossing $g-2q=D$ occurs at $q=4,5,6$. Test the integral endpoints in each piece.
+
+\evidence{DV2}{Star projections}
+\refs{Inputs: \nd{DV1}, \nd{B0}}
+Removing the constant direction saves $(b+1)q$ in cross squares. The constant-direction cost is $H^2w/(b+1)$. Use $\tr D(I-D)\ge\phi_2$.
+\[2\langle C,P_{01}\rangle>A_j+(b-j)w+j\operatorname{tr}A.\]
+\[H^2\operatorname{tr}A(I-A-D)-Hj\operatorname{tr}A\le p\operatorname{tr}(I-D)^2\le p(k-1+w-u_2-\phi_2).\]
+
+\evidence{DSX5}{Dimension six at rank six}
+\refs{Inputs: \nd{DSX4}, \nd{DSX1}, \nd{DF5}\quad Checks: \hyperlink{crange66}{\texttt{range66.py}}}
+For $50\le t\le199$ stop at $d=t-9$, joining $c\le8$. From 200 split at $b=100$ for $c\ge12$. Continue fixed $c$ through 511 and then to infinity.
+
+\evidence{D6}{Dimension six}
+\refs{Inputs: \nd{DSX5}, \nd{DSX4}\quad Checks: \hyperlink{crange6}{\texttt{range6.py}}}
+Ranks seven through ten join the tail at 250. For ranks eleven and twelve join at 150. At rank seven raise the lower bound on $a$ from 22 to 23.
+
+\evidence{DV3}{Dimension-seven layers}
+\refs{Inputs: \nd{DV2}, \nd{LL1}, \nd{DF3}, \nd{D6}\quad Checks: \hyperlink{clayer7}{\texttt{layer7.py}}}
+Start from the star contact bound. Extend every unresolved state while the total is below $a+T$. Use an outward-rounded discriminant and continue beyond twelve iterations if needed.
+
+\evidence{DV4}{Common layers}
+\refs{Inputs: \nd{DSX2}, \nd{DV3}, \nd{LT5}}
+A distance-three chain retains a point. At core size six and $z\le5$ the available cost is thirty, below both required costs 36 and 32.
+\[z\ge\min(d-c,\lceil(a-c)/2\rceil).\]
+
+\evidence{DV7}{Size bound}
+\refs{Inputs: \nd{DV6}, \nd{DV4}, \nd{DF5}, \nd{LL7}\quad Checks: \hyperlink{crange76}{\texttt{range76.py}}}
+If $m\ge213$, then $a+t\ge107$. Check $a$ through 199 and use the tail from 200. Split $t\ge350$ at $c=25$ and $b=165$. Thus $m\le212$.
+
+\evidence{DV8}{Rank six in dimension seven}
+\refs{Inputs: \nd{DV7}}
+Use $b\le\min(105,212-t-a,a+t-1)$ and, when $a<d$, also $b\le a+c+2$. Take the maximum of the compatible lower bounds on $z$.
+
+\evidence{DV9}{Rank seven in dimension seven}
+\refs{Inputs: \nd{DV8}, \nd{DV4}, \nd{DV6}\quad Checks: \hyperlink{crange7}{\texttt{range7.py}}}
+In the small-$a$ tail both $c-a$ and $165-a-4$ are at least fifteen. For $c\le89$ use $z\ge15$ in the link. The four classes total 61009.
+
+\evidence{D7}{Dimension seven}
+\refs{Inputs: \nd{DV9}, \nd{Dmin}\quad Checks: \hyperlink{crange7}{\texttt{range7.py}}}
+The rank ceiling is thirteen. Outside the monotone ranges test $(37,9),(38,9),(37,10)$ separately.
+
+\evidence{DE1}{Two candidates}
+\refs{Inputs: \nd{D7}, \nd{DV3}, \nd{DV4}, \nd{DSX2}\quad Checks: \hyperlink{crange8}{\texttt{range8.py}}}
+Seven points including the selected candidate are no more frequent. A face missing $i$ points retains at least $7-i$ of these. A three-ridge chain avoids the single exception.
+
+\evidence{DE2}{Two-point selection}
+\refs{Inputs: \nd{DE1}, \nd{DF4}, \nd{LL2}}
+Weight adjacent contributions by $6/h$. The fourth rank-eight cut requires $n_4\ge3$. The sequence $4,4,4,3$ fails since $4\cdot9\le49$.
+\[5n_1+4n_2+3n_3+2n_4+n_5\le6u,\quad y_1=t+u.\]
+
+\evidence{DE3}{Rank-six deficit}
+\refs{Inputs: \nd{DE2}, \nd{DSX3}, \nd{DF1}\quad Checks: \hyperlink{crange8}{\texttt{range8.py}}}
+On $b\ge a+20$ test the first point. When $a\ge60$ and $p=a-7$, $14/(p-7)\le14/46$ and the combined error is below $1.6$.
+
+\evidence{DE4}{Rank-seven split}
+\refs{Inputs: \nd{DE1}, \nd{DV1}, \nd{DV5}, \nd{LI2}}
+At $h=7$ the first layers have sizes at least $5,4,3$ and cost 62. If the selected vertex is the only shared point, the trace loss is at most $5(\sqrt{13}-1)/2<7$.
+
+\evidence{DE5}{Uniform deficits}
+\refs{Inputs: \nd{DV5}}
+The three squared differences have constants $-88,-136,-196$. For the exceptional rank-eight case use $H\le a-12.5$ at the boundary $b=47,a=63$.
+\[(5,32,10,13,8),\quad (9,50,15,17,13),\quad (14,65,19,22,17).\]
+
+\evidence{DE6}{Lower ranks}
+\refs{Inputs: \nd{DE3}, \nd{DE4}, \nd{DE5}, \nd{DV6}, \nd{DF5}, \nd{LL7}\quad Checks: \hyperlink{crange8}{\texttt{range8.py}}}
+Include the extra breakpoint $13/3$ when $D=3$. At rank seven with $z<15$ require both the low positive trace and the five-unit deficit tests.
+
+\evidence{D8}{Dimension eight}
+\refs{Inputs: \nd{DE6}, \nd{DSX4}, \nd{Dmin}\quad Checks: \hyperlink{crange8b}{\texttt{range8b.py}}}
+Four tails cover ranks nine through eleven. The stronger external estimate requires $A<B$. For ranks twelve through fourteen use both lower bounds from 200.
+\[(200,249,50,90),(250,349,70,115),(350,499,90,165),(500,\infty,150,240).\]
+
+\evidence{DN1}{Two-point layers}
+\refs{Inputs: \nd{D8}, \nd{DV3}, \nd{DE1}, \nd{DE2}\quad Checks: \hyperlink{crange9}{\texttt{range9.py}}}
+The upward degree is at most $i(i+3)$. Two distant candidates contradict $19>18$ or $25>24$. The distance-two comparison gives $z\ge10$ or $13$.
+
+\evidence{DN4}{Four ridges}
+\refs{Inputs: \nd{DN1}, \nd{DV1}, \nd{LT5}}
+Eight common points permit only layers $5,3,3$, which fail the cut. With one common point and $z'\le20$, the second through sixth layers total at most 29.
+
+\evidence{DN5}{Five layers}
+\refs{Inputs: \nd{DN4}\quad Checks: \hyperlink{crange9b}{\texttt{range9b.py}}}
+Five positive partial sums in 29 positions give $\binom{29}5=118755$ choices. Cap the traces at $9/2$ and update the cut bound once more.
+
+\evidence{DN6}{Upper seven ranks}
+\refs{Inputs: \nd{DN5}, \nd{DSX4}, \nd{DV5}, \nd{LL7}, \nd{DF5}\quad Checks: \hyperlink{crange9b}{\texttt{range9b.py}}}
+For small $z$ use $z'\ge21$. At rank twelve with $c\le89$ one has $a\ge170,z\ge41$, allowing a deduction of 36.
+
+\evidence{DN2}{Link deficits}
+\refs{Inputs: \nd{DN1}, \nd{DE3}, \nd{DE5}, \nd{DSX3}\quad Checks: \hyperlink{crange9}{\texttt{range9.py}}}
+For the middle interval use $p\le a-14$ and $48/28+80/120<3$. The large interval uses $48/29+80/297<2$.
+
+\evidence{DN3}{Lower three ranks}
+\refs{Inputs: \nd{DN2}, \nd{DV6}, \nd{LL7}, \nd{DF5}\quad Checks: \hyperlink{crange9}{\texttt{range9.py}}}
+At rank six use component minimum eight. Include the nonintegral breakpoint $14/3$ for $D=4$. Split each infinite tail by $c$.
+
+\evidence{D9}{Dimension nine}
+\refs{Inputs: \nd{DN6}, \nd{DN3}, \nd{Dmin}}
+Dimension eight handles common vertices. The upper rank is fifteen. Join ranks six through eight to the direct and split comparisons for nine through fifteen.
+
+\evidence{OM1}{Cross columns}
+\refs{Inputs: \nd{G3}, \nd{K5}, \nd{G2}, \nd{LL1}, \nd{DF3}}
+Both shifts equal fourteen. The diagonal is $h(16-h)$. Off-diagonal overlap is at most $16-h$ or $h$ for neighbors and one otherwise.
+\[H_{FF}=h,\quad K_{FF}=h(n-h)+(16-n)h=64-\delta^2.\]
+
+\evidence{OM2}{Small main block}
+\refs{Inputs: \nd{OM1}, \nd{LL6}, \nd{LI2}}
+The correction $u(1-2u)H+u^2K$ increases on the parameter interval. Use diagonal $h(31-h)/289$, off-diagonal bound $324/289$ and variance about $16/25$.
+\[4x(x+j-1-d)\ge(d-16/25)^2+4(h(14-h)^2+100-h)/289+(t-1)(324/289)^2.\]
+
+\evidence{OM3}{Large main block}
+\refs{Inputs: \nd{OM1}, \nd{LL5}, \nd{LT4}, \nd{Inv2}}
+The inverse bound gives first entry at most $s/2+8$. Hence the second exceeds $q$ by at least $s/2-18>32$. Increase the last two penalties by 32.
+\[x_1=s/2+8,\quad x_2=s+2q-g(q)-x_1,\quad x_3=\cdots=x_6=q,\]
+\[\begin{gathered}a\operatorname{tr}Q-\sum\gamma_i w_i^2+\operatorname{tr}(WQ)\\{}+(\operatorname{tr}(KR)+\gamma\sum\delta_F Q_{FF})/(p\gamma),\end{gathered}\]
+
+\evidence{OM4}{Incomplete graph}
+\refs{Inputs: \nd{OM3}}
+At least $(t-\ell)(\ell-2)\ge t-3$ edges are missing. Complete squares by rows to obtain coefficient $37/38$ and off-diagonal constant $63e+t(t-1)$.
+\[\sqrt{(63e+t(t-1))(\sum z_i^2-D_0^2/t)}\]
+\[K_* /(p\gamma)+(ta^2+e(1+1/p)^2)/(4\beta\gamma).\]
+
+\evidence{OM5}{Complete graph}
+\refs{Inputs: \nd{OM3}}
+A positive clique retains the private rows, giving $48D_0+16t$. For a negative clique use $64t$. The two orders follow from $\pm(J-I)$.
+\[K_* /(p\gamma)+\sum_i\max_{0\le w\le1}((a+\lambda_i+(t-1)/p)w-\beta\gamma_iw^2).\]
+
+\evidence{OM6}{Nine omissions}
+\refs{Inputs: \nd{OM2}, \nd{OM4}, \nd{OM5}\quad Checks: \hyperlink{comit15}{\texttt{omit15.py}}}
+There are $3\cdot6\cdot17=306$ choices for sizes six through eight, plus three groups of fifteen. Lifting preserves the signed block. Both omission and component minima are nine.
+
+\evidence{DX1}{Two rank-six candidates}
+\refs{Inputs: \nd{D9}, \nd{OM6}, \nd{DE2}, \nd{DV3}, \nd{DV4}}
+Nine points are available for either candidate. The five thresholds give $26,27,28,29,32$. The eight-point first neighbor bound gives $z\ge7$.
+
+\evidence{DX2}{Corrected rank-six loss}
+\refs{Inputs: \nd{DX1}, \nd{DSX3}, \nd{DV5}\quad Checks: \hyperlink{crange10six}{\texttt{range10six.py}}}
+At $(100,60)$ the value about $62.23$ permits loss 37 only. The errors satisfy $1+78/62<3$ and $109/63+200/(61\cdot19)<2$.
+
+\evidence{DX3}{Rank-six ranges}
+\refs{Inputs: \nd{DX2}, \nd{LL7}, \nd{DF5}, \nd{DV6}\quad Checks: \hyperlink{crange10six}{\texttt{range10six.py}}}
+For 22 unresolved pairs first cover $a\ge45$, then enumerate $b$ through $a+t-1$. From $t=200$ split at 80 and 30. Near stars give $z\ge40$.
+
+\evidence{DX4}{Ranks seven through nine}
+\refs{Inputs: \nd{DN1}, \nd{D9}, \nd{DV3}, \nd{DE1}}
+Use weights $7-i$ for seven and eight, retaining $i(i+3)$ return edges. Rank nine keeps eight points. Use $6(33-2)>7\cdot16$ and $33>32$.
+
+\evidence{DX5}{Deficit comparison}
+\refs{Inputs: \nd{DX4}, \nd{DV5}, \nd{DSX3}, \nd{DX2}\quad Checks: \hyperlink{crange10}{\texttt{range10.py}}, \hyperlink{crange109}{\texttt{range109.py}}}
+For small $b$ the squared difference is $8(a-2D-7)$. At 230 the error $239/153+460/(161\cdot89)$ is below two. Loss 38 is valid from 200 in this branch.
+
+\evidence{DX6}{Degree boxes}
+\refs{Inputs: \nd{DX5}, \nd{DV6}, \nd{DSX4}, \nd{DF5}, \nd{LL7}, \nd{DX3}\quad Checks: \hyperlink{crange10}{\texttt{range10.py}}, \hyperlink{crange109}{\texttt{range109.py}}}
+The lower endpoint controls the link, the upper endpoint the outside degree. Recheck singleton boxes by inertia. At rank nine use $N=t+9+\lfloor t/16\rfloor$.
+
+\evidence{DX7}{Six layers}
+\refs{Inputs: \nd{D9}, \nd{DV1}, \nd{LT5}, \nd{LL3}}
+Budget 99 forces sizes $6,4,3$. The third cut fails since $36\le49$. The endpoint ridges each have degree at least $48>43+4$, forcing distinct external neighbors.
+
+\evidence{DX8}{Six-layer check}
+\refs{Inputs: \nd{DX7}, \nd{DV1}\quad Checks: \hyperlink{crange10b}{\texttt{range10b.py}}}
+Start with $81/(4E)$ and clear both positive denominators. Two simultaneous updates with the trace capped at five leave no survivor, so $z'\ge33$.
+
+\evidence{DX9}{Ranks ten through sixteen}
+\refs{Inputs: \nd{DX8}, \nd{DV3}, \nd{DV4}, \nd{DSX4}, \nd{DV5}, \nd{LL7}, \nd{DF5}\quad Checks: \hyperlink{crange109}{\texttt{range109.py}}, \hyperlink{crange10b}{\texttt{range10b.py}}}
+Split ranks ten through twelve at $z=12$. For $z\le11$ use $c\ge a-22$, allowing initial external value 58 at rank twelve.
+
+\evidence{D10}{Dimension ten}
+\refs{Inputs: \nd{DX3}, \nd{DX6}, \nd{DX9}, \nd{Dmin}}
+The ranges six, seven through nine and ten through sixteen exhaust $k\le r+6$. Proper subfamilies use minimality at the first failing rank.
+
+\evidence{EL1}{Three candidates}
+\refs{Inputs: \nd{D10}, \nd{DX1}, \nd{DV1}, \nd{OM6}}
+Four layers of size at least three cost $66>64$. A later layer of size at most two forces a neighbor of size at least seven. Distant candidates need $26>24$ incidences.
+
+\evidence{EL2}{Rank-six loss}
+\refs{Inputs: \nd{EL1}, \nd{DX2}, \nd{DSX3}}
+With the corrected loss 37 use $110/63+200/(61\cdot19)<2$. The last row at $a=320$ has squared margin $235^2-222^2-2552>0$.
+
+\evidence{EL5}{Common direction}
+\refs{Inputs: \nd{LL6}, \nd{G1}}
+The eleven shared rows give squared mean at most eleven. A private row contributes $h(11-h)\le30$.
+
+\evidence{EL3}{Second congruence}
+\refs{Inputs: \nd{OM1}, \nd{OM2}, \nd{LL6}}
+The new cross block is $u(L+7I)C$. The exterior derivative $(1-6u)H+2uK$ is positive semidefinite. The diagonal increment is $h(21-h)/144$.
+
+\evidence{EL4}{Quadratic criterion}
+\refs{Inputs: \nd{EL3}, \nd{LL6}}
+Complete the square at $\nu\gamma$. Combine the column costs before maximizing over $h$ so that both terms use the same column.
+
+\evidence{EL6}{Common-ridge test}
+\refs{Inputs: \nd{EL5}, \nd{EL4}}
+For $0<\mu\le1$, $w+\mu w(1-w)$ is increasing on $[0,1]$. Use Bessel's inequality with denominators $16\gamma$ and $16\gamma_i$ for shared and private rows.
+
+\evidence{EL7}{Rank six in dimension eleven}
+\refs{Inputs: \nd{EL2}, \nd{EL6}, \nd{DV6}, \nd{LL7}, \nd{DF5}\quad Checks: \hyperlink{crange116}{\texttt{range116.py}}}
+For $150\le t<400$ only $c<40$ needs supplementation. From 400 use the row for $a\ge320$. Raise $a$ in 219 groups and finish at $b=a+t-1$.
+
+\evidence{ES3}{Dispersed third prefix}
+\refs{Inputs: \nd{G3}, \nd{Inv2}, \nd{LL2}}
+For small $b$ use $3H-b\le a-22$. For $p>a/3$ the third term is at most $z-40+4z/(z-42)\le z-34$.
+
+\evidence{ES4}{Four concentrated ridges}
+\refs{Inputs: \nd{G3}, \nd{LT5}, \nd{LL2}}
+If $y\le41$, then $q\ge94>66+6$. The ridges form two adjacent pairs. The trace correction is at most $4v/(g-1)$.
+
+\evidence{ES5}{Three-ridge space}
+\refs{Inputs: \nd{ES3}, \nd{ES4}, \nd{Sign}}
+Only one pair overlaps. Leakage is bounded by $3+3\cdot41/93<5$. A gap of 37 costs at most $5/37$, giving the third prefix at most $s-y+2$.
+
+\evidence{ES1}{Three candidates and layers}
+\refs{Inputs: \nd{D10}, \nd{DV3}, \nd{DX4}, \nd{LT5}, \nd{EL1}}
+A chain of distance at most three permits avoiding the two most frequent points. For three distant candidates use $2M>3(J-1)$. Retain all unresolved states through 48 updates.
+
+\evidence{ES2}{Variable deficits}
+\refs{Inputs: \nd{ES1}, \nd{DX2}, \nd{DV5}\quad Checks: \hyperlink{crange117}{\texttt{range117.py}}, \hyperlink{crange118}{\texttt{range118.py}}}
+For $a\ge2D+30$ use $j=D+6$ to save $D+3$ in the leading term. The errors are below two and $4/9$.
+
+\evidence{ES6}{Rank-seven coverage}
+\refs{Inputs: \nd{ES5}, \nd{ES2}, \nd{DV6}, \nd{LL6}, \nd{LL7}, \nd{DF5}\quad Checks: \hyperlink{crange117}{\texttt{range117.py}}}
+Insert the crossing $(j-3)q=\binom j2+F$. At $c\le6$ use $F=\min(2,7-c)$. Forty individual points extend to the remaining tail.
+
+\evidence{ES7}{Negative inertia}
+\refs{Inputs: \nd{LL2}, \nd{LL6}, \nd{DF5}\quad Checks: \hyperlink{crange118}{\texttt{range118.py}}}
+Bound the negative count by $c$. The quadratic discriminant simplifies to $u((u+c)(c+4)-c)$. With the leading cap fixed, reduce the first term.
+
+\evidence{ES8}{Rank eight}
+\refs{Inputs: \nd{ES2}, \nd{ES7}, \nd{DV6}, \nd{LL7}, \nd{ES6}\quad Checks: \hyperlink{crange118}{\texttt{range118.py}}}
+For $c\le9$ the finite ray from 100 through 8999 joins the infinite ray at 9000. Otherwise stop at $d=t-10$ and split the tail at 350.
+
+\evidence{EN1}{Ranks nine through seventeen}
+\refs{Inputs: \nd{D10}, \nd{DV3}, \nd{DX4}, \nd{DV5}\quad Checks: \hyperlink{crange11}{\texttt{range11.py}}}
+Use ten points for two candidates and upward bound $i(i+3)$ for a nine-point intersection. The relaxed comparison still gives $41>40$.
+
+\evidence{EN2}{Sixteen faces}
+\refs{Inputs: \nd{Sign}}
+Vertices of degree at least ten form a clique since nonadjacent degrees sum to at most eighteen. The inequality $174\le p(p-1)+11(16-p)$ forces $p\ge12$.
+
+\evidence{EN3}{Local support}
+\refs{Inputs: \nd{EN1}, \nd{EN2}, \nd{DF3}, \nd{AN1}, \nd{LL7}, \nd{ES6}, \nd{DF5}, \nd{DSX4}\quad Checks: \hyperlink{crange11}{\texttt{range11.py}}}
+Use the union of the relevant distance-two components only. The support size bound is $10+u+\min(h+1,\lfloor u/L\rfloor)$. Keep the infinite case $c\ge60$ intact.
+
+\evidence{D11}{Dimension eleven}
+\refs{Inputs: \nd{EL7}, \nd{ES6}, \nd{ES8}, \nd{EN3}, \nd{Dmin}\quad Checks: \hyperlink{crange11}{\texttt{range11.py}}}
+The lower ranks six through eight join nine through seventeen. Common vertices reduce to dimension ten.
+
+\evidence{DT1}{Three candidates}
+\refs{Inputs: \nd{D11}, \nd{EL1}, \nd{DX2}, \nd{ES1}, \nd{ES2}}
+Ten-point weights give lower bounds 28 and 35. In the final two rows $a\ge2D+30$ and $j\ge D+6$.
+
+\evidence{DT2}{Third term}
+\refs{Inputs: \nd{DT1}, \nd{ES3}, \nd{ES4}, \nd{ES5}}
+At $d=t$, $z\ge\min(t,\lceil a/2\rceil)$. The small-$b$ squared difference is $8a-8t+40$. For large $b$ the total correction is at most $3+4/25$.
+
+\evidence{CY1}{Cycle projection}
+\refs{Inputs: \nd{AN1}}
+Subtract $hw/y$ from $Ju$ without changing its boundary. The remaining square is $N(h-(1-p/N)y)^2/y$. Use weighted Cauchy--Schwarz with $SI+X$.
+
+\evidence{CY2}{Truncation}
+\refs{Inputs: \nd{CY1}, \nd{AN2}}
+Insert $1+S+\delta$ into the characteristic polynomial to bound $\lambda-1$ by $S+\delta$. Concavity extends the endpoint inequalities to the interval.
+
+\evidence{CY3}{Cyclic prefixes}
+\refs{Inputs: \nd{CY2}, \nd{AN2}, \nd{LL4}, \nd{DF3}\quad Checks: \hyperlink{crange126}{\texttt{range126.py}}}
+The lower branch has slope $-1$ and joins a Lipschitz upper branch. Use the independent-copy variance identity and $P^2\le4S(N+2)$.
+
+\evidence{DT3}{Dimension twelve at rank six}
+\refs{Inputs: \nd{DT2}, \nd{CY3}, \nd{EL6}, \nd{ES6}, \nd{LL7}, \nd{DF5}\quad Checks: \hyperlink{crange126}{\texttt{range126.py}}}
+Test all degrees below 150 and $c<60$ from 150 through 349. Use three tails from 350. The private square is at most 36 with denominator seventeen.
+
+\evidence{TT1}{Ranks seven and eight}
+\refs{Inputs: \nd{D11}, \nd{ES1}, \nd{ES2}, \nd{DT1}\quad Checks: \hyperlink{crange127}{\texttt{range127.py}}}
+Start each ray at the larger required lower bound on $b$. For the exceptional $j=D+2$ rows use $34/86<1/2$.
+
+\evidence{TT2}{Changing the vertex}
+\refs{Inputs: \nd{TT1}, \nd{CY3}, \nd{ES6}, \nd{DF5}}
+Each other ridge can absorb at most one additional face per clique. Thus $z'\ge\min(p+q,p+d,q+d)-2$. Do not reuse the old frequency order.
+
+\evidence{TT3}{Outside four ridges}
+\refs{Inputs: \nd{TT2}, \nd{DV1}, \nd{LL2}}
+Two adjacent pairs with disjoint intersections require at least eight intermediate layers. Pairing layers costs at least $4\cdot7=28>25$.
+
+\evidence{TT4}{Three finite prefixes}
+\refs{Inputs: \nd{TT3}, \nd{DSX3}, \nd{LT1}, \nd{K4}, \nd{ES3}\quad Checks: \hyperlink{crange127}{\texttt{range127.py}}}
+Completion at rank four gives $T_3\le a+6$. Use third entry at most $(a+6)/3$ and denominator $b(3b-a-6)$.
+
+\evidence{TT5}{Third-prefix tail}
+\refs{Inputs: \nd{TT3}, \nd{ES5}}
+For $z\ge105$, $4z/(z-41)<7$. Concentration gives $q\ge64$ and $3+123/63<5$. A gap of sixteen suffices.
+
+\evidence{TT6}{Finite and infinite tests}
+\refs{Inputs: \nd{TT4}, \nd{TT5}, \nd{CY3}, \nd{ES6}, \nd{LL7}, \nd{DF5}\quad Checks: \hyperlink{crange127}{\texttt{range127.py}}}
+With $P=11,\delta=12$ require $N\ge23$ and last entry at least one. For large $a$ outside the tail test use two terms from 300.
+
+\evidence{TWL1}{Higher ranks}
+\refs{Inputs: \nd{D11}, \nd{EN1}, \nd{ES1}, \nd{DV3}}
+The upward bound is $i(i+4)$. In the special range 57 through 68 use $b=70$ and $e=20-40/(a-19)$. Increasing $b$ reduces the error.
+
+\evidence{TWL2}{Exterior trace}
+\refs{Inputs: \nd{ES7}, \nd{EN2}, \nd{Sign}}
+A missing edge forces at least $c-6$ others, saving $2(c-5)$ in the square trace. Maximize over the two types before taking the inertia minimum.
+
+\evidence{TWL3}{Rank partition}
+\refs{Inputs: \nd{TWL1}, \nd{TWL2}, \nd{CY3}, \nd{EN3}, \nd{ES6}\quad Checks: \hyperlink{crange12}{\texttt{range12.py}}}
+At rank nine split at 150 beyond 600. For ranks ten and eleven split at 80 from 250. Use the third term only if $a,b,d\ge300$.
+
+\evidence{D12}{Dimension twelve}
+\refs{Inputs: \nd{D11}, \nd{DT3}, \nd{TT6}, \nd{TWL3}, \nd{Dmin}\quad Checks: \hyperlink{crange12}{\texttt{range12.py}}}
+Adjacent integer boxes meet at the midpoint and its successor. An empty side requires $c\ge t$. The rank ceiling is eighteen.
+
+\evidence{TH1}{Dimension thirteen}
+\refs{Inputs: \nd{D12}, \nd{DT1}, \nd{OM6}\quad Checks: \hyperlink{crange136}{\texttt{range136.py}}}
+Eight-point weights suffice for ten common points. The last errors obey $1+34/84<2$ and $112/84+200/1159<2$, allowing loss fourteen.
+
+\evidence{TSX1}{Lower-rank candidates}
+\refs{Inputs: \nd{D12}, \nd{TT1}, \nd{TH1}}
+Select three candidates with ten or eleven weights. Use $i(i+5)$ for nine common points and $34/86<1/2$ at the two exceptional thresholds.
+
+\evidence{TSX2}{Layers and crossing}
+\refs{Inputs: \nd{TSX1}, \nd{TT2}, \nd{TT3}, \nd{CY3}}
+Changing the vertex gives $z'\ge19,18$ in ranks seven and eight respectively. The two-pair estimate yields $y+c\ge J+2$.
+
+\evidence{TSX3}{Third prefix}
+\refs{Inputs: \nd{TSX2}, \nd{TT4}, \nd{TT5}, \nd{ES5}\quad Checks: \hyperlink{crange137}{\texttt{range137.py}}}
+For $40\le z\le99$ and large $a$ use $p\ge201$. Beyond this range split at $y=36$. In the concentrated case $q\ge65$.
+
+\evidence{TSX4}{Ranks seven and eight}
+\refs{Inputs: \nd{TSX3}, \nd{LL7}, \nd{CY3}, \nd{DF5}, \nd{ES6}\quad Checks: \hyperlink{crange137}{\texttt{range137.py}}}
+For $c\ge170$ and small $a$ use $\eta\ge21$ to reduce to the endpoints 170 and 330. Only the two designated rank-seven points need the cross test.
+
+\evidence{HN1}{High-rank selection}
+\refs{Inputs: \nd{D12}, \nd{TWL1}, \nd{TSX4}, \nd{DV5}}
+Weight eleven points for the first three candidates. In the far case $2M>3(J-1)$. For $w\ge48$, $60/27+4/17<3$.
+
+\evidence{HN2}{Prefix comparison}
+\refs{Inputs: \nd{HN1}, \nd{LL7}, \nd{CY3}, \nd{DSX4}\quad Checks: \hyperlink{crange13}{\texttt{range13.py}}}
+Split the external degree at $2t/5$. If $a<100$ then $c>(t-100)/2$. From 700 use $c\ge200,d\ge280$.
+
+\evidence{TL1}{Intermediate layers}
+\refs{Inputs: \nd{DV1}}
+From $ij^2h>64(i+h)$ derive $i+h>256/j^2$. A first pair totaling at most nine must be $(4,5)$ or $(5,4)$. Four layers then cost at least twenty.
+
+\evidence{TL2}{Layer exclusion}
+\refs{Inputs: \nd{TL1}, \nd{LL2}, \nd{TT3}}
+Four connected ridges retain at least four common points. An isolated ridge costs 33 faces. Two near pairs force distance at least eight and 34 intermediate faces.
+
+\evidence{TL3}{Three ridges}
+\refs{Inputs: \nd{TL2}, \nd{G2}}
+For $q<k$ restrict the three rows by $z-k+1$. Five ridges with at most 24 remaining faces cannot support six intermediate layers costing 28.
+
+\evidence{TH2}{Signed crossing}
+\refs{Inputs: \nd{TH1}, \nd{ES3}, \nd{Sign}}
+Two common neighbors give opposite contributions to the adjacency sign. Thus $Z+C^{\mathsf T}C$ has diagonal at most five and off-diagonal modulus at most three.
+
+\evidence{TH3}{Three-ridge norm}
+\refs{Inputs: \nd{TH2}, \nd{LL2}}
+The normalized Gram minimum is at least $1-2/q$. The covered loss is at most $(6q+12)/(q-2)$ and the remaining loss at most $3y/(q-2)$.
+
+\evidence{TH4}{Three-ridge trace}
+\refs{Inputs: \nd{TH3}}
+The inverse remainder costs at most $4\tr K^2\le24/q^2$. Three overlaps add $6/q^2$, for a total of $30/q^2$.
+
+\evidence{TH5}{Two pairs}
+\refs{Inputs: \nd{TH3}, \nd{ES5}, \nd{DT2}}
+The condition $\min(q,28)>y+9$ forces four degrees above $v+6$. Only adjacent pairs remain. Their squared projection is at most two.
+
+\evidence{TH6}{Schur complement}
+\refs{Inputs: \nd{TH4}, \nd{TH5}, \nd{TH2}, \nd{LK3}\quad Checks: \hyperlink{crange136}{\texttt{range136.py}}}
+For $K>0,\gamma>h$ the complementary block lies below $\gamma$. Check signs before squaring. At $z\ge70$ use $q\ge48$ and $366/46<8$.
+\[[(\gamma-H_y)u+(\gamma-h)v+2\sqrt{wuv}]/K.\]
+
+\evidence{TL4}{Infinite third-prefix tail}
+\refs{Inputs: \nd{TL3}, \nd{TH2}, \nd{TH3}, \nd{TH4}, \nd{TH6}}
+Split at $26,50,70$. For $z\ge100$, $q\ge60$ and the gap is at least 22. The correction $492/(58\cdot22)$ is below one.
+
+\evidence{TL5}{Finite third prefixes}
+\refs{Inputs: \nd{TL4}, \nd{DSX3}, \nd{LK3}\quad Checks: \hyperlink{cthird14}{\texttt{third14.py}}}
+Set $\gamma=\Delta-F$. The first row gives $F\le y-8$. Lowering $F$ after the signed test succeeds preserves the comparison.
+
+\evidence{HN3}{High-rank check}
+\refs{Inputs: \nd{HN2}, \nd{TWL2}, \nd{TL5}, \nd{ES6}, \nd{DF5}\quad Checks: \hyperlink{crange13}{\texttt{range13.py}}}
+After the split at 700 only finite cases $H<80$ require refinement. Cap $F$ at $D/2-3$. Use the moment improvement only for $c\le22$.
+
+\evidence{TH7}{Rank six in dimension thirteen}
+\refs{Inputs: \nd{TH6}, \nd{DT3}, \nd{CY3}\quad Checks: \hyperlink{crange136}{\texttt{range136.py}}}
+Use $3-c$ for a near star at $c\le4$. Take $P=11$ and mean denominator eighteen. The exceptional triple $(94,42,37)$ permits the two-pair estimate.
+
+\evidence{D13}{Dimension thirteen}
+\refs{Inputs: \nd{D12}, \nd{HN3}, \nd{TH7}, \nd{TSX4}, \nd{Dmin}}
+Join rank six, ranks seven and eight, and ranks nine through nineteen. The preceding dimension handles common vertices.
+
+\clearpage\section{Ranks six to twelve and dimensions fourteen to twenty-three}
+\evidence{SX6}{After six cliques}
+\refs{Inputs: \nd{SX2}, \nd{SX5}, \nd{H8}, \nd{LT5}, \nd{DO1}, \nd{D13}, \nd{K5}\quad Checks: \hyperlink{csix}{\texttt{six.py}}}
+A residue of at least 44 forces $n\ge50-h$ at each prefix. The degree bound $h+p$ gives $r\le53$. A residue at most six forces an isolated low degree or at most three components.
+
+\evidence{SX7}{First-loss forest}
+\refs{Inputs: \nd{DO1}, \nd{SX5}}
+Two earlier neighbors would force both lost points into the earlier face. Adding rank one to the negative group gives diagonal two and at most $\ell-1$ forest edges.
+
+\evidence{SX8}{Two addition orders}
+\refs{Inputs: \nd{SX7}, \nd{DO2}}
+Ordinary neighbors are mutually negative. Each exception admits at most one ordinary positive partner. The resulting linear coefficient is $9A+2B$ with denominator $12A$.
+\[B(l+2d)+A[l+3(D+3)d]+(9A+2B)z-3Az^2/l.\]
+
+\evidence{MC1}{Multiple cuts}
+\refs{Inputs: \nd{DV1}}
+Disjoint two-color supports give $\sum f\le\tr(H-H^2)\le k/4$. Apply H\"older to obtain $m_0^3(k-1)^2<kv^2$. Count only $D-2$ interior cuts.
+
+\evidence{FT1}{Two-dimensional induction}
+\refs{Inputs: \nd{D13}, \nd{OM6}, \nd{DF3}, \nd{CI5}, \nd{LL2}, \nd{LL3}, \nd{DV4}, \nd{DV2}, \nd{DV3}, \nd{MC1}\quad Checks: \hyperlink{crange146}{\texttt{range146.py}}}
+Avoid the two most frequent points. A component in dimension fifteen has at least five faces by the omission test at $(6,16,4)$. Retain only the current minimum beyond the cutoff.
+
+\evidence{FT2}{Three candidates}
+\refs{Inputs: \nd{FT1}, \nd{DN1}}
+In dimension fourteen four layers cost 78 and the fifth raises this to $82>81$. In dimension fifteen the constraint $2n_1+n_2\le30$ leaves six boundary cases.
+
+\evidence{FT3}{Two leading terms}
+\refs{Inputs: \nd{FT2}, \nd{DSX3}, \nd{DT1}\quad Checks: \hyperlink{crange146}{\texttt{range146.py}}}
+The small-degree squared difference is $8a-16D-56$. At 100 and 120 use losses up to 30 and 35. The final row uses $j=D+7$.
+
+\evidence{FT4}{Four and five cliques}
+\refs{Inputs: \nd{FT2}, \nd{MC1}}
+Two component cores meet in at most two points. Face intersection is at most eight. The cut bound $6v^2>3125$ excludes $v\le15$.
+
+\evidence{FT5}{Third prefixes}
+\refs{Inputs: \nd{FT3}, \nd{FT4}, \nd{TL4}, \nd{TH6}, \nd{LK3}\quad Checks: \hyperlink{crange146}{\texttt{range146.py}}}
+Optimize at each fixed $b$ before taking the worst case. For large $z$, $g\ge z-32$ and $y\ge10$, so $1+3+30/3600<y-4$.
+
+\evidence{FT6}{Dimensions fourteen and fifteen}
+\refs{Inputs: \nd{FT5}, \nd{DT3}, \nd{CY3}, \nd{DF5}, \nd{K5}\quad Checks: \hyperlink{crange146}{\texttt{range146.py}}}
+Split the two tails at $(350,150,80)$ and $(400,200,100)$. With $P=r-1$ require the final entry to be at least one.
+
+\evidence{K6}{Rank six}
+\refs{Inputs: \nd{SX6}, \nd{SX8}, \nd{FT6}, \nd{CI5}\quad Checks: \hyperlink{csix}{\texttt{six.py}}}
+Eight intervals cover dimensions sixteen through 53. The initial degree is at least seven. If the remainder ends early use the first-loss inequality. Lower dimensions use the preceding induction.
+
+\evidence{SV1}{Rank-seven size bound}
+\refs{Inputs: \nd{K6}, \nd{D13}, \nd{CI5}, \nd{H8}, \nd{SX2}, \nd{DO1}\quad Checks: \hyperlink{cseven}{\texttt{seven.py}}}
+The successive residual caps decrease from 159 to 110. At $h=0$ obtain $r\le157$. Later bounds $n+2h-2$ are smaller. The seventh degree is at most 83.
+
+\evidence{SV2}{Positive triangles}
+\refs{Inputs: \nd{SX8}}
+Add $t+2u\le(p+h-2)e$ and $t\le e$ to get $2(t+u)\le(p+h-1)e$. Cap the coefficient at $p+h+1$.
+
+\evidence{SV3}{Dimensions 21 through 157}
+\refs{Inputs: \nd{SV1}, \nd{SV2}, \nd{SX4}, \nd{SX5}\quad Checks: \hyperlink{cseven}{\texttt{seven.py}}}
+The scale 176400 is divisible by each tail length squared. Maximize $9m-3m^2/\ell$ at the integers adjacent to $3\ell/2$.
+
+\evidence{SV4}{Corrected old prefix}
+\refs{Inputs: \nd{UN3}, \nd{H6}, \nd{SX3}}
+Use $(\sqrt t+\epsilon)^2+4(e-t)\le4e+4\epsilon^2/3$. With $g=d-2h+1$ the correction becomes $K/g+g\epsilon^2/3$.
+\[\mathrm{tr}(WP)\le he+\sqrt{K[(\sqrt t+\epsilon)^2+4(e-t)]}\le he+2\sqrt{K(e+\epsilon^2/3)}.\]
+
+\evidence{SV5}{Ridge components}
+\refs{Inputs: \nd{SX5}, \nd{LT5}, \nd{DO1}}
+Spanning forest edges bound both adjacent pairs and nonisolated vertices. Two positive crossings of one new face require the same pair of deleted points.
+\[2up+(j-u)\max(p,\min(4,2p))+(h-j)\min(4,2p).\]
+
+\evidence{SV6}{Reselecting a batch}
+\refs{Inputs: \nd{SV5}, \nd{JM3}\quad Checks: \hyperlink{csevenlow}{\texttt{sevenlow.py}}}
+Rechoose for every actual size $s$ and take the smaller of the batch and global bounds. Retain old groups and charge the correction only to them.
+
+\evidence{SV7}{Initial component}
+\refs{Inputs: \nd{SV2}, \nd{SV6}, \nd{SX7}}
+The largest component contains at least $\lceil h/(h-a)\rceil$ ridges. A double exception misses two common points and cannot contact that component, saving $4tB+6tA$.
+
+\evidence{K7}{Rank seven}
+\refs{Inputs: \nd{SV3}, \nd{SV4}, \nd{SV7}\quad Checks: \hyperlink{csevenfast}{\texttt{sevenfast.py}}, \hyperlink{csevenlow}{\texttt{sevenlow.py}}}
+Five intervals cover dimensions fourteen through twenty. Retain all ancestor constraints. The eighth clique contributes only a deduction. Both linear and piecewise checks exhaust the cases.
+
+\evidence{EIL1}{Two layers}
+\refs{Inputs: \nd{K7}, \nd{TSX1}, \nd{FT2}, \nd{LT5}, \nd{DSX2}, \nd{DV4}\quad Checks: \hyperlink{crange148}{\texttt{range148.py}}}
+Use $12a\ge11n_1+10n_2\ge10b+25$. At distance six the two balls are disjoint. At $n_1=25$ the second cut requires $n_2\ge3$.
+
+\evidence{EIL2}{Four ridges}
+\refs{Inputs: \nd{EIL1}, \nd{FT4}, \nd{FT3}, \nd{TT4}, \nd{TH2}, \nd{TL4}}
+Distance at least seven forces $8v^2>6125$, excluding 27. Use $q\le\max(7,z-\min(28-c,d))$ and the corrections at 201 and 250.
+
+\evidence{EIL3}{Angle grid}
+\refs{Inputs: \nd{EIL2}, \nd{DT3}, \nd{CY3}, \nd{DF5}}
+At rank eight use $g-2w\le14$ and $g-3w\le7$. Take the lower endpoint class for $j$. At $\mu=1$ use $2u-u^2\le1$.
+
+\evidence{EIT1}{Cubic maximum}
+\refs{Inputs: \nd{K7}, \nd{SV3}, \nd{SV7}\quad Checks: \hyperlink{ceight}{\texttt{eight.py}}}
+Complete the square to obtain $3\ell(3+t)^2/4$. The stationary point satisfies $t^2-\ell t-3\ell-W=0$. Check the sign before squaring.
+\[W=(1+4h)v+l+2d+2e-B_2+c^2,\quad Z=B_3+c^3-l-3d\min(D+3,p+h+1)-(1+6(h^2-\delta))v-6(e+G).\]
+
+\evidence{EIT2}{Initial contacts}
+\refs{Inputs: \nd{SV7}}
+One exception forces a negative clique and signed contribution at most one. Two exceptions remove every contact. Take the smallest of the three savings.
+\[\min(2P,P+6A(t-1+\binom t2),4tB+6A(t+\binom h2-\binom{h-t}2)).\]
+
+\evidence{EIT3}{Separated ridges}
+\refs{Inputs: \nd{EIT2}, \nd{SX3}}
+Double choices cancel in the cross rectangle. Its compression has modulus at most $1/\sqrt{f_i f_j}$. The square saving is $2\delta(1-b^{-2})$.
+
+\evidence{EIT4}{Row interpolation}
+\refs{Inputs: \nd{CI1}, \nd{JM3}}
+Interpolate row remainders between multiples of $d$. Use both path counts $8r$ and $4r+3(s-2)T_-$ and the contact cap $n(s-1)$.
+\[\begin{gathered}L=\max((2z+d)x-nz(z+d),\lceil x^2/n\rceil+(s-2)x-6H),\\x=2i,\\z=d\lfloor x/(nd)\rfloor.\end{gathered}\]
+
+\evidence{EIT5}{Rank eight above dimension fourteen}
+\refs{Inputs: \nd{EIT1}, \nd{EIT3}, \nd{EIT4}, \nd{SV4}\quad Checks: \hyperlink{ceight}{\texttt{eight.py}}}
+Reselect through the eighth batch or until $p>24$. Sharpen at fifteen, apply the initial deduction through seventeen and enable the cubic test from 48.
+
+\evidence{K8}{Rank eight}
+\refs{Inputs: \nd{EIL3}, \nd{EIT5}, \nd{D13}\quad Checks: \hyperlink{crange148}{\texttt{range148.py}}}
+Test dimensions 13 through 39 pointwise. Partition 40 through 1299 into intervals and check 400 rays. For $d\ge500,c\ge400$ use $a\ge416,z\ge22$.
+
+\evidence{FN1}{Twelve-point budget}
+\refs{Inputs: \nd{K8}, \nd{D13}, \nd{EIL1}, \nd{FT1}\quad Checks: \hyperlink{crange14}{\texttt{range14.py}}}
+The strict cut gives $n_i\ge1+\lfloor g/\sqrt{i(i+1)}\rfloor$. For the upper eight ranks all earlier candidates exceed the budget before 188.
+\[T-\left\lfloor((i-1)A-\sum_{j<i}(i-1-j)q_j)/(13-i)\right\rfloor.\]
+
+\evidence{FN2}{Upper ranks in dimension fourteen}
+\refs{Inputs: \nd{FN1}, \nd{HN1}, \nd{HN2}, \nd{DF5}\quad Checks: \hyperlink{crange14}{\texttt{range14.py}}}
+At 82 use $e=25-50/58$ and $61/27+4/17<3$. Split rank thirteen at 250 and retain the common denominator grid through rank twenty.
+
+\evidence{FN3}{Lower candidates}
+\refs{Inputs: \nd{FN1}, \nd{FT1}, \nd{MC1}, \nd{EIL1}\quad Checks: \hyperlink{crange14b}{\texttt{range14b.py}}}
+Enumerate the first 26 levels of the forward bound. For eight cuts the mean is at most $310+9.5\cdot6/2$. The cubic test excludes 31.
+
+\evidence{FN4}{Four ridges}
+\refs{Inputs: \nd{FN3}, \nd{FT4}}
+For adjacent pairs use $343\cdot64/9>49^2$. In the mixed case the first five layers and 31 later neighbors total at least fifty.
+
+\evidence{FN5}{Third prefix}
+\refs{Inputs: \nd{FN4}, \nd{TL5}}
+The first row uses $400/58<7$. In the second $q\ge184$ and $1299/(182\cdot124)<1$. The last row needs $z\ge k+13$.
+
+\evidence{FN6}{Lower ranks in dimension fourteen}
+\refs{Inputs: \nd{FN5}, \nd{FN2}, \nd{TWL2}, \nd{EIL3}\quad Checks: \hyperlink{crange14b}{\texttt{range14b.py}}}
+Split large sizes at $2t/5$. Use the moment and third terms only for fixed $c$. Do not subdivide the unbounded case with formal value $h=t$.
+
+\evidence{D14}{Dimension fourteen}
+\refs{Inputs: \nd{Dmin}, \nd{K8}, \nd{D13}, \nd{FN2}, \nd{FN6}}
+Ranks nine through twelve and thirteen through twenty meet without a gap. Dimension thirteen handles a common vertex.
+
+\evidence{FVN1}{Ten-layer weights}
+\refs{Inputs: \nd{D14}, \nd{FN3}, \nd{FSZ2}}
+The initial return degree is at most six. Eight and ten cuts respectively give 32 and 42. In the distant case use $3z\ge b+u-9$.
+
+\evidence{FVN2}{Four and five ridges}
+\refs{Inputs: \nd{FVN1}, \nd{FN4}}
+An isolated ridge costs $33+4=37$. For five ridges split into two and three, a group without adjacency costs at least $29+4$.
+
+\evidence{FVN3}{Large third prefix}
+\refs{Inputs: \nd{FVN2}, \nd{FN5}}
+The first corrections $400/58,480/70$ are below seven. At $q\ge171$ use $1260/(169\cdot98)<1$ and $y\ge58-c$.
+
+\evidence{FVN6}{Fourth prefix}
+\refs{Inputs: \nd{FVN2}, \nd{TH6}, \nd{FVN3}}
+From $z\ge2J+35,y\le J+26$ get $q\ge J+9\ge44$. The fourth ridge forces $y\ge50$. The fourth entry is at most $y-15$.
+
+\evidence{FVN4}{Second outer ridge}
+\refs{Inputs: \nd{FVN2}, \nd{FN2}, \nd{FT3}}
+At $b=17$ the radical equals 25 exactly. For small $e$ use $y\ge33-e$. For large $e$ the second-row correction is below two.
+
+\evidence{FVN5}{Twenty rows}
+\refs{Inputs: \nd{FVN4}, \nd{EIL2}\quad Checks: \hyperlink{cb15}{\texttt{b15.py}}}
+Use eighteen ordinary rows and two split rows. Replace $33-c$ by the appropriate split bound. Test finite degrees separately from rays with $z<100$.
+
+\evidence{FVN7}{Lower ranks in dimension fifteen}
+\refs{Inputs: \nd{FVN6}, \nd{FVN5}, \nd{EIL3}, \nd{TWL2}\quad Checks: \hyperlink{crange15b}{\texttt{range15b.py}}}
+Insert each moving-line intersection before sorting the four differences. Use $\delta=14+j$ and private cost 56. Check both sizes of $e$.
+
+\evidence{FVN8}{Higher ranks in dimension fifteen}
+\refs{Inputs: \nd{FVN3}, \nd{FVN4}, \nd{FN6}\quad Checks: \hyperlink{crange15}{\texttt{range15.py}}}
+At rank thirteen $j\ge102$ forces $t\ge255$. For $c\le35$ and $a,d\ge550$, use $z\ge245$ to obtain deficit $52-c$.
+
+\evidence{D15}{Dimension fifteen}
+\refs{Inputs: \nd{FVN7}, \nd{FVN8}, \nd{D14}, \nd{K8}, \nd{Dmin}}
+Ranks nine through twelve and thirteen through twenty-one exhaust the remaining possibilities.
+
+\evidence{JE1}{Projection loss on deletion}
+\refs{Inputs: \nd{G3}}
+The rank-one Gram inverse gives trace drop $(E-\alpha)/(1-\alpha)$. Minimality forces $E>1$, hence degree greater than $\mu-1$ by Cauchy--Schwarz.
+
+\evidence{JE2}{One-face exchange}
+\refs{Inputs: \nd{JE1}, \nd{Sign}}
+The change in the omitted sum cancels the replacement loss. The net coefficient is $-(\lambda+r)$. The derivative numerator is positive since $b\le r+1$.
+
+\evidence{JE3}{Weighted losses}
+\refs{Inputs: \nd{DO1}, \nd{JE2}}
+An ordinary face contributes at most twice. A first-loss face must reserve its unique outside point and contributes at most once. Thus $\sum S\le2k-\sigma-u$.
+
+\evidence{JE4}{Joint projection}
+\refs{Inputs: \nd{SV4}, \nd{G1}}
+Orthogonalizing leaves squared residue at most $hL/n$. Divide by $(n-H)^2$ on the low spectrum. Double contacts cancel outside the negative clique.
+
+\evidence{JE5}{Necessary inequalities}
+\refs{Inputs: \nd{JE3}, \nd{JE4}}
+Use $q>\mu-d$ and $q\ge2$ to obtain the denominator correction $d/[g(2g-2)]$. Both functions decrease convexly.
+
+\evidence{JE6}{Endpoint calculation}
+\refs{Inputs: \nd{SX2}\quad Checks: \hyperlink{cjex}{\texttt{jex.py}}}
+Retest the proposed $\theta$ using rational $q,v$. The quadratic coefficient $1/2-\beta w^2$ is positive at fixed $\beta,w$. Test the two endpoints.
+
+\evidence{JE7}{Dimension table through rank 74}
+\refs{Inputs: \nd{JE5}, \nd{JE6}\quad Checks: \hyperlink{cjex}{\texttt{jex.py}}}
+Round the strict upper bound down. Use the denominator $n-H$ only when $H<n$. Test the whole interval before separating its unbounded tail.
+
+\evidence{NX1}{Rank-nine entry}
+\refs{Inputs: \nd{D15}, \nd{JE7}, \nd{K8}, \nd{H8}, \nd{CI5}, \nd{SX2}, \nd{SV5}\quad Checks: \hyperlink{centry9}{\texttt{entry9.py}}}
+Dimensions range from sixteen to 84. Before nine selections use residual degree at most 27. At nine enumerate 28 through 107.
+
+\evidence{NX4}{Degree threshold}
+\refs{Inputs: \nd{NX3}, \nd{FSZ2}, \nd{NX1}\quad Checks: \hyperlink{czero9}{\texttt{zero9.py}}}
+The residual $w(w-H+2)$ is nonpositive. Divide $D-s$ by $p-2$ to minimize the concave row cost. At $p=14$ the polynomial test requires $4m<603$.
+\[-(p-2-u)(u+p+B+v)+w(w-H+2+2(p-2-u)).\]
+
+\evidence{NX2}{Dimensions 21 through 84}
+\refs{Inputs: \nd{NX1}, \nd{EIT5}, \nd{FSZ2}\quad Checks: \hyperlink{cninehigh}{\texttt{ninehigh.py}}}
+With $t=m+27$ use $162f=2t^2+9Bt+162c$. The factor $64(1+v)$ clears the square completion. Truncate tail powers downwards.
+
+\evidence{NX7}{Distance and increments}
+\refs{Inputs: \nd{NX6}, \nd{SV5}, \nd{MC1}}
+A connected distance graph retains at least $r-a-(c-1)D$ vertices. Otherwise $9n^2>64(D-2)^3$. A distant ridge contacts at most two new faces.
+
+\evidence{NX8}{Initial components}
+\refs{Inputs: \nd{NX7}, \nd{EIT3}, \nd{SV6}}
+Preserve internal neighbors before charging exceptions. One exception saves $t^2-1$, two save $ht$. For $c\le4$ there are at most three ancestral cliques.
+
+\evidence{JE8}{High ranks}
+\refs{Inputs: \nd{JE7}}
+Use $(h-1)m_0\le hsk$. Each group has 8448 closed cells, ending at infinity with $T_0=0$. From rank 75 the ratio decreases from $4.54298$.
+
+\evidence{K9}{Rank nine}
+\refs{Inputs: \nd{NX2}, \nd{NX4}, \nd{NX8}, \nd{JE8}\quad Checks: \hyperlink{cninelow}{\texttt{ninelow.py}}, \hyperlink{cproj9}{\texttt{proj9.py}}}
+The first degree is at least fifteen. Retain ancestor estimates and all $w$ choices. The separate checks for dimensions sixteen through twenty join the range 21 through 84.
+
+\evidence{TK1}{Fourth moment by rows}
+\refs{Inputs: \nd{SC4}, \nd{NX4}, \nd{K9}}
+The entry bounds are $20p>m+125$ and degree at least ten from $(1-10u)^2$. Use $200f=2t^2+10Bt+200c$.
+
+\evidence{TK2}{Large components}
+\refs{Inputs: \nd{TK1}, \nd{NX7}}
+Delete at most nine faces per small component, preserving the first clique. At fixed $q$ maximize distance bounds before subtracting $9(c-q)$, then minimize over $q$.
+
+\evidence{TK3}{Merging groups}
+\refs{Inputs: \nd{TK2}}
+Containment saves one unit. Otherwise the outside points are unique and deletions distinct. Positive crossing triangles must extend along $S$, with at most $q$ old extensions.
+
+\evidence{K10}{Rank ten}
+\refs{Inputs: \nd{TK3}, \nd{NX8}, \nd{NX2}\quad Checks: \hyperlink{cten}{\texttt{ten.py}}}
+Twelve intervals cover dimensions sixteen through 93. Use $h\le11,p\le119,c\le18$. The eleventh clique adds no new leading term.
+
+\evidence{SH1}{Nested cuts}
+\refs{Inputs: \nd{DV1}}
+Consecutive trace differences absorb both cross squares. Integrating the reciprocal square of an affine denominator gives the product of endpoint reciprocals times interval length.
+
+\evidence{SH2}{Three candidates}
+\refs{Inputs: \nd{SH1}, \nd{FVN1}, \nd{D15}}
+At distance five nine points survive. At distance six the expansions are disjoint. Split three ridges by isolation or connectivity, then use $a\ge2D+30$.
+
+\evidence{SH3}{Four ridges}
+\refs{Inputs: \nd{SH2}, \nd{FVN3}, \nd{MC1}}
+Distance eleven gives a required value above 8075 against 4900. At $A=260,550$ the two corrections allow losses forty and sixty.
+
+\evidence{SH4}{Higher ranks in dimension sixteen}
+\refs{Inputs: \nd{SH3}, \nd{FVN8}\quad Checks: \hyperlink{crange16}{\texttt{range16.py}}}
+Use the lower endpoint for increasing bounds and the upper support endpoint for opposite pairing. For $c\ge80$ on the ray discard the finite support cap.
+
+\evidence{LR1}{Lower-rank selection}
+\refs{Inputs: \nd{SH2}, \nd{FN3}\quad Checks: \hyperlink{cproj16}{\texttt{proj16.py}}}
+Each of three candidates consumes at most three second-layer faces. The total is at least $b+u-9$. For $u\ge41$ use $2u/3>27$.
+
+\evidence{LR2}{Four and five ridges}
+\refs{Inputs: \nd{LR1}, \nd{MC1}, \nd{LT5}}
+Distance at least three separates neighbor sets. From $6w^2>81$ get $w\ge4$. Substituting $q=z-y$ gives $q\le\max(z-72+c,\lfloor(z+c)/2\rfloor)$.
+
+\evidence{LR3}{Complementary prefixes}
+\refs{Inputs: \nd{K9}, \nd{JE4}, \nd{LK3}, \nd{UN3}}
+Use distinct new extension points. The old residual trace in the extended projection is $O(1/M)$. The Gram minimum is at least $\ell-3(h-1)$.
+
+\evidence{LR4}{Projection endpoints}
+\refs{Inputs: \nd{LR2}, \nd{LR3}\quad Checks: \hyperlink{cproj16}{\texttt{proj16.py}}}
+The diagonal loss bounds the cross square. Young's inequality leaves a linear function between successive integers. For $h=2,i=0$ use the second and third profiles.
+\[K_{m-h+i}\le n-C_h-D-\eta/g+i(l-3(h-1)-g).\]
+
+\evidence{LR5}{Large remainders}
+\refs{Inputs: \nd{LR4}}
+At $z\ge400$ separate small $p,q$. Otherwise $q\ge101$ gives $\eta<16$. The worst positive endpoint is bounded by $7+10-91$.
+
+\evidence{LR6}{Exterior cases}
+\refs{Inputs: \nd{LR5}, \nd{DSX3}\quad Checks: \hyperlink{cproj16}{\texttt{proj16.py}}}
+For $e\le12$ and $z<33$ one has $p\ge47$, contradicting the four-clique bound. Five cliques give $41-12$.
+
+\evidence{LR7}{Lower ranks in dimension sixteen}
+\refs{Inputs: \nd{LR6}, \nd{FVN7}, \nd{HN1}\quad Checks: \hyperlink{clowR}{\texttt{lowR.py}}}
+For $w\ge48$ use $67/27+4/17<3$. The common-ridge numerator is 256. Split the tail from 4000 at 1200 and 400.
+
+\evidence{D16}{Dimension sixteen}
+\refs{Inputs: \nd{D15}, \nd{K9}, \nd{Dmin}, \nd{SH4}, \nd{LR7}}
+The surviving ranks ten through twelve join thirteen through twenty-two. Common vertices reduce to dimension fifteen.
+
+\evidence{CA1}{Smaller side}
+\refs{Inputs: \nd{SC1}}
+Centering and adding the cross term gives $v-x^2/a+x-v=x(1-x/a)$. Use $(a-kx)^2$ for $x\le1$ and $(k-1-a)x(x-1)$ above one.
+\[(a+B-x)^2<(2I+4e)x(1-x/a).\]
+
+\evidence{CA2}{Finite ranks}
+\refs{Inputs: \nd{CA1}\quad Checks: \hyperlink{ccompcut}{\texttt{compcut.py}}}
+The case $x\ge6$ needs $k\ge12$. For small trace equalize the other $k-1$ directions. Leave $p=14,15,16$ untruncated.
+
+\evidence{CA3}{Small trace}
+\refs{Inputs: \nd{SC1}}
+The unfavorable value is $\alpha=1$. For large $x$ the two subtracted fractions have coefficients $1/(1+2t)$ and $1/(1+t)$. Use their right endpoints.
+\[A^2/4+A(1-D)-V=B_0+t[(x/2+1-D)E+Z(t)]+t^2E^2/4,\]
+
+\evidence{CA4}{All-rank cuts}
+\refs{Inputs: \nd{CA2}, \nd{CA3}\quad Checks: \hyperlink{ccompcut}{\texttt{compcut.py}}}
+Six evaluations recover the quadratic. A singular interior minimum extends to the boundary along a null vector. At $s=k$ compare $k(3k-8)/4$ with $2(k-1)^2/3$.
+
+\evidence{CA5}{Continuous improvement}
+\refs{Inputs: \nd{CA4}, \nd{SC2}, \nd{SH1}}
+Complete the square to get $4\phi\le b-a$. On $[1,2]$ use $b+1/b\le5/2$. Only the $D-2$ internal cuts contribute.
+
+\evidence{NN1}{Layers in dimensions 17 through 20}
+\refs{Inputs: \nd{D16}, \nd{CA5}, \nd{LR1}\quad Checks: \hyperlink{cchain}{\texttt{chain.py}}}
+Use initial cut $2v$ and second cut $6n_2$. At distance five the matching has at most two edges. At distance four keep $J$.
+
+\evidence{NN2}{Stronger ridge bounds}
+\refs{Inputs: \nd{NN1}, \nd{CA4}, \nd{LR2}\quad Checks: \hyperlink{cchain}{\texttt{chain.py}}}
+The inequality $8w>275/4$ forces nine. After the nonadjacency loss, $47+9>55$. Use ten internal cuts for two pairs and nine for a triple and pair.
+
+\evidence{NN3}{Spectral comparisons}
+\refs{Inputs: \nd{NN2}, \nd{LR6}\quad Checks: \hyperlink{cproj16}{\texttt{proj16.py}}}
+For $z\ge500$ and $q>z/4$ use $q\ge126$. At low remainder $e\le17,z<38$ forces at most 54 omissions for four cliques.
+
+\evidence{NN4}{Ranks eleven and twelve}
+\refs{Inputs: \nd{NN3}, \nd{LR7}\quad Checks: \hyperlink{clowR}{\texttt{lowR.py}}}
+For $T\ge120$ use $a\ge135$. The common-ridge cost is $289/4$. From 1600 split at degree 640 and remainder 160.
+
+\evidence{NN5}{Higher-rank choice}
+\refs{Inputs: \nd{NN1}, \nd{SH2}\quad Checks: \hyperlink{crange17}{\texttt{range17.py}}}
+Floor the radical before integer division and add one for strictness. At distance two use thirteen points. Take the weakest of the three candidate estimates.
+
+\evidence{NN6}{Five supplemental rows}
+\refs{Inputs: \nd{NN5}, \nd{NN3}, \nd{SH3}\quad Checks: \hyperlink{cproj17}{\texttt{proj17.py}}}
+After three ridges $q>Z-\ell$ gives at least 25. The mixed distance ten gives $512>B_{13}\cdot115^2$.
+
+\evidence{NN7}{Ranks thirteen through twenty-three}
+\refs{Inputs: \nd{NN6}, \nd{SH4}\quad Checks: \hyperlink{crange17}{\texttt{range17.py}}}
+Reverse the ordered link spectrum before pairing. Cap $F,G$ again. Use $P=15$ and split at 300 only in the lowest six ranks.
+
+\evidence{D17}{Dimension seventeen}
+\refs{Inputs: \nd{K10}, \nd{D16}, \nd{NN4}, \nd{NN7}, \nd{Dmin}}
+Two lower rows and eleven upper rows exhaust ranks eleven through twenty-three.
+
+\evidence{RXI1}{Second-degree cap}
+\refs{Inputs: \nd{D17}, \nd{NN1}, \nd{CA5}, \nd{LR3}, \nd{CY3}, \nd{DF5}, \nd{FSZ2}\quad Checks: \hyperlink{csmall11}{\texttt{small11.py}}}
+The first discriminant is at least 844. The derivative of $Z$ is at most $2/31+1/33$. Include intersections with constant bounds before sorting.
+
+\evidence{MS4}{Density pairs}
+\refs{Inputs: \nd{SC3}, \nd{LL2}}
+Use $u+v-uv\le1$. Four possible common neighbors give the mean correction $4/|B|$. Apply strict rounding to $10+32/|B|$.
+
+\evidence{MS1}{Simultaneous exchange}
+\refs{Inputs: \nd{JE2}}
+A single replacement cannot increase the intersection with another omitted face. Count private opposite signs twice to obtain $h_F+h_G+4-6\delta-2b$.
+
+\evidence{MS2}{Five faces through dimension 54}
+\refs{Inputs: \nd{MS1}, \nd{JE1}}
+The common neighbor is uniquely determined by the intersection. The row bound $55+3$ gives $36t^2\le58(1-t^2)$, hence $t^2\le58/94$.
+
+\evidence{MS3}{Layer tables}
+\refs{Inputs: \nd{MS2}, \nd{SC4}\quad Checks: \hyperlink{ctables}{\texttt{tables.py}}}
+At $s=45$ at most ten intervals occur. First-layer sizes are at least 51 and 61 by strictness. The total weight is $180\cdot181/2=16290$.
+
+\evidence{MS5}{Endpoint cliques}
+\refs{Inputs: \nd{MS4}, \nd{MS3}\quad Checks: \hyperlink{ccontacts}{\texttt{contacts.py}}}
+Compress the right endpoint to $k$. At fixed $n,b$ retain the minimum under the monotone transfer. Combine distances above twelve in the truncated layer.
+
+\evidence{RXI2}{Rank-eleven components}
+\refs{Inputs: \nd{TK2}, \nd{MS5}}
+Each deleted small component costs at most ten faces. At most $12-c+q$ ridges remain. Combine the minimum endpoint bound with distance and multiple-cut bounds.
+
+\evidence{RXI3}{Active signs}
+\refs{Inputs: \nd{RXI2}, \nd{TK3}}
+Equal insertions belong to a negative clique, so $b-\binom b2\le1$. Inactive terms cost at most twice. At $p\le2$ retain the original allowance.
+
+\evidence{RXI4}{Upper rank-eleven ranges}
+\refs{Inputs: \nd{EIT1}, \nd{NX8}, \nd{RXI2}}
+A largest component has at least $\lceil h/(h-a)\rceil$ ridges. Take the minimum saving separately in the two moments. At $h=0$ the cubic saving vanishes.
+
+\evidence{RXI5}{Initial fourth trace}
+\refs{Inputs: \nd{D17}, \nd{K10}, \nd{JE7}, \nd{CI5}, \nd{H8}, \nd{SX2}, \nd{FSZ1}, \nd{FSZ2}, \nd{TK1}\quad Checks: \hyperlink{celeven}{\texttt{eleven.py}}}
+The polynomial bound gives $88p>4m+605$. The neighbor remainder is $(1-11x)^2$. The initial degree is 34 and the eleventh degree at most 131.
+
+\evidence{K11}{Rank eleven}
+\refs{Inputs: \nd{RXI1}, \nd{RXI3}, \nd{RXI4}, \nd{RXI5}, \nd{K10}\quad Checks: \hyperlink{celeven}{\texttt{eleven.py}}}
+Before eleven selections the remaining degree is at most 33. At full selection enumerate 34 through 131. Retain all ancestral costs. The second-degree test covers the two lowest dimensions.
+
+\evidence{MP1}{Mutual containment}
+\refs{Inputs: \nd{G3}, \nd{LL2}, \nd{Sign}}
+Failure of mutual containment forces two faces containing both ridges, hence equality of the ridges. The $r+2C$ bound on outside neighbors then contradicts \nd{LL2}.
+
+\evidence{MP2}{Multiple vertices}
+\refs{Inputs: \nd{MP1}, \nd{LL4}, \nd{LL5}, \nd{TWL2}\quad Checks: \hyperlink{cmany}{\texttt{many.py}}}
+The zero principal block bounds both inertia counts by $c$. Solving the trace inequality gives denominator $j+c$. Opposite pairing allows reduction to the threshold $T$.
+
+\evidence{R18A}{Low ranks}
+\refs{Inputs: \nd{MP2}, \nd{NN1}, \nd{D17}\quad Checks: \hyperlink{cproj18}{\texttt{proj18.py}}}
+At most five vertices are skipped. The third candidate is among the first eight. Beyond the fourth position the skipped ridges force $b\ge105,t\ge120$.
+
+\evidence{R18B}{Four and five ridges}
+\refs{Inputs: \nd{R18A}, \nd{CA4}, \nd{CA5}, \nd{LL2}}
+An unselected skipped ridge contributes at least $105-5$. In the mixed case three pairs of layers give 51, with 59 additional faces.
+
+\evidence{R18C}{Outer projections}
+\refs{Inputs: \nd{R18B}, \nd{NN3}, \nd{LR4}, \nd{DSX3}\quad Checks: \hyperlink{cproj18}{\texttt{proj18.py}}}
+For $e\le23,z\le74$ obtain at most 97 omissions and $p\ge25$. Five cliques give $51-23$. For $y\ge98$ use $8(y-50)\ge3(y+19)$.
+
+\evidence{R18D}{Low-rank ranges}
+\refs{Inputs: \nd{R18C}, \nd{NN4}\quad Checks: \hyperlink{clow18}{\texttt{low18.py}}}
+Start large positions at 120. For small $e$ cap $z-7$ by both degree bounds. Remove the finite support restriction on the ray from 1600.
+
+\evidence{R18E}{First layer}
+\refs{Inputs: \nd{D17}, \nd{NN5}, \nd{MP2}, \nd{CA5}, \nd{SH2}, \nd{FSZ2}}
+Where $M-wv>0$ the derivative has the sign of $M/w+v-4Bv^2$. The last truncation costs $2h$. Insert the fourth-moment bound before counting.
+
+\evidence{R18F}{Higher-rank projections}
+\refs{Inputs: \nd{R18E}, \nd{R18C}\quad Checks: \hyperlink{cproj18h}{\texttt{proj18h.py}}}
+A nonadjacent ridge among five gives at least $73-8$. The remaining split into three and two has distance seven. Use $55-23=70-38$.
+
+\evidence{R18G}{Higher-rank ranges}
+\refs{Inputs: \nd{R18F}, \nd{NN7}, \nd{CY3}, \nd{DF5}\quad Checks: \hyperlink{cgroup90}{\texttt{group90.py}}}
+Reverse the pairing once. Require the second exterior comparison for both sizes of $e$. At 2200 let $H=t$ to cover the unrestricted tail.
+
+\evidence{D18}{Dimension eighteen}
+\refs{Inputs: \nd{D17}, \nd{K11}, \nd{Dmin}, \nd{R18D}, \nd{R18G}}
+After eliminating common vertices, ranks twelve through twenty-four remain. The preceding two ranges exhaust them.
+
+\evidence{R19A}{Mixed skipped points}
+\refs{Inputs: \nd{MP2}, \nd{NN1}\quad Checks: \hyperlink{cproj19}{\texttt{proj19.py}}}
+Minimum degree 57 gives compression 43 for eight points. Five surviving ridges contribute $5(57-2)-10=265$. Four avoiding the additional ridge give $4(57-3)-6=210$.
+
+\evidence{R19B}{Endpoint cuts}
+\refs{Inputs: \nd{CA5}, \nd{LL2}}
+At the ends use $2h_1,2h_2$. Replacing geometric means by arithmetic means charges half at each endpoint. On a truncated interval charge the last layer in full.
+
+\evidence{R19C}{Several ridges}
+\refs{Inputs: \nd{R19A}, \nd{R19B}, \nd{R18B}}
+Five ridges at large positions give $2\cdot52-1$. In the four-ridge mixed case the first five layers give at least 52, followed by 59 more.
+
+\evidence{R19D}{Lower projections}
+\refs{Inputs: \nd{R19C}, \nd{R18C}\quad Checks: \hyperlink{cproj19}{\texttt{proj19.py}}}
+For $e\le28$ use $p\ge23$. At $y=83$ use $3\cdot102\le7\cdot47$. At $c\ge250$ the two errors are below two and four.
+
+\evidence{R19E}{Lower ranges}
+\refs{Inputs: \nd{R19D}, \nd{R18D}\quad Checks: \hyperlink{clow19}{\texttt{low19.py}}}
+Take the weaker $a$ and stronger compatible lower bounds on $z$. For $e\ge29$ either use 25 uniformly or verify both 27 and 39.
+
+\evidence{R20A}{High-rank choices}
+\refs{Inputs: \nd{R18E}, \nd{MP2}}
+At distance two at least $g-2$ points remain. Each of $u-2$ first-layer faces contributes $g-3$ incidences. Round the average up and use the weaker dimension bound.
+
+\evidence{R20B}{Multiple ridges}
+\refs{Inputs: \nd{R20A}, \nd{R18B}}
+The cut exceeds $121-81/4=403/4$. Each face supplies at most $2\ell$ neighbors. The mixed four-ridge case gives at least $63+71$.
+
+\evidence{R20C}{Higher projections}
+\refs{Inputs: \nd{R20B}, \nd{R19D}\quad Checks: \hyperlink{cproj20}{\texttt{proj20.py}}}
+For $e\le31$ use $98-31$ and $85-31$. At large $c$ the total error $62/130+180/129+320/(125\cdot87)$ is below three.
+
+\evidence{R20D}{Higher ranges}
+\refs{Inputs: \nd{R20C}, \nd{R18G}, \nd{TWL2}\quad Checks: \hyperlink{cgroup112}{\texttt{group112.py}}}
+Add common points only in spectral comparisons. Check the actual omission components in each dimension. Round the successive differences up before sorting.
+
+\evidence{D19}{Dimension nineteen}
+\refs{Inputs: \nd{D18}, \nd{Dmin}, \nd{K11}, \nd{R19E}, \nd{R20D}}
+Apply the dimension-nineteen instances to ranks twelve through twenty-five. A common vertex reduces to dimension eighteen.
+
+\evidence{D20}{Dimension twenty}
+\refs{Inputs: \nd{D19}, \nd{Dmin}, \nd{K11}, \nd{R19E}, \nd{R20D}}
+Now apply dimension nineteen. The low branch includes rank twelve and the last high row includes rank twenty-six.
+
+\evidence{V12B}{Two large ridges}
+\refs{Inputs: \nd{R19B}, \nd{MS4}, \nd{CA5}, \nd{SX2}}
+The reciprocal endpoint sum is at least $2/w$. Fourteen cuts give factor $4\cdot13$. Use $Bv<18$, $(\sqrt{18}-1)^2<11$ and $11\cdot461<5488$.
+
+\evidence{V12C}{Intersection count}
+\refs{Inputs: \nd{V12B}, \nd{NN5}, \nd{MS3}, \nd{LL2}\quad Checks: \hyperlink{clink12}{\texttt{link12.py}}}
+At distance three the two layers overlap in at most nine faces. From distance five add $15,15,8,8$ successively. At dimension 28 at least $113-11$ first-layer faces are available.
+
+\evidence{V12A}{Variable angle}
+\refs{Inputs: \nd{CY3}}
+Use $w\le\min(z/T,2)$. For $z\ge2$ the correction $-(1-1/T)z^2+z$ is nonpositive. For smaller $z$ use $x\ge9$.
+
+\evidence{V12D}{Constrained profiles}
+\refs{Inputs: \nd{V12C}, \nd{V12A}, \nd{RXI1}, \nd{LR3}, \nd{NN1}\quad Checks: \hyperlink{clink12}{\texttt{link12.py}}}
+After two large ridges the complementary head is at most $2+\rho$. The two-term excess is at most five. The slope stays negative after the $16/34$ correction.
+
+\evidence{V12K}{Link angles}
+\refs{Inputs: \nd{V12D}\quad Checks: \hyperlink{clink12}{\texttt{link12.py}}}
+At $t=150$ remove the support restriction and use $d\le36$. From 73 test unresolved degrees separately. The two-large-ridge part reaches 33 and the other branches reach 36.
+
+\evidence{V12J}{Component tree}
+\refs{Inputs: \nd{MS5}, \nd{MC1}, \nd{RXI2}}
+At threshold $t$ the number of components is one plus the number of long edges of a minimum spanning tree. With $j$ groups a smallest side has size at most $T/j$.
+
+\evidence{V12E}{Fourth moment}
+\refs{Inputs: \nd{CI4}, \nd{NX4}}
+An internal ridge meets at most two faces of a negative clique. An exterior ridge allows three insertions. This yields $11s<2n+6h+12\ell\le2n+18h$.
+
+\evidence{V12F}{Leading cliques}
+\refs{Inputs: \nd{V12E}, \nd{MP1}, \nd{UN3}, \nd{RXI5}}
+Complete squares in $1-Q_{ii}$, with denominator $4\gamma$. The tail coefficient $h-t+\gamma$ is nonpositive. A single clique permits $\gamma=t$.
+
+\evidence{V12G}{Projection split}
+\refs{Inputs: \nd{JE1}, \nd{JE3}, \nd{JE5}\quad Checks: \hyperlink{cmass12}{\texttt{mass12.py}}}
+Deletion energy above one gives strict slack. Group diagonal weights and apply Jensen's inequality. Their means have fixed order for $u\ge12\ell/S$. The denominator is $11\cdot20=220$.
+
+\evidence{V12H}{Unbounded first clique}
+\refs{Inputs: \nd{V12G}, \nd{V12E}, \nd{MP1}}
+Every coordinate of $C^{\mathsf T}z$ has modulus at most $1/\sqrt b$. Combining the constant and perpendicular directions gives $y(6b-3+\theta)/(3b\theta)$.
+
+\evidence{V12I}{Projection mass}
+\refs{Inputs: \nd{V12H}, \nd{SX2}\quad Checks: \hyperlink{cmass12}{\texttt{mass12.py}}}
+For zero and one selected ridge use $R+1$ and $R$ respectively, capped at 69. Use thresholds 25, 28 and 33. In the interval starting at 42 retain degree eighteen.
+
+\evidence{V12L}{Low and high ranges}
+\refs{Inputs: \nd{V12K}, \nd{V12J}, \nd{V12F}, \nd{V12I}, \nd{RXI3}, \nd{RXI4}, \nd{K11}, \nd{H8}, \nd{SX2}\quad Checks: \hyperlink{ctwelveA}{\texttt{twelveA.py}}}
+Start at 37 and enumerate the twelfth degree through 143. Apply the covered fourth-moment comparison only for $h\le4$. Disable the two finite tables above 54.
+
+\evidence{V12M}{Intermediate range}
+\refs{Inputs: \nd{V12L}\quad Checks: \hyperlink{ctwelveC}{\texttt{twelveC.py}}}
+From 51 through 65 choose the leading clique first, then deduct $(h-1)u$. At twelve cliques cap by the last actual degree. The first clique can remove at most one extension.
+
+\evidence{K12}{Rank twelve}
+\refs{Inputs: \nd{V12M}, \nd{D20}, \nd{K11}, \nd{JE7}}
+Dimensions 21 through 113 remain. Link estimates cover the gaps through 36 and mass estimates complete the middle and high ranges. The last dimension input is \nd{D20}.
+
+\evidence{R21A}{Seven ridges}
+\refs{Inputs: \nd{R20A}, \nd{R20B}, \nd{MP1}, \nd{MP2}}
+Before position nine at most two points were not skipped. Six distinct skipped ridges and the first ridge give seven. Four and five selected ridges leave respectively $3\cdot67-3=198$ and $2\cdot66-1=131$.
+
+\evidence{R21B}{Projection table}
+\refs{Inputs: \nd{R21A}, \nd{R20C}\quad Checks: \hyperlink{cproj21}{\texttt{proj21.py}}}
+If $z\le102$ at small $e$, then $p\ge28$. Four ridges miss at most 139 and five give $73\ge64$. The tail correction is eight.
+
+\evidence{R21C}{Upper range}
+\refs{Inputs: \nd{R21B}, \nd{R20D}, \nd{V12A}\quad Checks: \hyperlink{chigh21}{\texttt{high21.py}}}
+Insert intersections with denominator $j-1$ when capping the first entry at $n+w-g$. Keep the actual external size. The two tails from 2500 join the split at 86.
+
+\evidence{D21}{Dimension twenty-one}
+\refs{Inputs: \nd{D20}, \nd{K12}, \nd{Dmin}, \nd{R21C}}
+The upper comparison covers ranks thirteen through twenty-seven. Use \nd{K12} and \nd{D20} for smaller ranks and common vertices.
+
+\evidence{R22A}{Six ridges}
+\refs{Inputs: \nd{R21A}, \nd{MP1}, \nd{MP2}}
+Nine-point compression gives $58-16=42$. The three-pair configuration costs $78+21$. Four plus two costs at least $26+42+13=81$.
+
+\evidence{R22B}{Two exterior branches}
+\refs{Inputs: \nd{R22A}, \nd{R21B}, \nd{MP1}\quad Checks: \hyperlink{cproj22}{\texttt{proj22.py}}}
+Among at least seven ridges, three avoiding the vertex leave one outside the designated pair. It contributes at least $58-1-2=55>46$. Otherwise five through the vertex force $\lambda_5\ge50$, saving $50-10=40$.
+
+\evidence{R22C}{Upper range}
+\refs{Inputs: \nd{R22B}, \nd{R21C}\quad Checks: \hyperlink{chigh22}{\texttt{high22.py}}}
+The complement of the skip rule needs $c\ge t-57$ for $58\le t\le75$ and $c\ge19$ thereafter. Apply the 43 percent split only from 300 to 470.
+
+\evidence{D22}{Dimension twenty-two}
+\refs{Inputs: \nd{D21}, \nd{K12}, \nd{Dmin}, \nd{R22C}}
+The final upper row includes rank twenty-eight. A common vertex returns to the preceding dimension.
+
+\evidence{R23A}{Successive compression}
+\refs{Inputs: \nd{R22A}, \nd{MP1}\quad Checks: \hyperlink{chigh23}{\texttt{high23.py}}}
+Use group sizes $51-\ell$. Cross moduli are at most the square root of the later-to-earlier size ratio. Use weighted Cauchy--Schwarz after adding the identity.
+
+\evidence{R23B}{Three to six ridges}
+\refs{Inputs: \nd{R23A}, \nd{R19B}, \nd{R22A}}
+Each skipped common point leaves fifty extensions. Their union has size at least $50j-\binom j2$. The four intersection caps are six, five, four and four.
+
+\evidence{R23C}{Exterior alternatives}
+\refs{Inputs: \nd{R23B}, \nd{R22B}, \nd{DSX3}, \nd{SH2}\quad Checks: \hyperlink{cproj23}{\texttt{proj23.py}}}
+The stronger two-term inequalities extend from $b=a$. For $e\ge38,q\ge k,y\le41$, five strong ridges force $e\ge84$. A weak second clique has residual degree at most fifteen.
+
+\evidence{R23D}{Upper comparison}
+\refs{Inputs: \nd{R23C}, \nd{R22C}\quad Checks: \hyperlink{chigh23}{\texttt{high23.py}}}
+For unskipped positions use $c\ge t-49$ through 71 and $c\ge23$ thereafter. Require all three additional tests. From 700 remove finite support.
+
+\evidence{D23}{Dimension twenty-three}
+\refs{Inputs: \nd{D22}, \nd{K12}, \nd{Dmin}, \nd{R23D}}
+The last rank is $23+6=29$, precisely the endpoint of the high comparison. Common vertices reduce to dimension twenty-two.
+
+\clearpage\section{Conflicting bounds at large ranks}
+\evidence{BA1}{Prefix breakpoints}
+\refs{Inputs: \nd{LL1}, \nd{LL5}, \nd{V12A}, \nd{DF3}, \nd{MP2}\quad Checks: \hyperlink{cband}{\texttt{band.py}}}
+Include $g=n$ as the zeroth crossing. Each prefix of sorted differences is a maximum of affine subset sums, so endpoint interpolation majorizes it. Round the shared angle parameter down.
+
+\evidence{BA2}{Three points}
+\refs{Inputs: \nd{CI5}, \nd{D20}, \nd{Dmin}, \nd{NN5}, \nd{R20A}, \nd{SH2}, \nd{MP1}, \nd{LL1}, \nd{BA1}}
+The omitted point distinguishes disjoint groups. Subtract $h-1$ for cross terms. At distance two at most two first-layer faces are taken, giving $z\ge u-2-\lfloor(u-2)/(m-2)\rfloor$.
+
+\evidence{BA3}{First band}
+\refs{Inputs: \nd{BA1}, \nd{BA2}, \nd{LL1}\quad Checks: \hyperlink{cband}{\texttt{band.py}}, \hyperlink{comit}{\texttt{omit.py}}}
+For $21\le k\le267$, $R+1\le2k$ permits the second omission bound of Section~3. Both subintervals include $T$. After compression all remaining $t\ge T$ have $c\ge C+1$.
+
+\evidence{BA6}{Successive interlacing}
+\refs{Inputs: \nd{UN3}, \nd{LR3}, \nd{Inv2}\quad Checks: \hyperlink{clarge}{\texttt{large.py}}, \hyperlink{csixty}{\texttt{sixty.py}}, \hyperlink{ctri}{\texttt{tri.py}}}
+Replacing the degree costs an additional $2ia$. At $a=4$ the four errors are $7,15,23,31$. For $n\ge1190$ use $\sqrt{2n}\le n/24$.
+
+\evidence{BA4}{Candidate count}
+\refs{Inputs: \nd{CA4}, \nd{LL2}, \nd{CI5}, \nd{G3}}
+A face has at most two neighbors per other clique. A new ridge adjacent to none of the $j$ earlier ridges contributes at most $2j$ contacts, too few to absorb $v+q$.
+
+\evidence{BA7}{Omission graph}
+\refs{Inputs: \nd{MP1}, \nd{BA4}, \nd{BA1}}
+Two large ridges missing two common vertices have at most $4(2J+R)$ edges. Charge at least two edges per two-vertex component and at least order minus one in larger components.
+
+\evidence{BA9}{Second band}
+\refs{Inputs: \nd{BA3}, \nd{BA6}, \nd{BA7}\quad Checks: \hyperlink{clarge}{\texttt{large.py}}}
+For ranks 70 through 267 allow four or seven exceptions. The last class has $t-E\ge2y$, forcing a large ridge. The single-clique case uses $t-J\ge y$.
+
+\evidence{BA5}{High-degree cut}
+\refs{Inputs: \nd{G3}, \nd{LL2}, \nd{BA4}}
+The Gram minimum is at least $2k-j+1$. Interpolation and covered residuals leave coefficient $k+1-2j$. Both size ranges give the strict cut $e>jb^2$.
+
+\evidence{BA8}{Incidence count}
+\refs{Inputs: \nd{BA7}, \nd{BA5}}
+A replacement costs at least $B-i-1$. At most $p$ points have only one incidence, so $2\ell-p\le pq$ and $p\ge2\ell/(q+1)$.
+
+\evidence{BA10}{Third band}
+\refs{Inputs: \nd{BA9}, \nd{BA8}\quad Checks: \hyperlink{ctri}{\texttt{tri.py}}}
+For ranks 70 through 124 take $\ell=9-i$ in the early range and two later. The end conditions $t-iB\ge J_i$ permit the three-term profile.
+
+\evidence{BA11}{Middle bands}
+\refs{Inputs: \nd{BA3}, \nd{BA6}, \nd{BA8}, \nd{BA9}\quad Checks: \hyperlink{csixty}{\texttt{sixty.py}}}
+For ranks 50 through 69 the two modes lose $1+3=4$ and $7+4+7=18$. At the end use $5J_2\le3J_1$.
+
+\evidence{BA12}{Fourth band}
+\refs{Inputs: \nd{BA11}\quad Checks: \hyperlink{csixty}{\texttt{sixty.py}}}
+The two-level threshold survives two additions at $z=J_3+5$. In the other mode $v\ge2k$ permits the high-degree cut. For $t\ge740k/50$ average coverage forces the degree threshold.
+
+\evidence{UB1}{Multiplicities}
+\refs{Inputs: \nd{G3}, \nd{JE3}}
+Count two losses for the first ridge of each component and one internally. The total is $2h-a-2$. Count repeated incidences inside and outside separately.
+
+\evidence{UB2}{Covered trace}
+\refs{Inputs: \nd{UB1}, \nd{PC11}, \nd{JE4}}
+Use the Gram lower bound $(1-a/(ks'))\operatorname{diag}(m_i)$. Bound near and distant contacts by $m_i$ and four, respectively. Divide by the gap only for $s>J$.
+
+\evidence{UB3}{Trace errors}
+\refs{Inputs: \nd{UB2}, \nd{PC4}}
+Center the trace-free part at $P-I$. The column-space error is $\sqrt{h-kT}$ and the square term $ha/\sigma$. For cross terms use $P-I/2$ or the trace bound for $P-I$.
+
+\evidence{UB4}{Iteration}
+\refs{Inputs: \nd{UB3}, \nd{PC3}, \nd{PC5}, \nd{UN3}}
+Young's inequality gives coefficients $\theta-1/12$ and $X-1/6$. Keep the negative single-contact term. The condition $\theta(1-b\sqrt C)>c\tau$ permits optimizing after the bound on $V$.
+
+\evidence{UB5}{Negative-clique vector}
+\refs{Inputs: \nd{UB1}, \nd{JE4}, \nd{Sign}}
+At most two of three pairs cross the two classes. After removing duplicates $m_i'\ge ks-1-a$. Use disjoint supports and orthogonality of the external and internal errors.
+
+\evidence{UB6}{Exceptional projections}
+\refs{Inputs: \nd{UB5}, \nd{UB2}}
+Each class of insertions has size at most $a+1$. An exceptional column costs at most $2h$ squares. Residual faces have zero projection onto the designated space.
+
+\evidence{UB7}{Total vertex loss}
+\refs{Inputs: \nd{UB4}, \nd{UB6}, \nd{JE5}}
+Use $q>\mu-d$ to bound the reciprocal increment by $d/[kg(2kg-2)]$. A box containing zero uses the weaker single contribution $\eta$.
+
+\evidence{UB8}{Continuous rectangles}
+\refs{Inputs: \nd{UB7}\quad Checks: \hyperlink{cboxes}{\texttt{boxes.py}}}
+Truncate at $3/10,7/10$. Both closed children include the midpoint. If the inner boxes fail to cover a whole group, subdivide the outer box again.
+
+\evidence{UB9}{Discrete rectangles}
+\refs{Inputs: \nd{UB7}, \nd{JE7}, \nd{UB8}\quad Checks: \hyperlink{cfinite}{\texttt{finite.py}}}
+Both parameters lie on the $1/k$ grid. The right child starts strictly past the tested midpoint. Split at $q=2/5$. For $\tau=0$ use $Y=2$.
+
+\evidence{High}{Ranks at least fifty}
+\refs{Inputs: \nd{G3}, \nd{P267}, \nd{Dmin}, \nd{D23}, \nd{K12}, \nd{BA10}, \nd{BA12}, \nd{UB8}, \nd{UB9}}
+The ratio bounds in Section~4 contradict one another from 50 through 267. Below fifty, $r<49\cdot3.20=156.8$ in the highest remaining band. The other upper bounds are 150, 144 and 149.
+
+\clearpage\section{Intermediate ranks}
+\evidence{FM7}{Five-thirds count}
+\refs{Inputs: \nd{BA8}}
+A triple omission with one exclusive point has weight at most $1+1/2+1/3$. With three exceptions each point has at least three incidences. The mean is at most $5/3$.
+
+\evidence{FM2}{Combining compressions}
+\refs{Inputs: \nd{BA7}, \nd{BA8}\quad Checks: \hyperlink{cmulti44}{\texttt{multi44.py}}}
+Reserve $b^2$ for each of the last $m-j+1$ deviations. Equalize the other $j-1$ entries to obtain $(j-1)(m-1)/(m-j+1)$.
+
+\evidence{WN10}{Eight large ridges}
+\refs{Inputs: \nd{FM7}, \nd{FM2}, \nd{BA8}}
+On a second or third omitted ridge lose at most two faces, leaving $B-2$. With 24 candidates and eight high ridges the triples must be disjoint.
+
+\evidence{FM4}{Exchanging adjacent ridges}
+\refs{Inputs: \nd{BA4}, \nd{BA5}}
+A nonadjacent ridge consumes at most $2j$ contacts. Choose the ridge with most uncovered faces. Each other ridge loses at most one intersection face.
+
+\evidence{FM5}{Signed crossings}
+\refs{Inputs: \nd{BA6}, \nd{Sign}\quad Checks: \hyperlink{csigned42}{\texttt{signed42.py}}}
+Two common neighbors lie in a negative clique. The row sum of the corrected Gram matrix is at most $5/2+3(n-1)/2$. Use $3ab\ge3n$ at the endpoint.
+
+\evidence{WN1}{Basic links for ranks 22 through 36}
+\refs{Inputs: \nd{High}, \nd{BA3}, \nd{FM2}, \nd{FM4}, \nd{FM5}, \nd{BA8}, \nd{BA6}\quad Checks: \hyperlink{clow36}{\texttt{low36.py}}}
+The three losses are $1+2+4$, $3+2$ and $2+4+6$. With all omissions double, keep $n-1$ points and at least $\lceil n/2\rceil-1$ more high ridges.
+
+\evidence{WN2}{Simultaneous exchanges}
+\refs{Inputs: \nd{FM4}, \nd{BA5}}
+Sum $q-j-1$ over eligible rounds as a difference of binomial coefficients. The inequality $a+1>W/(W-C)$ allows at most $a$ lost points and one additional intersection.
+
+\evidence{AT2}{Residual inner products}
+\refs{Inputs: \nd{UB5}, \nd{UB6}}
+Two insertion classes give at most two components and at most $a$ forest edges. Hence the count is at most $a+2$. Bound the normalized product by $\min(xA_2,AU_0)$.
+
+\evidence{TRQ3}{Centered projection}
+\refs{Inputs: \nd{UB2}}
+Subtracting $\rho Q$ leaves square $h\rho(1-\rho)$. For $\Delta>0$ use the ratio $\rho/(1-\rho)$, treating zero separately.
+
+\evidence{TRQ4}{Shared compression error}
+\refs{Inputs: \nd{TRQ3}, \nd{UB3}, \nd{UB4}\quad Checks: \hyperlink{csquare}{\texttt{square.py}}}
+For eigenvalues below one retain the squared deficit. The inequality $(2-t)^2\le4-3t$ on $[0,1]$ gives the factor $\sqrt{1-3z^2}$.
+
+\evidence{TRQ1}{Integral kernel}
+\refs{Inputs: \nd{PC2}}
+The ratio of $p-2$ to $p-1$ is at most $1-\delta$. The derivative at the join is $(3\beta^2+2\beta-1)/2>0$. On the right use the sign of $3u-1$.
+
+\evidence{TRQ2}{Polynomial tail}
+\refs{Inputs: \nd{TRQ1}, \nd{UB4}\quad Checks: \hyperlink{csquare}{\texttt{square.py}}}
+For $w^2\ge2c$ use $1/[w^2(1-w)^2]\ge16$. For smaller $w$ enlarge the positive coefficient to $2.23$. Include the leading quartic at infinity.
+
+\evidence{AT1}{Exact trace}
+\refs{Inputs: \nd{TRQ4}, \nd{TRQ2}}
+Two positions are possible at distance two. Sum $a_i^2\le kxa_i$. The optimizing weight is the positive part of $(c\theta/(2s))^2-Z$.
+
+\evidence{AT3}{Negative triangles}
+\refs{Inputs: \nd{AT1}, \nd{TRQ3}, \nd{BA4}, \nd{Sign}}
+Orient at the common face. Adjacent extensions form a negative triangle, so $\tr(RHM)\le0$. Compare the low-rank term by congruence with the diagonal degree matrix.
+
+\evidence{TRQ5}{First-loss weights}
+\refs{Inputs: \nd{UB6}, \nd{UB7}, \nd{JE3}}
+The first-loss coordinates are outside the column support. Deduct their weight $p$ from the exceptional contribution. Since $L\ge2(1-T)$, multiplication by $\sqrt p$ preserves the needed monotonicity.
+
+\evidence{AT4}{Largest initial component}
+\refs{Inputs: \nd{TRQ5}, \nd{UB1}}
+Its size lies between $\lceil h/(h-a)\rceil$ and $a+1$. Choose it first to remove possible exceptions. With no selected ridge still deduct the first face.
+
+\evidence{TRQ6}{Integer thresholds}
+\refs{Inputs: \nd{TRQ2}, \nd{TRQ4}, \nd{TRQ5}, \nd{UB9}\quad Checks: \hyperlink{csquare}{\texttt{square.py}}}
+Use the next integer above the threshold. Handle individual and combined ranks separately. The strict ratio caps are $2.86$ for ranks 45 through 47 and $2.80$ for 48 and 49.
+
+\evidence{FM9}{Stronger two-clique cut}
+\refs{Inputs: \nd{BA5}}
+For $x\le6$ use $(k-6)(2k-13)$. Then $x^2/(x-2)$ increases. At the far end use $9(2k-15)^2/16$.
+
+\evidence{FM1}{Two-step lower bounds}
+\refs{Inputs: \nd{High}, \nd{BA8}, \nd{BA6}\quad Checks: \hyperlink{cforty}{\texttt{forty.py}}}
+The two point losses total four and thirteen. Deduct $9,15,23,31$ successively. Start the second interval one integer after the first ends.
+
+\evidence{BA13}{Final bands}
+\refs{Inputs: \nd{BA8}, \nd{BA6}\quad Checks: \hyperlink{csixty}{\texttt{sixty.py}}}
+Join four intervals for rank 47, three for 48 and two for 49. In the early range use $h=k-6$.
+
+\evidence{FM3}{Ranks 44 through 49}
+\refs{Inputs: \nd{FM1}, \nd{BA13}, \nd{TRQ6}, \nd{FM2}\quad Checks: \hyperlink{cmulti44}{\texttt{multi44.py}}}
+Round the strict dimension bounds inwards. Rank 47 starts at 126. At $t=2500$ use $3H\le1400,2H\le900$, with decreasing slopes thereafter.
+
+\evidence{FM6}{Ranks 42 and 43}
+\refs{Inputs: \nd{FM3}, \nd{FM4}, \nd{FM5}\quad Checks: \hyperlink{csigned42}{\texttt{signed42.py}}}
+The remaining intervals are 93 through 120 and 95 through 122 respectively. In the final rank-42 case the split at 2500 gives deficit at least 96.
+
+\evidence{FM8}{Ten link intervals}
+\refs{Inputs: \nd{FM6}, \nd{FM7}\quad Checks: \hyperlink{cridge}{\texttt{ridge.py}}}
+Increase the exchange count by two in the second interval. If the first remainder is at least 600 and the second at most 310, $21\cdot290\ge6000$ permits threshold $21/10$.
+
+\evidence{FM10}{Last links for ranks 39 through 41}
+\refs{Inputs: \nd{FM9}, \nd{FM8}\quad Checks: \hyperlink{cextra39}{\texttt{extra39.py}}}
+The point losses are $9+12+9+8$ or $9+15+9+11$. Retest both sides at external head 400 and first remainder 800.
+
+\evidence{AT5}{Ranks 40 and 41}
+\refs{Inputs: \nd{AT2}, \nd{AT3}, \nd{AT4}, \nd{TRQ6}, \nd{FM10}\quad Checks: \hyperlink{caverage}{\texttt{average.py}}}
+For fixed $h$, $\beta h$ is integral. Enumerate component sizes after fixing $h,a$. The first exclusions are 111 at rank forty and 116 at rank forty-one.
+
+\evidence{AT6}{Designated ridges}
+\refs{Inputs: \nd{AT5}}
+Add the shared internal extensions first. Outside the selected union the row sum is at most $p+1$. Use the better of the two single-neighbor bounds.
+
+\evidence{AT7}{Rank 39}
+\refs{Inputs: \nd{AT6}\quad Checks: \hyperlink{ccouple}{\texttt{couple.py}}}
+The two bounding curves cross at $x+\epsilon$. Subtract $2\epsilon z$ to leave a convex left part and decreasing right part. The upper exclusion starts at 106.
+
+\evidence{AT8}{Joint directions}
+\refs{Inputs: \nd{AT7}, \nd{JE1}, \nd{JE2}}
+Exceptional faces have zero loss coordinate. Opposite signs cancel a second internal neighbor. Use $t^2\le(\lambda-kg)/(4kg)$ and substitute the upper bound only for nonnegative slope.
+
+\evidence{WN4}{Lost coordinates}
+\refs{Inputs: \nd{AT8}, \nd{AT6}}
+The lost coordinate is perpendicular to $b$ and vanishes in $z,w$, giving the additional deduction $\alpha$. Designated exceptional ridges form a clique of size at most $a+1$.
+
+\evidence{WN5}{Unique neighbors}
+\refs{Inputs: \nd{AT1}, \nd{AT4}, \nd{AT6}, \nd{TRQ5}}
+At most $p-q$ double contacts give edge allowance $2p-q$. Start with a group maximizing $D_i$. Its faces contribute at most once and an initial loss contributes zero.
+
+\evidence{AT9}{Rank 38}
+\refs{Inputs: \nd{AT8}, \nd{FM8}\quad Checks: \hyperlink{ccouple}{\texttt{couple.py}}}
+Use the first excluded dimension minus one as the cap. Test one above the proposed bound. Rank 38 would require $r\le96$ and $r\ge97$.
+
+\evidence{WN3}{Four intermediate ranks}
+\refs{Inputs: \nd{WN2}, \nd{WN1}, \nd{FM7}, \nd{FM8}, \nd{FM9}, \nd{FM10}\quad Checks: \hyperlink{cmixed}{\texttt{mixed.py}}}
+At rank 31 split at five through nine. At 2500 the exterior heads at degrees 425 and 480 are below 450 and 500 respectively. Use the slope bounds afterwards.
+
+\evidence{WN6}{Ranks 27 through 37}
+\refs{Inputs: \nd{WN4}, \nd{WN5}, \nd{AT9}, \nd{WN3}\quad Checks: \hyperlink{cnear}{\texttt{near.py}}, \hyperlink{cnearB}{\texttt{nearB.py}}, \hyperlink{cnearC}{\texttt{nearC.py}}}
+Since $k^2v$ is integral, round a strict nongrid threshold down to the preceding grid point plus a small positive increment. The high-dimensional intervals meet all lower bounds for 31 through 37.
+
+\evidence{WN7}{Grouping projections}
+\refs{Inputs: \nd{BA5}, \nd{UN3}}
+Fix the leading sum and equalize the remaining squares in two groups. The comparison decreases in $z$, so test at $\min(j,x)$. Check stationary points and boundary values of the quadratic.
+
+\evidence{WN8}{Two-point omissions}
+\refs{Inputs: \nd{XC1}, \nd{G3}}
+Keep the signed difference at double contacts. Use $(1-\alpha)(f-z)^2\ge0$ and $\alpha+1/p\le1$ to absorb the single-contact loss.
+
+\evidence{WN9}{Tangent angles}
+\refs{Inputs: \nd{BA1}, \nd{LL4}, \nd{G3}}
+At $ab=L$ the two functions agree in value and gradient. The mixed derivative is negative for $a\le k<2L$, permitting opposite pairing across the join.
+
+\evidence{WN11}{Ranks 27 through 30}
+\refs{Inputs: \nd{WN1}, \nd{WN2}, \nd{WN6}, \nd{WN7}, \nd{WN8}, \nd{WN9}, \nd{WN10}, \nd{FM8}\quad Checks: \hyperlink{csplit}{\texttt{split.py}}}
+At 1900 use leading cap 630 and remainders 640 and ten. At 10000 use 3100, 3800 and 700. The lower dimension endpoints are 56, 58, 61 and 63.
+
+\evidence{WN12}{Ranks 24 through 26}
+\refs{Inputs: \nd{WN11}\quad Checks: \hyperlink{cshort}{\texttt{short.py}}}
+Use the stronger exchange only for two and three ridges in ranks at most 25. When adding a ridge check the ordinary estimate separately. Change denominators after degree 600.
+
+\evidence{WN13}{Ranks 22 and 23}
+\refs{Inputs: \nd{WN12}\quad Checks: \hyperlink{cbottom}{\texttt{bottom.py}}}
+For rank 22 beyond 400, if the first remainder is at most one third, use $d=231/100$ to obtain $55-2-6.585=46.415$. For remainder at least 134 use the other two slopes.
+
+\clearpage\section{Lower intervals and averaged projections}
+\evidence{LW1}{Oriented deletion}
+\refs{Inputs: \nd{WN10}, \nd{WN13}, \nd{BA7}}
+Only reciprocal omissions can overlap. Each ridge has at most two relevant neighbors. After orientation lose one more face per group, leaving $B-2$ or $2B-5$.
+
+\evidence{AV1}{Average starting size}
+\refs{Inputs: \nd{WN5}, \nd{TRQ5}, \nd{JE1}}
+An auxiliary tree step loses at most two points and an internal step at most one. The lower bound is $r-2(h-a-1)-a$. At $h=0$ use a maximal row sum.
+
+\evidence{AV2}{Trace weights}
+\refs{Inputs: \nd{AV1}, \nd{TRQ5}, \nd{AT8}\quad Checks: \hyperlink{cweights}{\texttt{weights.py}}}
+Apply $q\le1-p_i$ in $q/(2-q)$ and sum by ridges. Separated supports give a Gram lower bound $d-b+1$ for each small block.
+
+\evidence{AV3}{Representative ridges}
+\refs{Inputs: \nd{AV1}, \nd{WN5}}
+Without a common intersection there are $R-2$ choices at distance two and nine at distance three. Use cyclic pairing to deduct the other near incidences.
+
+\evidence{AV4}{Shared candidates}
+\refs{Inputs: \nd{AV3}}
+Remove at most $B+L$ bad pairs with $D_1\le L$. Combine the resulting bound with $py$. Summing the final $z$ contributions gives $a+z(2a-z-1)/2$.
+
+\evidence{AV9}{Higher dimensions at ranks 22 through 26}
+\refs{Inputs: \nd{AV2}, \nd{AV4}, \nd{WN13}\quad Checks: \hyperlink{cmean}{\texttt{mean.py}}, \hyperlink{cmean22}{\texttt{mean22.py}}, \hyperlink{cmean23}{\texttt{mean23.py}}, \hyperlink{cmean24}{\texttt{mean24.py}}, \hyperlink{cmean25}{\texttt{mean25.py}}}
+Keep both tests after splitting the modified weight. Separate $a<4$ and retain the original expression when $\phi=0$. Rank 26 joins at 53.
+
+\evidence{AV5}{Coordinate norm}
+\refs{Inputs: \nd{WN4}}
+The slope condition $Bc/(2\sqrt{1-c})\le\sqrt g/4$ is equivalent here to $4B^2c^2\le g-\epsilon$. Compare independently with the coordinate tangent.
+
+\evidence{AV10}{Nine upper bounds}
+\refs{Inputs: \nd{AV9}, \nd{AV5}\quad Checks: \hyperlink{cradial}{\texttt{radial.py}}}
+Use threshold sixteen in the first five rank-thirteen intervals and $k+2$ for other ranks. The first excluded dimensions for ranks thirteen through twenty-one are $47,48,49,49,50,51,52,53,54$.
+
+\evidence{LW2}{Lower ranges for 18 through 21}
+\refs{Inputs: \nd{LW1}, \nd{AV10}\quad Checks: \hyperlink{cprior}{\texttt{prior.py}}}
+Check thirteen parameter choices. If the remainder lower bound fails, its value is at most $J_i-1$. At 430 a remainder greater than one third is at least 144.
+
+\evidence{LW3}{Uniform recursion}
+\refs{Inputs: \nd{FM5}, \nd{LL5}}
+Increasing $T,H$ together by $w$ increases the difference by $w(T-H-i)$. The gap $40/3-\sqrt{80/3}>5$ pays the extra tenth.
+
+\evidence{LW4}{Two tangents}
+\refs{Inputs: \nd{WN2}, \nd{WN7}, \nd{WN8}}
+The first $j$ terms lose $(D-j+1-g)(j-z)$. The tail adds at most $g(x-z)$. The two tangents give slopes $10/31$ and $5/26$.
+
+\evidence{LW5}{Nine more pairs}
+\refs{Inputs: \nd{LW2}, \nd{LW3}, \nd{LW4}\quad Checks: \hyperlink{cdlink}{\texttt{dlink.py}}}
+The last three exchange degrees $32,31,30$ exceed $2j$. Use the same lower remainder bound for ordinary and improved spectra. Continue the multiple-omission ranges through 1000 and then to infinity.
+
+\evidence{LW6}{Larger exchange}
+\refs{Inputs: \nd{LW4}}
+The new faces contain every retained point, so $s\le(M-D)/(M-L)$ when the denominator is positive. A tree on the deleted pairs uses at most $j+1$ vertices.
+
+\evidence{LW8}{Negative slope}
+\refs{Inputs: \nd{LW4}, \nd{LW1}}
+For the remaining $k-3$ terms use the total upper bound at slope $-1/(1+j)$. Substitution leaves coefficients $2-2a$ and $-2+a+b$ for $c,d$.
+
+\evidence{LW7}{Fourth prefix}
+\refs{Inputs: \nd{LW3}}
+At most $2(d-1)$ single neighbors have matching sign per row. Diagonal three and other entries at most one give $n+2d$. The shifted increment is $u(T-H-2i)$.
+
+\evidence{LW9}{Majorization}
+\refs{Inputs: \nd{LW8}, \nd{LW7}, \nd{WN9}}
+Without triple omissions each doubly missed ridge loses at most two points. The reciprocal weight is at most $3/2$. The trace-zero deviation at prefix $i$ is at most $\sqrt{i(h-i)(h-1)}$.
+
+\evidence{LW10}{Six link branches}
+\refs{Inputs: \nd{LW5}, \nd{LW6}, \nd{LW9}\quad Checks: \hyperlink{caugment}{\texttt{augment.py}}}
+Split each row after 210 by degree. Recompute the three compression allowances from their own starting points. Triple omissions use $2B-5$.
+
+\evidence{LW11}{Reselecting the vertex}
+\refs{Inputs: \nd{LW10}\quad Checks: \hyperlink{clater}{\texttt{later.py}}}
+At rank seventeen the two remainders 138 and 70 cap the other degrees at 42 and 41. The inequality $12\cdot129>14\cdot95$ leaves a vertex for reselection.
+
+\evidence{LW13}{Six omissions at degree 501}
+\refs{Inputs: \nd{LW11}\quad Checks: \hyperlink{cnine}{\texttt{nine.py}}}
+Fix 129 neighboring faces. Three distinct companion cliques would require at least $138-3>129$. The three seven-point upper bounds are 588, 633 and 628, all below 645.
+
+\evidence{LW12}{Two-clique projection}
+\refs{Inputs: \nd{UN3}, \nd{LW7}\quad Checks: \hyperlink{cnine}{\texttt{nine.py}}}
+The normalized deviation is at most $1/91$. Main and complementary bounds 88 and 41 give gap 47. Maximizing $-47z+2\sqrt{12z}$ costs $12/47$.
+
+\evidence{LW14}{Nine ridges in dimension 28}
+\refs{Inputs: \nd{LW13}, \nd{LW12}\quad Checks: \hyperlink{cnine}{\texttt{nine.py}}}
+Since $2\cdot49+28<129$, nine reselected vertices require different ridges. Their union has at least $441-36>378$ faces.
+
+\evidence{LW15}{Two cuts in dimension 29}
+\refs{Inputs: \nd{LW11}\quad Checks: \hyperlink{cmoderate}{\texttt{moderate.py}}}
+Averaging 129 neighbors over eight or five points gives at least 97 or 78. A second cut of 108 over seven or four points gives 78 or 54.
+
+\evidence{LW16}{Medium and large ridges}
+\refs{Inputs: \nd{LW14}, \nd{LW15}\quad Checks: \hyperlink{cmoderate}{\texttt{moderate.py}}}
+Four such ridges give $3\cdot38-3\ge110$ and $2\cdot37-1\ge72$. With at least four large ridges the two remainder bounds permit loss 175.
+
+\evidence{LW17}{Dimension 29}
+\refs{Inputs: \nd{LW16}\quad Checks: \hyperlink{cmoderate}{\texttt{moderate.py}}}
+For $g=1,2,3$ at least nine, five and four points remain in all large ridges. The capacities six, four and three are insufficient after excluding repeated pairs.
+
+\evidence{LW18}{Rank sixteen in dimensions 24 to 26}
+\refs{Inputs: \nd{LW17}\quad Checks: \hyperlink{cgiants}{\texttt{giants.py}}}
+Since $14\cdot103<1469$, discard seven points and retain seven before the next two rounds. The same pair cannot be missed twice since $332<344$.
+
+\evidence{LW19}{Large cliques and two cuts}
+\refs{Inputs: \nd{LW18}\quad Checks: \hyperlink{cgiants}{\texttt{giants.py}}}
+Use $113(j-2)>j(c-1)$ and round $95(j-3)/(j-1)$ upwards. Deduct the external loss and both intersections. Six main windows and the extra dimension-24 window cover triple omissions.
+
+\evidence{LW20}{Eleven and twelve points}
+\refs{Inputs: \nd{LW19}\quad Checks: \hyperlink{cgiants}{\texttt{giants.py}}}
+Two large ridges cover at most $4+3$ or $5+4$ points. For three use $2u\le12+9$. In the single-omission case compress at least eleven entries.
+
+\evidence{LW21}{Thirteen points}
+\refs{Inputs: \nd{LW19}, \nd{LW20}\quad Checks: \hyperlink{cgiants}{\texttt{giants.py}}}
+In dimension 26 four large ridges reaching twelve force disjointness. Five large ridges force triple membership. Even adding $5-g$ points cannot reach thirteen.
+
+\evidence{LW22}{Local losses}
+\refs{Inputs: \nd{LW18}, \nd{LW12}\quad Checks: \hyperlink{ctriple}{\texttt{triple.py}}}
+Split exterior and principal degrees independently through 120. For the 27-face case in dimension 29, two degrees at least 92 permit loss $25.5$ from 240 onwards.
+
+\evidence{LW23}{Concentration}
+\refs{Inputs: \nd{XC1}, \nd{LW8}}
+After centering, a single internal coordinate has projected square $1-1/\ell$. The coefficient of $s$ is nonpositive and that of $n$ nonnegative, so use $s=0,n=N$.
+
+\evidence{LW24}{Third cut}
+\refs{Inputs: \nd{LW22}, \nd{LW23}\quad Checks: \hyperlink{ctriple}{\texttt{triple.py}}}
+Reselect a clique covering at least $s+D-2-v$ when $D-3$ is insufficient. For seven omissions in dimension 29 use 122, 107 and 89 as the first count passes 104 and 119.
+
+\evidence{LW25}{Fourteen points}
+\refs{Inputs: \nd{LW24}\quad Checks: \hyperlink{ctriple}{\texttt{triple.py}}}
+Triple omissions cost at least 85 and 42. At outside size 138 the other degrees are at least 91. Reduce the cases $p=6,g=2,4$ separately before counting.
+
+\evidence{LW26}{Fifteen points}
+\refs{Inputs: \nd{LW24}, \nd{LW25}\quad Checks: \hyperlink{ctriple}{\texttt{triple.py}}}
+With single omissions the successive degrees need decrease by only one. The exceptional five medium ridges require five singles and ten doubles. Nonadjacency gives omission caps 29 and 47.
+
+\evidence{LW27}{Sixteen points}
+\refs{Inputs: \nd{LW24}\quad Checks: \hyperlink{ctriple}{\texttt{triple.py}}}
+Three shared omissions with an adjacent medium ridge force a repeated pair. Otherwise each point misses at most 47. After excluding the double-large case the two remaining medium bounds are 53 and 51.
+
+\evidence{AV7}{Loss-free steps}
+\refs{Inputs: \nd{AV4}, \nd{AT6}}
+The earliest third covering ridge cannot lose a vertex already covered by its parent. Summing gives $z(z+1)/2$. Four inserted points give at most four pairs across two classes.
+
+\evidence{AV8}{Connected designated ridges}
+\refs{Inputs: \nd{AV7}}
+With one outside point the common candidate contributes at most $1+b\le4b/3$ when present. Otherwise each designation costs at most $4/3$. Two outside points allow one designation.
+
+\evidence{AV14}{Weighted traversals}
+\refs{Inputs: \nd{AV2}, \nd{AV8}}
+Different branches require different nonadjacent ridges. Each branch costs at most $2/3$, giving at most $4j/3$ together. Use weight at least $2\ell/3$ in the initial mean.
+
+\evidence{AV23}{Four common-face cases}
+\refs{Inputs: \nd{AV14}, \nd{AV7}}
+At zero repetition the candidate increments sum to $h-1$. Without a common face the edge count is at most $\binom{h-1}2+1$. Two-point components have equal weights.
+
+\evidence{AV6}{Component cuts}
+\refs{Inputs: \nd{WN7}, \nd{LL2}, \nd{UN3}\quad Checks: \hyperlink{ccomponent}{\texttt{component.py}}}
+Subtracting $j-1$ leaves Gram minimum $k+2-j$. Distinct original components give at most four edges per pair. Component costs are nonnegative and additive.
+
+\evidence{AV11}{Weighted squares}
+\refs{Inputs: \nd{AT1}, \nd{TRQ4}, \nd{AV3}, \nd{AV5}, \nd{AV6}}
+Use $A^2=I/4$ and column square $h/4$. After Young's inequality the quadratic coefficient is $-u+c^2/4$. The remainder satisfies $t^2u/(4u-c^2)\le1/3$.
+
+\evidence{AV17}{Integer thresholds}
+\refs{Inputs: \nd{CI5}, \nd{TRQ2}, \nd{AV7}, \nd{AV6}, \nd{AV10}, \nd{AV11}}
+The largest admissible shifted index bounds selected and remaining degrees in opposite directions. At $h=k$ the residual term vanishes. For $\ell\le0$ use $2a\le4h-2r-4<h$.
+
+\evidence{AV15}{Boundary dimensions}
+\refs{Inputs: \nd{AV9}, \nd{AV6}, \nd{WN12}\quad Checks: \hyperlink{cedge25}{\texttt{edge25.py}}, \hyperlink{cedge49}{\texttt{edge49.py}}, \hyperlink{clowEdge47}{\texttt{lowEdge47.py}}, \hyperlink{clowEdge48}{\texttt{lowEdge48.py}}}
+The square trace gives $\Delta>(y+252)^2/(24y)\ge42$. Deduct 42 in dimension 47. Tighten bounds successively from 50 to 47.
+
+\evidence{AV16}{Rank 24 in dimension 46}
+\refs{Inputs: \nd{AV15}, \nd{WN7}\quad Checks: \hyperlink{clowEdge46}{\texttt{lowEdge46.py}}}
+Handle the all-isolated zero denominator first with 219. For two ridges the low-degree deduction leaves 218. In the high-degree case use the cut at 225.
+
+\evidence{AV18}{Ranks 22 and 23}
+\refs{Inputs: \nd{AV17}, \nd{AV16}\quad Checks: \hyperlink{cgroup23}{\texttt{group23.py}}, \hyperlink{csm23_42}{\texttt{sm23\_42.py}}, \hyperlink{csm23_44}{\texttt{sm23\_44.py}}, \hyperlink{csync22}{\texttt{sync22.py}}}
+At rank 23 join 47, 44 through 46, and 42 through 43 to the upper range from 48. At rank 22 cover 42 through 47 and descend to 39.
+
+\evidence{AV19}{First nine-rank pass}
+\refs{Inputs: \nd{AV18}\quad Checks: \hyperlink{csync13}{\texttt{sync13.py}}, \hyperlink{csync16}{\texttt{sync16.py}}, \hyperlink{csync19}{\texttt{sync19.py}}}
+Start at dimension forty for ranks thirteen through nineteen and at 42 for twenty and twenty-one. Read the rank from the first column, since a reduced fraction need not retain its denominator.
+
+\evidence{AV12}{Adjacent matching}
+\refs{Inputs: \nd{AV11}, \nd{AT3}, \nd{AT2}}
+Eliminate the mixed term after adding $\rho u^2$. For the third group use $1/4+0.15^2/(4\cdot0.1374)<0.292$. Adjacent matches have equal sign.
+
+\evidence{AV13}{Repeated coverage}
+\refs{Inputs: \nd{AV7}, \nd{AT6}}
+For $B\le M$ use the reverse triangle inequality. Above $M$ use the largest diagonal modulus. Both give lower bound $-2MB$. At zero repetitions contract the forest.
+
+\evidence{AV20}{Matching check}
+\refs{Inputs: \nd{AV19}, \nd{AV12}, \nd{AV13}, \nd{AV14}\quad Checks: \hyperlink{cm19_36_39}{\texttt{m19\_36\_39.py}}, \hyperlink{cm20_35_36}{\texttt{m20\_35\_36.py}}, \hyperlink{cm20_37_41}{\texttt{m20\_37\_41.py}}, \hyperlink{cmatch}{\texttt{match.py}}}
+Use the stronger spread estimate only under the joint weight condition. The mean degree coefficient stays positive since $151/200-2e/s>0$.
+
+\evidence{AV21}{Isolated start}
+\refs{Inputs: \nd{AV20}}
+The coefficient of $n$ is $(h-2)/(\ell-1)\ge0$ for $\ell>1$. The deduction has slope at most two in $y$. Treat $\ell=1$ with its negative constant separately.
+
+\evidence{AV22}{Rank nineteen}
+\refs{Inputs: \nd{AV21}\quad Checks: \hyperlink{cm19_34_35}{\texttt{m19\_34\_35.py}}}
+Use the isolated improvement only with $h\ge3$ and a guaranteed isolated ridge. The worst admissible length covers dimensions 34 and 35, meeting 36.
+
+\evidence{AV24}{Second pass}
+\refs{Inputs: \nd{AV23}, \nd{AV22}\quad Checks: \hyperlink{csm13_34}{\texttt{sm13\_34.py}}, \hyperlink{csm16_34}{\texttt{sm16\_34.py}}, \hyperlink{csm18_33}{\texttt{sm18\_33.py}}, \hyperlink{csm19_33}{\texttt{sm19\_33.py}}}
+At fixed connected size $h\ge4$ require all four cases. The second has zero repetition, the third denominator $h+1$. In the other two retain the $\beta$ correction.
+
+\evidence{AV25}{Group enumeration}
+\refs{Inputs: \nd{AV24}\quad Checks: \hyperlink{cpartition}{\texttt{partition.py}}}
+Removing the first part reverses the partition recursion. Cross-part repetitions cost at most $R-2$. For isolated ridges the integral product $(h-n)(h-1-n)$ is nonnegative.
+
+\evidence{AV26}{A fifth class}
+\refs{Inputs: \nd{AV25}, \nd{AV12}}
+A separated singleton shares at most nine neighbors per large-group ridge. With neither common face nor repetition use $u+v-uv\le1$. A ridge outside the largest clique touches at most two.
+
+\evidence{AV27}{Separated pairs}
+\refs{Inputs: \nd{AV25}, \nd{LW4}\quad Checks: \hyperlink{cpartition}{\texttt{partition.py}}}
+A two-point cut exceeds 500 edges. One ridge has at least 126 residual neighbors. Shared neighbors cost at most $9m$. Use $P-mD/3\le m/3$ outside the group.
+
+\evidence{NG1}{Original component spectrum}
+\refs{Inputs: \nd{LW4}, \nd{AV17}, \nd{G3}, \nd{WN7}, \nd{UN3}, \nd{LL2}\quad Checks: \hyperlink{cnetproof}{\texttt{netproof.py}}}
+A singly covered row has at least one adjacent ridge leaving just one edge. A multiply covered row costs at most $b'-1+2(j-b')\le2j-3$. Keep $j<h$ to invoke the earlier prefix bound.
+
+\evidence{NG2}{Zero net correction}
+\refs{Inputs: \nd{NG1}, \nd{AV2}, \nd{AV14}, \nd{AV6}\quad Checks: \hyperlink{cnetproof}{\texttt{netproof.py}}}
+Consider an auxiliary group $C$ of size $L$ and an original component of size $j$ in it. Let $w_j$ be the bound from \nd{NG1}. Other components in $C$ account for at most $4j(L-j)$ cut edges. No covered faces in different groups are adjacent. Thus for $j\ge2$ at least $2j(w_j-2(L-j))_+$ edges go to remaining faces. For $j=1$ each other ridge accounts for at most two neighbors.
+
+Write $D_C$ for the deduction from remaining faces when starting in $C$. For $j=2$ a remaining face receives at most $2j$ edges and contributes at least one if it receives any. For $j\ge3$, the contribution in \nd{AV14} is at least half the edge count and at most $\max((j+1)/2,2j/3)D_C$. Here $a\ge2$ permits the coefficient $1/3$ for a single neighbor. Hence
+\begin{align*}
+ f_1=f_2&=1,\qquad f_j=\frac{j}{\max((j+1)/2,2j/3)}\quad(j\ge3),\\
+ D_C&\ge d(L)=\min_{1\le j\le L} f_j(w_j-2(L-j))_+, \why{allow every component size}\\
+ t(L)&=d(L)-2(h-L). \why{net lower bound}
+\end{align*}
+Give $C$ weight $L$ when $t(L)\ge0$ and $L/2$ otherwise. This preserves the trace estimate of \nd{AV2}. Twice the weighted lower bound is $\sum_C L\max(t(L),2t(L))$, with $L=|C|$ in each summand. The program checks nonnegativity by exact arithmetic on 7,369 partitions for 112 pairs $(k,h)$. A second check removes one group at a time and computes
+\[
+ F(0)=0,\qquad F(n)=\min_{1\le L\le n}\{F(n-L)+L\max(t(L),2t(L))\}.
+\]
+The conclusion $F(h)\ge0$ permits a zero correction even when no marked partition qualifies. This argument applies to the checked parameters and the weighted choice of starting group.
+
+
+\evidence{AV28}{Seven boundary dimensions}
+\refs{Inputs: \nd{AV26}, \nd{AV27}, \nd{NG2}\quad Checks: \hyperlink{ccompact13}{\texttt{compact13.py}}, \hyperlink{ccompact14}{\texttt{compact14.py}}, \hyperlink{ccompact15}{\texttt{compact15.py}}, \hyperlink{ccompact16}{\texttt{compact16.py}}, \hyperlink{ccompact17}{\texttt{compact17.py}}, \hyperlink{ccompact18}{\texttt{compact18.py}}, \hyperlink{cref19}{\texttt{ref19.py}}}
+Use the fifth case only for $h\ge6$ with a full common core and $\beta h\le3$. At rank nineteen check each repetition count. A failed bisection does not certify a box.
+
+\evidence{AV29}{Matching projection}
+\refs{Inputs: \nd{AV13}, \nd{AV12}, \nd{AT3}}
+Control the negative quadratic trace by $kc$. At the unit endpoint use $(f-2z)(1+z)\le f(1-z^2)$ for $f\le2$. At zero use $u\le2$.
+
+\evidence{AV30}{Half weights}
+\refs{Inputs: \nd{AV27}, \nd{AV23}\quad Checks: \hyperlink{cpaired}{\texttt{paired.py}}}
+For separated groups use $P-w'D\le P/2$. At $m=5$ the branch counts for $b=3,4$ are at most two and one. With full designation only $R-2$ shared classes remain.
+
+\evidence{AV31}{Final high ends}
+\refs{Inputs: \nd{AV28}, \nd{AV29}, \nd{AV30}\quad Checks: \hyperlink{cdu16_30}{\texttt{du16\_30.py}}, \hyperlink{cdu16_31}{\texttt{du16\_31.py}}, \hyperlink{cdu17_30}{\texttt{du17\_30.py}}, \hyperlink{cdu17_31}{\texttt{du17\_31.py}}, \hyperlink{cdu18_31}{\texttt{du18\_31.py}}, \hyperlink{cpaired}{\texttt{paired.py}}}
+For $h=2,a=1$ require the integer improvement $4py\ge4w+1$ in the applicable case. Update the error only after fixing the variables and checking the Gram threshold.
+
+\clearpage\section{The final integer pairs}
+\evidence{Mid}{Joining intervals}
+\refs{Inputs: \nd{LW20}, \nd{LW21}, \nd{LW25}, \nd{LW26}, \nd{LW27}, \nd{AV31}}
+For ranks 21 down to sixteen the joins are $36/37,34/35,31/32,30/31,29/30,29/30$. Each of ranks thirteen through fifteen retains nine dimensions.
+
+\evidence{LW28}{Two exchanges}
+\refs{Inputs: \nd{LW24}, \nd{LW27}\quad Checks: \hyperlink{cfifteencut}{\texttt{fifteencut.py}}}
+The first discard counts are $1+\lfloor80/25\rfloor=4$ and $1+\lfloor80/17\rfloor=5$. The cuts at 73 and 53 leave fourteen points. From 121 the two caps are 25 and 24.
+
+\evidence{LW29}{Large-clique cuts}
+\refs{Inputs: \nd{LW28}}
+In dimension 25 distance five separates the two groups of 99. Take successive omissions of 70, 41 and twenty at five, four and three points. In the two-large case use 62 and 28.
+
+\evidence{LW30}{Rank fifteen in dimensions 24 and 25}
+\refs{Inputs: \nd{LW29}, \nd{LW26}, \nd{LW28}\quad Checks: \hyperlink{cfifteencut}{\texttt{fifteencut.py}}}
+Eliminate $p=6,g\ge3$ by the single-omission compression before counting. The remaining large-ridge union bounds for $g=0,\ldots,5$ are $0,4,8,10,12,10$. Adding $\lfloor3h/2\rfloor$, or $h$ when $p=6,g>0$, gives less than fourteen.
+
+\evidence{AV32}{Upper endpoints}
+\refs{Inputs: \nd{AV31}\quad Checks: \hyperlink{cdu13_32}{\texttt{du13\_32.py}}, \hyperlink{cdu14_31}{\texttt{du14\_31.py}}, \hyperlink{cdu15_31}{\texttt{du15\_31.py}}}
+Use shift three at rank thirteen in dimension 32. Use shift four at ranks fourteen and fifteen in dimensions 31 and 32. The selected degrees satisfy \nd{NG1}.
+
+\evidence{EF1}{Mean spectral loss}
+\refs{Inputs: \nd{AV5}, \nd{WN4}\quad Checks: \hyperlink{cbalanced}{\texttt{balanced.py}}}
+For $q\ge2$ the multiplier is at least $1/s$. The function $(1-1/s)^2$ is concave beyond two and tangent there to $(s-1)/4$. Completing the square gives coefficient $5/32$.
+
+\evidence{EF2}{Matching constants}
+\refs{Inputs: \nd{AV12}, \nd{AV11}\quad Checks: \hyperlink{cbalanced}{\texttt{balanced.py}}}
+Deduct the negative triangle term. Test both endpoints in the upper half and use $u(1-u)\le1/4$ in the lower half. Choose constants at the four corners with $\lambda\le\sigma/2$.
+
+\evidence{EF3}{Facewise rounding}
+\refs{Inputs: \nd{AV21}, \nd{AV3}, \nd{AV5}}
+Fix the traversal before selecting a first-loss face. Round down using $\ell\ge kb$. Across groups at most nine neighbors are shared. Within a group save at least $2s_0-R+2$.
+
+\evidence{EF4}{Two dimensions per rank}
+\refs{Inputs: \nd{AV32}, \nd{EF1}, \nd{EF2}, \nd{EF3}, \nd{LW30}\quad Checks: \hyperlink{crw13_30}{\texttt{rw13\_30.py}}, \hyperlink{crw13_31}{\texttt{rw13\_31.py}}, \hyperlink{crw14_29}{\texttt{rw14\_29.py}}, \hyperlink{crw14_30}{\texttt{rw14\_30.py}}, \hyperlink{crw15_29}{\texttt{rw15\_29.py}}, \hyperlink{crw15_30}{\texttt{rw15\_30.py}}}
+Apply the integer gain only to the independent norm estimate. Preserve the trace estimate. Six individual caps remove two dimensions at each of the three ranks.
+
+\evidence{EF5}{Fixed designation count}
+\refs{Inputs: \nd{EF4}, \nd{AT2}, \nd{UB5}}
+Only nondesignated adjacent ridges repeat. Each column contributes at most $\min(d,t-z)$ and the total is at most $2k(t-z)$. Use the common-face capacity $kd+1$.
+
+\evidence{EF7}{Negative-clique vector}
+\refs{Inputs: \nd{EF5}, \nd{WN4}}
+Separating the selected coordinate and using $\alpha>1/\mu$ gives $q>kg-d$. Removing the restricted column gives the negative cross coefficient $-2\beta(1-\beta)$.
+
+\evidence{EF8}{Two mean bounds}
+\refs{Inputs: \nd{EF1}, \nd{EF7}\quad Checks: \hyperlink{cmixture}{\texttt{mixture.py}}}
+For $m\ge12$ use $1/(2(m-1))\le1/22$. Both cases satisfy $b\le(1+\beta)/m$. Their square-completion coefficients are $5/32$ and $1/6$.
+
+\evidence{EF6}{Common-face penalty}
+\refs{Inputs: \nd{EF5}, \nd{AV23}}
+Two designations force a common extension. Add the common neighbor, $h-j$ private neighbors and $j/3$ to obtain $h+1-2j/3$. Average the penalty with the exceptional count.
+
+\evidence{EF9}{Negative-clique sizes}
+\refs{Inputs: \nd{EF8}, \nd{EF6}}
+Scale by $10^{10}$. Round favorable corrections down and adverse terms up. Enumerate $q$ from the first integer above its strict lower bound through $R+2$.
+
+\evidence{EF10}{Several isolated ridges}
+\refs{Inputs: \nd{EF3}, \nd{AV26}, \nd{AV14}}
+At least $s_0+2$ shared neighbors conflict with the external limit nine, forcing a common group. For sizes $m,1,1$ take the weakest of the three placements.
+
+\evidence{EF11}{Overlap of loss sets}
+\refs{Inputs: \nd{EF10}}
+Separate components in one group have at most one shared face after deletion of the distinguished point. For two and three ridges in different groups deduct nine and 27 by inclusion and exclusion.
+
+\evidence{EF12}{Cyclic pairing}
+\refs{Inputs: \nd{EF11}, \nd{AV6}\quad Checks: \hyperlink{cmixture}{\texttt{mixture.py}}}
+The inequality $(2p-1)y\ge9+h$ forces a majority group. Shift cyclically across components. At small $y$ some $j\le3$ supplies the required $2(k-j)$ contacts.
+
+\evidence{EF13}{Small components}
+\refs{Inputs: \nd{EF12}}
+For $5=2+2+1$ complete separation gives $P\le2y+54-u$. For $6=2+2+2$ it gives $2y\le108/(6p-2)$. Check the two-plus-four case separately.
+
+\evidence{EF14}{Exhausting the alternatives}
+\refs{Inputs: \nd{EF9}, \nd{EF13}, \nd{AV17}, \nd{AV28}, \nd{AV31}}
+Fix $h,a$ before applying a positive row requirement and fix $m$ for the net deduction. Reselect for the common-face test and require every designation count. Cover both halves of the ratio interval.
+
+\evidence{EF15}{First three pairs}
+\refs{Inputs: \nd{EF14}\quad Checks: \hyperlink{cmix13_29}{\texttt{mix13\_29.py}}, \hyperlink{cmix14_28}{\texttt{mix14\_28.py}}, \hyperlink{cmix15_28}{\texttt{mix15\_28.py}}}
+Remove $(13,29),(14,28),(15,28)$. The remaining counts are $5+4+2=11$.
+
+\evidence{EF16}{Rank fifteen}
+\refs{Inputs: \nd{EF15}\quad Checks: \hyperlink{cmix15_26}{\texttt{mix15\_26.py}}, \hyperlink{cmix15_27}{\texttt{mix15\_27.py}}}
+Check 27 and 26 separately. The twelve spectral intervals yield $4\cdot6+8\cdot3=48$ pieces. Together with \nd{LW30} this exhausts rank fifteen.
+
+\evidence{EF17}{Rank fourteen}
+\refs{Inputs: \nd{EF16}\quad Checks: \hyperlink{cmix14_24}{\texttt{mix14\_24.py}}, \hyperlink{cmix14_25}{\texttt{mix14\_25.py}}}
+Apply the cap 27 only to the branch starting at 25. Check 24 independently. The two tests remove the remaining four dimensions.
+
+\evidence{EF18}{Rank thirteen}
+\refs{Inputs: \nd{EF17}\quad Checks: \hyperlink{cmix13_24}{\texttt{mix13\_24.py}}}
+Dimensions 24 through 28 share $q\le30$. The interval audit covers 45 entry points, 57 parameter sets and 2784 outer intervals. Check dimension limits against the calls as well as the logged fractions.
+
+\evidence{End}{Exhaustion}
+\refs{Inputs: \nd{Mid}, \nd{LW30}, \nd{AV32}, \nd{EF18}}
+Within each rank the excluded dimensions partition the integers 24 through 32. Counting first exclusions gives $27-2-5-6-3-2-4-5=0$.
+
+\evidence{Lew}{Returning to the original spectrum}
+\refs{Inputs: \nd{G1}, \nd{G2}, \nd{G3}, \nd{G4}, \nd{P267}, \nd{Graph}, \nd{High}, \nd{D23}, \nd{K1}, \nd{K2}, \nd{K3}, \nd{K4}, \nd{K5}, \nd{K6}, \nd{K7}, \nd{K8}, \nd{K9}, \nd{K10}, \nd{K11}, \nd{K12}, \nd{End}}
+Use \nd{G4} to bound the first failing rank, reselect by \nd{G3}, and reduce by \nd{G2}. After excluding all remaining pairs, Lemma~\ref{translation} restores the original inequality, including zero padding.

@@ -1,0 +1,7 @@
+{
+  "file": "proj18.py",
+  "sha256": "548e34288a4eb2a738760d4bbf2d23334db3b71bef410d43e31f59ce8fe4d7ed",
+  "exit": 0,
+  "seconds": 3.87,
+  "stdout": "18 Counter({'head': 260159, 'h3': 77253, 'h2': 13202})\r\n"
+}

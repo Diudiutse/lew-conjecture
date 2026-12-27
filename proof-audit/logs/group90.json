@@ -1,0 +1,7 @@
+{
+  "file": "group90.py",
+  "sha256": "70046cdf4661604ed785f483ff028d3c5f3e578b6f46f5cb52cec309d6e91b0c",
+  "exit": 0,
+  "seconds": 57.67,
+  "stdout": "13 Counter({'ordinary': 184, 'third': 164, 'split': 12, 'outside': 3})\r\n14 Counter({'ordinary': 192, 'third': 76})\r\n15 Counter({'ordinary': 161, 'third': 16})\r\n16 Counter({'ordinary': 98, 'third': 2})\r\n17 Counter({'ordinary': 121})\r\n18 Counter({'ordinary': 114})\r\n19 Counter({'ordinary': 108})\r\n20 Counter({'ordinary': 96})\r\n21 Counter({'ordinary': 96})\r\n22 Counter({'ordinary': 95})\r\n23 Counter({'ordinary': 95})\r\n24 Counter({'ordinary': 95})\r\n"
+}

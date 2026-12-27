@@ -1,0 +1,7 @@
+{
+  "file": "range11.py",
+  "sha256": "5f7ddc78d3dbd391f1228622eb9ed1fcbcbc77438b7f735a6fed11223d8fcfd7",
+  "exit": 0,
+  "seconds": 702.12,
+  "stdout": "9 layers 1432\r\n10 layers 6096\r\n9 10 16 57 88043\r\n9 Counter({'ext': 6565, 'red': 2260, 'third': 2})\r\n10 10 19 69 170557\r\n10 Counter({'ext': 6532, 'red': 3458})\r\n11 10 22 69 12789\r\n11 Counter({'ext': 5250, 'red': 3547})\r\n12 10 26 69 979\r\n12 Counter({'red': 3661, 'ext': 2317, 'coarse': 35})\r\n13 10 29 69 10\r\n13 Counter({'red': 1117, 'coarse': 933, 'ext': 2})\r\n14 10 32 77 0\r\n14 Counter({'coarse': 1107, 'red': 2})\r\n15 10 36 90 0\r\n15 Counter({'coarse': 5, 'red': 1})\r\n16 10 39 102 0\r\n16 Counter({'coarse': 3})\r\n17 10 43 117 0\r\n17 Counter({'coarse': 3})\r\n"
+}

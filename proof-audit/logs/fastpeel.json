@@ -1,0 +1,7 @@
+{
+  "file": "fastpeel.py",
+  "sha256": "ecf6f347f65bdce9971e9dde376526b6f6ff4c1c0c52ba026ded461721e7e62f",
+  "exit": 0,
+  "seconds": 149.32,
+  "stdout": "35 10 0 ok\r\n36 10 0 ok\r\n36 11 0 ok\r\n37 10 0 ok\r\n37 11 85 ok\r\n37 12 0 ok\r\n38 10 0 ok\r\n38 11 20 ok\r\n38 12 446 ok\r\n38 13 0 ok\r\n"
+}

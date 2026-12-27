@@ -1,0 +1,7 @@
+{
+  "file": "range6.py",
+  "sha256": "227d0fb464d0fd2673e19bacca1669281d8aa52b170425aa89416aa255b1730a",
+  "exit": 0,
+  "seconds": 32.79,
+  "stdout": "7 Counter({'single': 6278, 'full': 735, 'transfer': 489, 'tail': 96, 'split': 61, 'water': 43})\r\n8 Counter({'single': 5555, 'transfer': 107, 'tail': 96, 'split': 1, 'full': 1})\r\n9 Counter({'tail': 252})\r\n10 Counter({'tail': 252})\r\n"
+}

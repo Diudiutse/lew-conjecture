@@ -1,0 +1,713 @@
+id,requires,proof,statement,page
+G1,,base.md,Positive spectra,Whiteboard p. 13
+G2,G1,base.md,Coning,Whiteboard p. 13
+G3,G1 G2,base.md,First failure,Whiteboard p. 13
+G4,G1 G2,base.md,Maximum excess,Whiteboard p. 13
+Sign,G1,base.md,Signed triangles,Whiteboard p. 13
+Inv1,Sign,base.md,Local resolvent,Whiteboard p. 13
+Inv2,Inv1,base.md,Four-cell cancellation,Whiteboard p. 13
+PC1,Inv2 Sign,pvcover.md,Fourth moment,Whiteboard p. 13
+PC2,PC1,pvcover.md,Clique residuals,Whiteboard p. 13
+PC3,PC2,pvcover.md,Integrating two thresholds,Whiteboard p. 14
+PC4,G1,pvcover.md,Truncated projection,Whiteboard p. 14
+H0,G1,common.md,Covering by ridges,Whiteboard p. 14
+H6,Sign H0,common.md,Row-space error,Whiteboard p. 14
+PC5,PC4 H6 H0,pvcover.md,Single contacts,Whiteboard p. 14
+PC6,PC3 PC5,pvcover.md,Ordering the remainder,Whiteboard p. 14
+Graph,G1 G2,three.md,Graph boundary case,Whiteboard p. 15
+PV1,G4 Graph,pivotlayers.md,Layers of the extremal family,Whiteboard p. 15
+PC7,PC6 PV1,pvcover.md,Global and local bounds,Whiteboard p. 15
+PC9,PV1 Sign,positive.md,Degree in position k plus one,Whiteboard p. 15
+PC10,PC7 PC9,positive.md,Threshold choice,Whiteboard p. 15
+PN1,PC10,neg.md,Number of columns,Whiteboard p. 15
+PW1,PN1,paths.md,Residual degrees,Whiteboard p. 15
+PW2,PW1,paths.md,Four-step counts,Whiteboard p. 15
+PW3,PW1 Sign,paths.md,Three-step matching,Whiteboard p. 16
+PN2,PN1,neg.md,Repeated counts,Whiteboard p. 16
+PN5,PN2 Sign,neg.md,Common support,Whiteboard p. 16
+PW4,PW2 PW3 PN5,paths.md,Mixed blocks,Whiteboard p. 16
+PW5,PW2 PW3,paths.md,Joint Gram bound,Whiteboard p. 16
+PC11,PC10 Sign,positive.md,A single column,Whiteboard p. 16
+PC12,PC11,positive.md,Two column classes,Whiteboard p. 16
+PN6,PN5 PC12,neg.md,Angular correction,Whiteboard p. 17
+PN3,PN2 Sign,neg.md,Negative cliques,Whiteboard p. 17
+PN4,PN3 PC11,neg.md,Projection onto negative cliques,Whiteboard p. 17
+PC13,PC12,positive.md,Overlap integral,Whiteboard p. 17
+PV2,PV1,pivotlayers.md,Empty core and small faces,Whiteboard p. 17
+RU1,G1 Sign,stars.md,Removing rows,Whiteboard p. 17
+PV3,PV1 RU1 G2,pivotlayers.md,Small trace in shallow layers,Whiteboard p. 17
+PV4,PV3,pivotlayers.md,General shallow layers,Whiteboard p. 17
+UN1,G1 Sign RU1,union.md,Complement quadratic form,Whiteboard p. 18
+UN2,UN1,union.md,Weighted replacement,Whiteboard p. 18
+PV6,PV1 UN1 UN2,pivotlayers.md,Internal groups,Whiteboard p. 18
+PV7,PV6,pivotlayers.md,Between layers,Whiteboard p. 18
+PV5,Inv1 Inv2,pivotlayers.md,Weighted resolvent,Whiteboard p. 18
+PV8,PV7 PV5,pivotlayers.md,Weights on the residual block,Whiteboard p. 18
+PV9,PV8,pivotlayers.md,Local sufficient conditions,Whiteboard p. 18
+PV10,PV2 PV4 PV9,pivotlayers.md,Existence of a cut,Whiteboard p. 18
+PC8,PV10,positive.md,Lower bound on the cross trace,Whiteboard p. 19
+PN7,PN6 PN4 PC13 PC8,neg.md,Total trace after truncation,Whiteboard p. 19
+PW6,PW4 PW5 PN7,paths.md,Tangent comparison,Whiteboard p. 19
+PW7,PW6,paths.md,Closed interval check,Whiteboard p. 19
+P267,PW7 PC8,paths.md,First failing rank,Whiteboard p. 19
+LT1,G3 Sign,labels.md,Completing labels,Whiteboard p. 20
+LK2,G1 LT1 RU1,link.md,Opposite pairing,Whiteboard p. 20
+AN1,LK2,angles.md,Local support,Whiteboard p. 20
+LK3,Inv2 Sign,link.md,Leading eigenvalue recursion,Whiteboard p. 20
+H1,Sign H0,common.md,Full block bound,Whiteboard p. 20
+K1,G1,base.md,Rank one,Whiteboard p. 20
+R2a,K1 Sign,base.md,Contact with a largest clique,Whiteboard p. 20
+B0,R2a Inv2 Sign,residual.md,Completion and size,Whiteboard p. 20
+R2b,R2a Inv2,base.md,Deleting a face,Whiteboard p. 20
+R2d,R2b Sign,base.md,Moment test,Whiteboard p. 21
+B1,B0 R2d,residual.md,Combined moments,Whiteboard p. 21
+R2c,R2a Sign,base.md,Complete remainder,Whiteboard p. 21
+C2,R2d,base.md,Integer breakpoints,Whiteboard p. 21
+K2,R2c C2,base.md,Rank two,Whiteboard p. 21
+B2,B1 K2,residual.md,Adjacent ridges,Whiteboard p. 21
+B3,B1,residual.md,Distant ridges,Whiteboard p. 21
+B4,B2 B3,residual.md,Tail reduction,Whiteboard p. 21
+BC,B4,residual.md,Scalar comparison,Whiteboard p. 21
+DS1,BC,greedy.md,Equalizing coordinates,Whiteboard p. 21
+RG1,BC Graph Sign,graph3.md,Graph contribution,Whiteboard p. 21
+RG2,RG1,graph3.md,Tail signs,Whiteboard p. 22
+SM1,RG1 RG2 Inv2,small3.md,Initial spectra,Whiteboard p. 22
+SM2,SM1,small3.md,Degree pairs,Whiteboard p. 22
+RG3,RG1,graph3.md,Maximum degree two,Whiteboard p. 22
+SM3,B0 SM2 RG3,small3.md,Mixed signs,Whiteboard p. 22
+SM4,SM3,small3.md,Partitions,Whiteboard p. 22
+SM5,SM4,small3.md,Six-face cliques,Whiteboard p. 22
+SM6,SM5,small3.md,Double stars,Whiteboard p. 22
+DS2,RG2 DS1,greedy.md,Residual edges,Whiteboard p. 22
+DS3,DS1 RG1 B3,greedy.md,Separated pair,Whiteboard p. 22
+DS5,DS2 DS3 B2,greedy.md,One clique,Whiteboard p. 22
+DS4,DS2 DS3,greedy.md,Six contacts,Whiteboard p. 22
+DS6,DS4 H0 Inv2,greedy.md,Large parameters,Whiteboard p. 23
+DS7,DS5 DS6,greedy.md,Separated ridges,Whiteboard p. 23
+NS1,DS1 B0 SM6 DS7,greedy.md,Two near stars,Whiteboard p. 23
+NS2,NS1,greedy.md,Reflected path,Whiteboard p. 24
+PA1,H1 Inv2 Sign NS2 DS2,pair.md,Two ridges,Whiteboard p. 24
+PA2,PA1 DS3 DS2,pair.md,Three distant cases,Whiteboard p. 24
+T1,K2 Inv2 B0,three.md,Minimum degree,Whiteboard p. 24
+B5,BC,residual.md,Three directions,Whiteboard p. 24
+T2,T1 Graph B5,three.md,Cover by three cliques,Whiteboard p. 24
+I1,Inv2 K2,incidence.md,Low ridge degree,Whiteboard p. 24
+I2,I1 Sign,incidence.md,Discrete moments,Whiteboard p. 24
+I3,I2,incidence.md,Grid enumeration,Whiteboard p. 24
+IC,I3,incidence.md,Minimum largest degree,Whiteboard p. 24
+T3,T2 IC R2c B1,three.md,Rank-three moments,Whiteboard p. 25
+T4,T3 Graph Sign,three.md,Adjacent ridges,Whiteboard p. 25
+T5,T4,three.md,Matching loss,Whiteboard p. 25
+T6,T3 Sign,three.md,Distant exceptions,Whiteboard p. 25
+C3,T5 T6,three.md,Six branches,Whiteboard p. 25
+K3,C3,three.md,Rank three,Whiteboard p. 25
+RG4,RG2 RG3,graph3.md,Finite scalar test,Whiteboard p. 25
+RG5,RG2 RG3,graph3.md,Infinite range,Whiteboard p. 25
+RG6,RG4 RG5,graph3.md,Common core,Whiteboard p. 25
+AS1,H1 RG1 DS1 RG6,greedy.md,Starting values,Whiteboard p. 25
+AS2,AS1 NS2,greedy.md,Triangle,Whiteboard p. 25
+AS3,AS1 NS2,greedy.md,Path,Whiteboard p. 25
+AS4,AS1 NS2 B3,greedy.md,Distant ridge,Whiteboard p. 26
+AS5,AS2 AS3 AS4 DS2 DS3,greedy.md,Remaining faces,Whiteboard p. 26
+NS3,NS2 DS2,greedy.md,Remaining near-star faces,Whiteboard p. 26
+AS6,AS5 NS3 DS7 SM6 RG6,greedy.md,Residual rank three,Whiteboard p. 26
+L1,G1,graph3.md,One-face endpoint,Whiteboard p. 26
+FC1,G3 K3 AS6 L1,cap.md,Rank-four minimality,Whiteboard p. 26
+FC2,FC1 Inv2,cap.md,Block trace,Whiteboard p. 26
+PA3,PA1 Graph,pair.md,Near graph block,Whiteboard p. 26
+PA4,PA3,pair.md,Main near block,Whiteboard p. 26
+PA5,PA4 DS5,pair.md,Mixed contacts,Whiteboard p. 26
+PA6,PA2 PA5,pair.md,Small degree,Whiteboard p. 27
+PA7,PA6,pair.md,Three deficit ranges,Whiteboard p. 27
+H3,H0,common.md,Projection loss,Whiteboard p. 27
+H4,H3 Inv2,common.md,Residual trace,Whiteboard p. 27
+H5,H4,common.md,Positive contractions,Whiteboard p. 27
+H7,H5 H6 Inv2,common.md,Cubic improvement,Whiteboard p. 27
+H2,H0,common.md,Weighted concentration,Whiteboard p. 27
+H8,H7 Graph H2,common.md,The last selected degree,Whiteboard p. 27
+H9,H0 Inv2,common.md,Full coverage,Whiteboard p. 27
+H10,H8 H9,common.md,Six endpoints,Whiteboard p. 28
+H11,H1,common.md,Distant gap,Whiteboard p. 28
+H12,H1 H8,common.md,Near gap,Whiteboard p. 28
+H13,H5,common.md,Three quadratics,Whiteboard p. 28
+H14,H6 H10 H11 H12 H13,common.md,Concentration,Whiteboard p. 28
+H15,H14,common.md,Penultimate degree,Whiteboard p. 28
+PA8,PA7 H15,pair.md,Leading degree constraints,Whiteboard p. 28
+FC3,FC2 PA8 PA7,cap.md,Two-ridge projection,Whiteboard p. 28
+FC4,FC3,cap.md,At most 138 faces,Whiteboard p. 28
+FD1,FC1 H1 BC AS6,four.md,Half-size bound,Whiteboard p. 28
+FD2,PA7,four.md,Small remainders,Whiteboard p. 29
+FD3,FC4 FD1 FD2,four.md,Adjacency deficit,Whiteboard p. 29
+FP1,FD1,four.md,Third clique,Whiteboard p. 29
+FP2,FD3 FP1 PA7,four.md,Initial deficit,Whiteboard p. 29
+FD4,FC1 Sign,four.md,Negative cliques,Whiteboard p. 29
+FD5,FD3 FD4 AS4 DS3 SM3,four.md,Concave envelope,Whiteboard p. 29
+FP3,FP1 FD5,four.md,Two levels of signs,Whiteboard p. 29
+FP4,FD4 SM3,four.md,Global moment test,Whiteboard p. 29
+FD6,FD5,four.md,Sizes 80 through 138,Whiteboard p. 29
+FP5,FP2 FP3 FP4 FD6,four.md,Sizes 50 through 79,Whiteboard p. 29
+FS1,PA2 FP5,four.md,Distant pairs,Whiteboard p. 30
+FS2,FP5 PA3 Graph,four.md,Three contacts,Whiteboard p. 30
+FS3,FS2 FD5,four.md,Combined loss,Whiteboard p. 30
+K4,FS1 FS3,four.md,Rank four,Whiteboard p. 30
+LK4,LK3 K4 LK2,link.md,Dominating prefixes,Whiteboard p. 31
+AN2,AN1 LK4,angles.md,Variance and pairing,Whiteboard p. 31
+LL4,AN1 AN2,lo.md,Local angle bound,Whiteboard p. 31
+LL5,LL4 Inv2 G3,lo.md,Reducing a large block,Whiteboard p. 31
+LI1,LK2 K4,link.md,Inertia comparison,Whiteboard p. 31
+LI2,LI1,link.md,Positive trace,Whiteboard p. 31
+LL6,LL4 LL5 LI1 LI2 LK3 LK4,lo.md,Fixed profile,Whiteboard p. 31
+LL1,LI1 LI2 G3 P267,lo.md,Omission bound,Whiteboard p. 32
+DO1,G2 LT1,dimension.md,Ordered vertex losses,Whiteboard p. 32
+SQ1,G1,fivedeg.md,Adding a face back,Whiteboard p. 32
+CQ1,FD4,core.md,Truncated square cost,Whiteboard p. 32
+CQ2,PA3 Graph,core.md,Graph truncation,Whiteboard p. 32
+CQ3,CQ1 CQ2,core.md,Short intervals,Whiteboard p. 32
+CQ4,Sign,core.md,Two tangents,Whiteboard p. 32
+CQ5,CQ3 CQ4 FP4 SM3,core.md,Near and distant moments,Whiteboard p. 32
+FL1,K4,layers.md,Edges leaving a clique,Whiteboard p. 32
+FL2,CQ5 FL1 FS2,layers.md,Second clique,Whiteboard p. 33
+PE1,FL2,peel.md,Deleting a clique,Whiteboard p. 33
+PE2,PE1,peel.md,Mixed negative triangles,Whiteboard p. 33
+WT1,CQ2,profiles.md,Directional graph estimate,Whiteboard p. 33
+ST1,FL2,stars.md,Star compression,Whiteboard p. 33
+RU2,RU1 FL1,stars.md,Three ridges,Whiteboard p. 33
+FL3,FL2,layers.md,Extension corrections,Whiteboard p. 33
+FL4,FL3,layers.md,Signed allowance,Whiteboard p. 33
+FL5,FL3,layers.md,Largest graph core,Whiteboard p. 33
+CQ6,CQ5,core.md,Small families,Whiteboard p. 34
+FL6,FL4 FL5 CQ6,layers.md,First restrictions,Whiteboard p. 34
+FB2,FL2 FL6,boundary.md,Unbounded first degree,Whiteboard p. 34
+ST2,ST1 RU2 FB2,stars.md,Matching units,Whiteboard p. 34
+FB1,FL4,boundary.md,Near pairs,Whiteboard p. 34
+ST3,FB1 FL3,stars.md,Triple capacity,Whiteboard p. 34
+ST4,ST3,stars.md,Whole stars,Whiteboard p. 34
+FL7,FL6 Graph,layers.md,Graph lower bound,Whiteboard p. 34
+FL8,FL7 CQ2,layers.md,Stronger cross term,Whiteboard p. 34
+FL9,FL8,layers.md,Rational intervals,Whiteboard p. 34
+FB3,FB1 FB2 FL9,boundary.md,Outside size,Whiteboard p. 35
+ST5,ST2 ST4 FB3,stars.md,Sizes 28 through 30,Whiteboard p. 35
+WT2,WT1 ST5 Inv2 Graph FL9,profiles.md,Reduced prefix,Whiteboard p. 35
+TS2,WT2,cross.md,Clique columns,Whiteboard p. 35
+XC1,G1 Sign,cross.md,High ridges,Whiteboard p. 35
+XC2,XC1 FL1 FB1,cross.md,Star degree,Whiteboard p. 35
+PF1,FB1,profiles.md,Pairs outside a star,Whiteboard p. 35
+XC3,ST5 PF1,cross.md,Shared leaves,Whiteboard p. 35
+XC4,FB1 ST3,cross.md,Triple contacts,Whiteboard p. 35
+PF2,FL5,profiles.md,Graph degrees,Whiteboard p. 35
+PF3,ST5 PF1 PF2 Inv2,profiles.md,Excluding degree eight,Whiteboard p. 36
+WT3,WT2 CQ1,profiles.md,Eleven faces,Whiteboard p. 36
+XC5,XC2 XC3 XC4 PF3 WT3,cross.md,Degree nine,Whiteboard p. 36
+TS1,WT1,cross.md,Joint convexity,Whiteboard p. 36
+TS3,XC5 TS1 Graph Inv2 CQ6,cross.md,Leading value,Whiteboard p. 36
+TS4,TS2 TS3,cross.md,Exterior sizes,Whiteboard p. 36
+EX1,TS4 XC5,cross.md,Outside a largest ridge,Whiteboard p. 36
+WG1,EX1 TS1 TS2,cross.md,Weighted common rows,Whiteboard p. 36
+WG2,WG1,cross.md,Least eigenvalue,Whiteboard p. 36
+WG3,WG2 TS3,cross.md,Residual moments,Whiteboard p. 36
+WG4,WG3,cross.md,Twenty exterior faces,Whiteboard p. 37
+PE3,PE2 WG4 XC5,peel.md,Sizes 35 through 38,Whiteboard p. 37
+TW1,PE3 WG2,peel.md,Weighted graph spectrum,Whiteboard p. 37
+TW2,TW1 WG3,peel.md,First two terms,Whiteboard p. 37
+TW3,TW2,peel.md,Further prefixes,Whiteboard p. 37
+TW4,TW3,peel.md,Twenty-one exterior faces,Whiteboard p. 37
+UN3,UN2 RU1,union.md,General covers,Whiteboard p. 37
+SR1,G1,sep3.md,Main-block increments,Whiteboard p. 37
+CR1,TW4 H10 H14 UN3 Inv2 SR1,case_com3.md,Completing three centers,Whiteboard p. 37
+CR2,CR1,case_com3.md,Augmented spectra,Whiteboard p. 37
+SR2,RU1 UN3 Sign,sep3.md,Three ridges without a core,Whiteboard p. 38
+SR3,SR2,sep3.md,Mixed pairs,Whiteboard p. 38
+CR3,CR2 SR3,case_com3.md,Common-core increments,Whiteboard p. 38
+CR4,CR3 SR1,case_com3.md,Exact moment comparison,Whiteboard p. 38
+CR5,CR4 H6 Graph H4,case_com3.md,Third degree with a core,Whiteboard p. 38
+SR4,SR1 SR3 Inv2,sep3.md,Two terms without a core,Whiteboard p. 38
+SR5,SR4 H14 H10 H6 H4,sep3.md,Third degree without a core,Whiteboard p. 38
+CR6,CR5 SR5 UN3,case_com3.md,Two leading ridges,Whiteboard p. 38
+MX3,SR1,mixed.md,Three power increments,Whiteboard p. 38
+DP1,CR6 PA2 PA7 UN3 MX3,transfer.md,Single distant clique,Whiteboard p. 39
+DP2,DP1 H6 RU1,transfer.md,Two distant cliques,Whiteboard p. 39
+DP3,DP2 SR2,transfer.md,Intermediates,Whiteboard p. 39
+DP4,DP3 SR1,transfer.md,Moment alternatives,Whiteboard p. 39
+LT2,LT1 B0,labels.md,Forest comparison,Whiteboard p. 39
+LT3,LT2,labels.md,Excess labels,Whiteboard p. 39
+LT4,LT3 L1 Inv2 FD1,labels.md,First-failure degrees,Whiteboard p. 39
+LT5,LT4,labels.md,Matching restrictions,Whiteboard p. 39
+FR1,PA3 PA4 PA7 UN3 SR1,nonpair.md,Distant base spectrum,Whiteboard p. 39
+GP1,PA7 Graph SR1 CR6,mixed.md,Graph moments,Whiteboard p. 39
+MX1,GP1 SR1 RU1 UN3,mixed.md,Mixed leading pair,Whiteboard p. 39
+MX2,MX1 SR4,mixed.md,Small remainder,Whiteboard p. 40
+MX4,MX2 SR3,mixed.md,Mixed extensions,Whiteboard p. 40
+FR2,FR1 MX4,nonpair.md,Exterior increment,Whiteboard p. 40
+FR3,FR2 MX3 CR6,nonpair.md,Distant small degrees,Whiteboard p. 40
+NP1,PA4 PA7 RU1 UN3 MX1,nonpair.md,Near spectrum,Whiteboard p. 40
+NP2,NP1 H6,nonpair.md,Two-clique traces,Whiteboard p. 40
+NP3,NP2 MX4 CR6,nonpair.md,Near nongraph ridges,Whiteboard p. 40
+MX5,MX3 MX4,mixed.md,Mixed cases,Whiteboard p. 40
+GP2,GP1,mixed.md,Graph stars,Whiteboard p. 40
+AP5,FR3 NP3 MX5 GP2 TW4,nonpair.md,Near-pair residual rank,Whiteboard p. 41
+TR1,DP4 LT5 AP5 SR4 K3,transfer.md,Exceptional separation,Whiteboard p. 41
+TR2,TR1 PA3 K4,transfer.md,Second degree,Whiteboard p. 41
+TR3,TR2 K2,transfer.md,At most 160 residual faces,Whiteboard p. 41
+SQ2,SQ1 TR3,fivedeg.md,Necessary costs,Whiteboard p. 41
+P39,TW4 PE3,peel.md,Size 39,Whiteboard p. 41
+Y25,P39 XC5,peel.md,At least 26 outside,Whiteboard p. 41
+JM1,SQ2 LT4 Y25 K4 UN3,joint.md,Principal powers,Whiteboard p. 41
+JM2,JM1 SR2 TW4,joint.md,Adding a greedy clique,Whiteboard p. 41
+DO2,DO1 JM2,dimension.md,Exceptional contacts,Whiteboard p. 42
+DO3,DO2 DP4,dimension.md,Positive extensions,Whiteboard p. 42
+JM3,JM2 DP4,joint.md,Last batch,Whiteboard p. 42
+DO4,DO3 JM3,dimension.md,Joint moments,Whiteboard p. 42
+DO5,JM1 G1,dimension.md,Concentrating increments,Whiteboard p. 42
+UN4,UN3 K4,union.md,Interlacing,Whiteboard p. 42
+DO6,DO4 DO5 LT5 TW4 UN4,dimension.md,Component recursion,Whiteboard p. 42
+DL1,DO6 LT5,dimension.md,Tied degrees,Whiteboard p. 42
+DL2,DL1 JM2,dimension.md,Contacts between groups,Whiteboard p. 42
+DL3,DL1 FD4 DO4,dimension.md,Distance two,Whiteboard p. 43
+P40,Y25 PE3 XC3,peel.md,Size 40,Whiteboard p. 43
+JP1,UN4 CR1 TW4,joint.md,Fourth residual spectrum,Whiteboard p. 43
+JP2,JP1 SQ1 TR1 H6,joint.md,Negative diagonal,Whiteboard p. 43
+RF1,JP2 SQ2,fine.md,Exact restoration,Whiteboard p. 43
+RF2,RF1 AP5 PA3 TW4,fine.md,Single contact,Whiteboard p. 43
+RF4,RF2 JM3 PA2,fine.md,Contact deductions,Whiteboard p. 43
+RF3,RF1 SR4,fine.md,Three distant columns,Whiteboard p. 43
+JP4,SQ1 SR4 TR1 H6,joint.md,Three special steps,Whiteboard p. 43
+JP3,JP2,joint.md,Scaling columns,Whiteboard p. 44
+DG1,TR3 TW4 H2 RU1 UN3,fivedeg.md,Five ridges,Whiteboard p. 44
+DG2,DG1 Sign,fivedeg.md,Five-column compression,Whiteboard p. 44
+DG3,DG2 H6,fivedeg.md,Cross squares,Whiteboard p. 44
+DG4,DG3 Inv2,fivedeg.md,Fifth degree at most 16,Whiteboard p. 44
+JM4,JM3 JP4 JP3 DG4 P39,joint.md,Size and remainder,Whiteboard p. 44
+RF5,RF4 RF3 JM4,fine.md,At most 115 faces,Whiteboard p. 44
+DO7,DO6 P40 RF5,dimension.md,Dimension at most eight,Whiteboard p. 44
+DL4,DL2 DL3 DO7 RF5 JP3,dimension.md,Dimension at most five,Whiteboard p. 45
+LK1,XC1 TW4 LT5 RF5 P40,link.md,Choosing a vertex,Whiteboard p. 45
+LK5,LK1 LK2 LK4,link.md,Dimensions two and three,Whiteboard p. 45
+LI3,LI2 LK3 LK1,link.md,Eight omissions,Whiteboard p. 45
+AN3,AN2 LI3 TW4,angles.md,Near vertex choice,Whiteboard p. 45
+AN4,AN2 LK1 RF3 LI3,angles.md,Distant vertex choice,Whiteboard p. 45
+AN5,DL2 LI3 TW4 DO4,angles.md,Eight faces,Whiteboard p. 45
+K5,G1 DL4 LK5 AN3 AN4 AN5 Y25,angles.md,Rank five,Whiteboard p. 45
+CI1,G3 K1 K2 K3 K4 K5 P267 Sign PC1,critical.md,Critical two-step count,Whiteboard p. 46
+CI2,CI1,critical.md,Small negative cliques,Whiteboard p. 46
+CI3,CI2,critical.md,Quadratic trace,Whiteboard p. 46
+CI4,CI3 Inv2,critical.md,Large negative cliques,Whiteboard p. 46
+CI5,CI4,critical.md,Critical degree,Whiteboard p. 46
+LL2,XC1 G3,lo.md,Star contacts,Whiteboard p. 46
+LL3,CI5 LL2 LT4 LT5 Graph,lo.md,Vertex choice,Whiteboard p. 46
+LL7,LL6 LL1 LL3,lo.md,Unbounded intervals,Whiteboard p. 47
+LL8,LL7,lo.md,Finite boxes,Whiteboard p. 47
+Dmin,LL8,lo.md,Dimension floor,Whiteboard p. 47
+SC2,G3,ten.md,Projection form,Whiteboard p. 47
+SC1,G3,ten.md,Compressed top eigenvalue,Whiteboard p. 47
+DF1,LL3 LI2,d45.md,Near stars,Whiteboard p. 47
+DF2,DF1 Dmin LL1 LL7 LL8,d45.md,Dimension four,Whiteboard p. 47
+D4,DF2,d45.md,Four-dimensional check,Whiteboard p. 47
+DF4,D4 LL2 LL1,d45.md,Rank six in dimension five,Whiteboard p. 47
+DF3,LL1 LL4,d45.md,External components,Whiteboard p. 47
+DF5,DF1 LL6,d45.md,Capped positive trace,Whiteboard p. 47
+D5,DF3 DF4 DF5 LL7,d45.md,Dimension five,Whiteboard p. 48
+DSX1,D5 DF4 LL1 DF3,d6.md,Layer sizes,Whiteboard p. 48
+DV1,DF4 LL3 DSX1,d7.md,Adjacent cuts,Whiteboard p. 48
+SC3,SC1 DV1,ten.md,Grid estimates,Whiteboard p. 48
+NX3,LL1 DF4 G3,nine.md,Deficit at a retained vertex,Whiteboard p. 48
+NX5,DV1 LL2 NX3,nine.md,Trace and cut edges,Whiteboard p. 48
+NX6,NX5,nine.md,Layer table,Whiteboard p. 48
+SC4,SC2 SC3 NX6 LL1 LL2,ten.md,Rank-ten distance,Whiteboard p. 48
+FSZ1,CI1 CI4,d15.md,Fourth trace,Whiteboard p. 48
+FSZ2,FSZ1,d15.md,Polynomial check,Whiteboard p. 48
+SX1,PC3 PC4 PC5 PC6 UN3,six.md,Keeping the diagonal,Whiteboard p. 49
+SX2,SX1 PC7,six.md,Initial rank-six check,Whiteboard p. 49
+SX3,G3 Sign,six.md,Equal tail,Whiteboard p. 49
+SX4,SX3 UN3,six.md,Negative tails,Whiteboard p. 49
+SX5,SX4 JM2 JM3,six.md,Adding a clique,Whiteboard p. 49
+DSX2,LL2 LL3,d6.md,Three-ridge intersection,Whiteboard p. 49
+DSX3,DSX2 LK3 LT1 K3 DF1,d6.md,Two leading terms,Whiteboard p. 49
+DV5,DSX3 Inv2,d7.md,Alternative two-term bounds,Whiteboard p. 49
+DSX4,DSX3 LL5 LL6,d6.md,Prefix profiles,Whiteboard p. 49
+DV6,DV5 DSX4,d7.md,Lower profiles,Whiteboard p. 50
+DV2,DV1 B0,d7.md,Star projections,Whiteboard p. 50
+DSX5,DSX4 DSX1 DF5,d6.md,Dimension six at rank six,Whiteboard p. 50
+D6,DSX5 DSX4,d6.md,Dimension six,Whiteboard p. 50
+DV3,DV2 LL1 DF3 D6,d7.md,Dimension-seven layers,Whiteboard p. 50
+DV4,DSX2 DV3 LT5,d7.md,Common layers,Whiteboard p. 50
+DV7,DV6 DV4 DF5 LL7,d7.md,Size bound,Whiteboard p. 50
+DV8,DV7,d7.md,Rank six in dimension seven,Whiteboard p. 50
+DV9,DV8 DV4 DV6,d7.md,Rank seven in dimension seven,Whiteboard p. 50
+D7,DV9 Dmin,d7.md,Dimension seven,Whiteboard p. 50
+DE1,D7 DV3 DV4 DSX2,d8.md,Two candidates,Whiteboard p. 50
+DE2,DE1 DF4 LL2,d8.md,Two-point selection,Whiteboard p. 51
+DE3,DE2 DSX3 DF1,d8.md,Rank-six deficit,Whiteboard p. 51
+DE4,DE1 DV1 DV5 LI2,d8.md,Rank-seven split,Whiteboard p. 51
+DE5,DV5,d8.md,Uniform deficits,Whiteboard p. 51
+DE6,DE3 DE4 DE5 DV6 DF5 LL7,d8.md,Lower ranks,Whiteboard p. 51
+D8,DE6 DSX4 Dmin,d8.md,Dimension eight,Whiteboard p. 51
+DN1,D8 DV3 DE1 DE2,d9.md,Two-point layers,Whiteboard p. 51
+DN4,DN1 DV1 LT5,d9.md,Four ridges,Whiteboard p. 51
+DN5,DN4,d9.md,Five layers,Whiteboard p. 51
+DN6,DN5 DSX4 DV5 LL7 DF5,d9.md,Upper seven ranks,Whiteboard p. 51
+DN2,DN1 DE3 DE5 DSX3,d9.md,Link deficits,Whiteboard p. 52
+DN3,DN2 DV6 LL7 DF5,d9.md,Lower three ranks,Whiteboard p. 52
+D9,DN6 DN3 Dmin,d9.md,Dimension nine,Whiteboard p. 52
+OM1,G3 K5 G2 LL1 DF3,omit15.md,Cross columns,Whiteboard p. 52
+OM2,OM1 LL6 LI2,omit15.md,Small main block,Whiteboard p. 52
+OM3,OM1 LL5 LT4 Inv2,omit15.md,Large main block,Whiteboard p. 52
+OM4,OM3,omit15.md,Incomplete graph,Whiteboard p. 52
+OM5,OM3,omit15.md,Complete graph,Whiteboard p. 52
+OM6,OM2 OM4 OM5,omit15.md,Nine omissions,Whiteboard p. 53
+DX1,D9 OM6 DE2 DV3 DV4,d10.md,Two rank-six candidates,Whiteboard p. 53
+DX2,DX1 DSX3 DV5,d10.md,Corrected rank-six loss,Whiteboard p. 53
+DX3,DX2 LL7 DF5 DV6,d10.md,Rank-six ranges,Whiteboard p. 53
+DX4,DN1 D9 DV3 DE1,d10.md,Ranks seven through nine,Whiteboard p. 53
+DX5,DX4 DV5 DSX3 DX2,d10.md,Deficit comparison,Whiteboard p. 53
+DX6,DX5 DV6 DSX4 DF5 LL7 DX3,d10.md,Degree boxes,Whiteboard p. 53
+DX7,D9 DV1 LT5 LL3,d10.md,Six layers,Whiteboard p. 53
+DX8,DX7 DV1,d10.md,Six-layer check,Whiteboard p. 53
+DX9,DX8 DV3 DV4 DSX4 DV5 LL7 DF5,d10.md,Ranks ten through sixteen,Whiteboard p. 53
+D10,DX3 DX6 DX9 Dmin,d10.md,Dimension ten,Whiteboard p. 53
+EL1,D10 DX1 DV1 OM6,d116.md,Three candidates,Whiteboard p. 53
+EL2,EL1 DX2 DSX3,d116.md,Rank-six loss,Whiteboard p. 54
+EL5,LL6 G1,d116.md,Common direction,Whiteboard p. 54
+EL3,OM1 OM2 LL6,d116.md,Second congruence,Whiteboard p. 54
+EL4,EL3 LL6,d116.md,Quadratic criterion,Whiteboard p. 54
+EL6,EL5 EL4,d116.md,Common-ridge test,Whiteboard p. 54
+EL7,EL2 EL6 DV6 LL7 DF5,d116.md,Rank six in dimension eleven,Whiteboard p. 54
+ES3,G3 Inv2 LL2,d117.md,Dispersed third prefix,Whiteboard p. 54
+ES4,G3 LT5 LL2,d117.md,Four concentrated ridges,Whiteboard p. 54
+ES5,ES3 ES4 Sign,d117.md,Three-ridge space,Whiteboard p. 54
+ES1,D10 DV3 DX4 LT5 EL1,d117.md,Three candidates and layers,Whiteboard p. 54
+ES2,ES1 DX2 DV5,d117.md,Variable deficits,Whiteboard p. 54
+ES6,ES5 ES2 DV6 LL6 LL7 DF5,d117.md,Rank-seven coverage,Whiteboard p. 54
+ES7,LL2 LL6 DF5,d117.md,Negative inertia,Whiteboard p. 55
+ES8,ES2 ES7 DV6 LL7 ES6,d117.md,Rank eight,Whiteboard p. 55
+EN1,D10 DV3 DX4 DV5,d11.md,Ranks nine through seventeen,Whiteboard p. 55
+EN2,Sign,d11.md,Sixteen faces,Whiteboard p. 55
+EN3,EN1 EN2 DF3 AN1 LL7 ES6 DF5 DSX4,d11.md,Local support,Whiteboard p. 55
+D11,EL7 ES6 ES8 EN3 Dmin,d11.md,Dimension eleven,Whiteboard p. 55
+DT1,D11 EL1 DX2 ES1 ES2,d126.md,Three candidates,Whiteboard p. 55
+DT2,DT1 ES3 ES4 ES5,d126.md,Third term,Whiteboard p. 55
+CY1,AN1,d126.md,Cycle projection,Whiteboard p. 55
+CY2,CY1 AN2,d126.md,Truncation,Whiteboard p. 55
+CY3,CY2 AN2 LL4 DF3,d126.md,Cyclic prefixes,Whiteboard p. 55
+DT3,DT2 CY3 EL6 ES6 LL7 DF5,d126.md,Dimension twelve at rank six,Whiteboard p. 55
+TT1,D11 ES1 ES2 DT1,d127.md,Ranks seven and eight,Whiteboard p. 56
+TT2,TT1 CY3 ES6 DF5,d127.md,Changing the vertex,Whiteboard p. 56
+TT3,TT2 DV1 LL2,d127.md,Outside four ridges,Whiteboard p. 56
+TT4,TT3 DSX3 LT1 K4 ES3,d127.md,Three finite prefixes,Whiteboard p. 56
+TT5,TT3 ES5,d127.md,Third-prefix tail,Whiteboard p. 56
+TT6,TT4 TT5 CY3 ES6 LL7 DF5,d127.md,Finite and infinite tests,Whiteboard p. 56
+TWL1,D11 EN1 ES1 DV3,d12.md,Higher ranks,Whiteboard p. 56
+TWL2,ES7 EN2 Sign,d12.md,Exterior trace,Whiteboard p. 56
+TWL3,TWL1 TWL2 CY3 EN3 ES6,d12.md,Rank partition,Whiteboard p. 56
+D12,D11 DT3 TT6 TWL3 Dmin,d12.md,Dimension twelve,Whiteboard p. 56
+TH1,D12 DT1 OM6,d136.md,Dimension thirteen,Whiteboard p. 56
+TSX1,D12 TT1 TH1,d137.md,Lower-rank candidates,Whiteboard p. 56
+TSX2,TSX1 TT2 TT3 CY3,d137.md,Layers and crossing,Whiteboard p. 57
+TSX3,TSX2 TT4 TT5 ES5,d137.md,Third prefix,Whiteboard p. 57
+TSX4,TSX3 LL7 CY3 DF5 ES6,d137.md,Ranks seven and eight,Whiteboard p. 57
+HN1,D12 TWL1 TSX4 DV5,d13.md,High-rank selection,Whiteboard p. 57
+HN2,HN1 LL7 CY3 DSX4,d13.md,Prefix comparison,Whiteboard p. 57
+TL1,DV1,third14.md,Intermediate layers,Whiteboard p. 57
+TL2,TL1 LL2 TT3,third14.md,Layer exclusion,Whiteboard p. 57
+TL3,TL2 G2,third14.md,Three ridges,Whiteboard p. 57
+TH2,TH1 ES3 Sign,d136.md,Signed crossing,Whiteboard p. 57
+TH3,TH2 LL2,d136.md,Three-ridge norm,Whiteboard p. 57
+TH4,TH3,d136.md,Three-ridge trace,Whiteboard p. 57
+TH5,TH3 ES5 DT2,d136.md,Two pairs,Whiteboard p. 57
+TH6,TH4 TH5 TH2 LK3,d136.md,Schur complement,Whiteboard p. 58
+TL4,TL3 TH2 TH3 TH4 TH6,third14.md,Infinite third-prefix tail,Whiteboard p. 58
+TL5,TL4 DSX3 LK3,third14.md,Finite third prefixes,Whiteboard p. 58
+HN3,HN2 TWL2 TL5 ES6 DF5,d13.md,High-rank check,Whiteboard p. 58
+TH7,TH6 DT3 CY3,d136.md,Rank six in dimension thirteen,Whiteboard p. 58
+D13,D12 HN3 TH7 TSX4 Dmin,d13.md,Dimension thirteen,Whiteboard p. 58
+SX6,SX2 SX5 H8 LT5 DO1 D13 K5,six.md,After six cliques,Whiteboard p. 59
+SX7,DO1 SX5,six.md,First-loss forest,Whiteboard p. 59
+SX8,SX7 DO2,six.md,Two addition orders,Whiteboard p. 59
+MC1,DV1,d146.md,Multiple cuts,Whiteboard p. 59
+FT1,D13 OM6 DF3 CI5 LL2 LL3 DV4 DV2 DV3 MC1,d146.md,Two-dimensional induction,Whiteboard p. 59
+FT2,FT1 DN1,d146.md,Three candidates,Whiteboard p. 59
+FT3,FT2 DSX3 DT1,d146.md,Two leading terms,Whiteboard p. 59
+FT4,FT2 MC1,d146.md,Four and five cliques,Whiteboard p. 59
+FT5,FT3 FT4 TL4 TH6 LK3,d146.md,Third prefixes,Whiteboard p. 59
+FT6,FT5 DT3 CY3 DF5 K5,d146.md,Dimensions fourteen and fifteen,Whiteboard p. 59
+K6,SX6 SX8 FT6 CI5,six.md,Rank six,Whiteboard p. 59
+SV1,K6 D13 CI5 H8 SX2 DO1,seven.md,Rank-seven size bound,Whiteboard p. 60
+SV2,SX8,seven.md,Positive triangles,Whiteboard p. 60
+SV3,SV1 SV2 SX4 SX5,seven.md,Dimensions 21 through 157,Whiteboard p. 60
+SV4,UN3 H6 SX3,seven.md,Corrected old prefix,Whiteboard p. 60
+SV5,SX5 LT5 DO1,seven.md,Ridge components,Whiteboard p. 60
+SV6,SV5 JM3,seven.md,Reselecting a batch,Whiteboard p. 60
+SV7,SV2 SV6 SX7,seven.md,Initial component,Whiteboard p. 60
+K7,SV3 SV4 SV7,seven.md,Rank seven,Whiteboard p. 60
+EIL1,K7 TSX1 FT2 LT5 DSX2 DV4,eight.md,Two layers,Whiteboard p. 60
+EIL2,EIL1 FT4 FT3 TT4 TH2 TL4,eight.md,Four ridges,Whiteboard p. 60
+EIL3,EIL2 DT3 CY3 DF5,eight.md,Angle grid,Whiteboard p. 60
+EIT1,K7 SV3 SV7,eight.md,Cubic maximum,Whiteboard p. 61
+EIT2,SV7,eight.md,Initial contacts,Whiteboard p. 61
+EIT3,EIT2 SX3,eight.md,Separated ridges,Whiteboard p. 61
+EIT4,CI1 JM3,eight.md,Row interpolation,Whiteboard p. 61
+EIT5,EIT1 EIT3 EIT4 SV4,eight.md,Rank eight above dimension fourteen,Whiteboard p. 61
+K8,EIL3 EIT5 D13,eight.md,Rank eight,Whiteboard p. 61
+FN1,K8 D13 EIL1 FT1,d14.md,Twelve-point budget,Whiteboard p. 61
+FN2,FN1 HN1 HN2 DF5,d14.md,Upper ranks in dimension fourteen,Whiteboard p. 61
+FN3,FN1 FT1 MC1 EIL1,d14.md,Lower candidates,Whiteboard p. 61
+FN4,FN3 FT4,d14.md,Four ridges,Whiteboard p. 62
+FN5,FN4 TL5,d14.md,Third prefix,Whiteboard p. 62
+FN6,FN5 FN2 TWL2 EIL3,d14.md,Lower ranks in dimension fourteen,Whiteboard p. 62
+D14,Dmin K8 D13 FN2 FN6,d14.md,Dimension fourteen,Whiteboard p. 62
+FVN1,D14 FN3 FSZ2,d15.md,Ten-layer weights,Whiteboard p. 62
+FVN2,FVN1 FN4,d15.md,Four and five ridges,Whiteboard p. 62
+FVN3,FVN2 FN5,d15.md,Large third prefix,Whiteboard p. 62
+FVN6,FVN2 TH6 FVN3,d15.md,Fourth prefix,Whiteboard p. 62
+FVN4,FVN2 FN2 FT3,d15.md,Second outer ridge,Whiteboard p. 62
+FVN5,FVN4 EIL2,d15.md,Twenty rows,Whiteboard p. 62
+FVN7,FVN6 FVN5 EIL3 TWL2,d15.md,Lower ranks in dimension fifteen,Whiteboard p. 62
+FVN8,FVN3 FVN4 FN6,d15.md,Higher ranks in dimension fifteen,Whiteboard p. 62
+D15,FVN7 FVN8 D14 K8 Dmin,d15.md,Dimension fifteen,Whiteboard p. 63
+JE1,G3,jex.md,Projection loss on deletion,Whiteboard p. 63
+JE2,JE1 Sign,jex.md,One-face exchange,Whiteboard p. 63
+JE3,DO1 JE2,jex.md,Weighted losses,Whiteboard p. 63
+JE4,SV4 G1,jex.md,Joint projection,Whiteboard p. 63
+JE5,JE3 JE4,jex.md,Necessary inequalities,Whiteboard p. 63
+JE6,SX2,jex.md,Endpoint calculation,Whiteboard p. 63
+JE7,JE5 JE6,jex.md,Dimension table through rank 74,Whiteboard p. 63
+NX1,D15 JE7 K8 H8 CI5 SX2 SV5,nine.md,Rank-nine entry,Whiteboard p. 63
+NX4,NX3 FSZ2 NX1,nine.md,Degree threshold,Whiteboard p. 63
+NX2,NX1 EIT5 FSZ2,nine.md,Dimensions 21 through 84,Whiteboard p. 63
+NX7,NX6 SV5 MC1,nine.md,Distance and increments,Whiteboard p. 64
+NX8,NX7 EIT3 SV6,nine.md,Initial components,Whiteboard p. 64
+JE8,JE7,jex.md,High ranks,Whiteboard p. 64
+K9,NX2 NX4 NX8 JE8,nine.md,Rank nine,Whiteboard p. 64
+TK1,SC4 NX4 K9,ten.md,Fourth moment by rows,Whiteboard p. 64
+TK2,TK1 NX7,ten.md,Large components,Whiteboard p. 64
+TK3,TK2,ten.md,Merging groups,Whiteboard p. 64
+K10,TK3 NX8 NX2,ten.md,Rank ten,Whiteboard p. 64
+SH1,DV1,high16.md,Nested cuts,Whiteboard p. 64
+SH2,SH1 FVN1 D15,high16.md,Three candidates,Whiteboard p. 64
+SH3,SH2 FVN3 MC1,high16.md,Four ridges,Whiteboard p. 64
+SH4,SH3 FVN8,high16.md,Higher ranks in dimension sixteen,Whiteboard p. 64
+LR1,SH2 FN3,lowR.md,Lower-rank selection,Whiteboard p. 65
+LR2,LR1 MC1 LT5,lowR.md,Four and five ridges,Whiteboard p. 65
+LR3,K9 JE4 LK3 UN3,lowR.md,Complementary prefixes,Whiteboard p. 65
+LR4,LR2 LR3,lowR.md,Projection endpoints,Whiteboard p. 65
+LR5,LR4,lowR.md,Large remainders,Whiteboard p. 65
+LR6,LR5 DSX3,lowR.md,Exterior cases,Whiteboard p. 65
+LR7,LR6 FVN7 HN1,lowR.md,Lower ranks in dimension sixteen,Whiteboard p. 65
+D16,D15 K9 Dmin SH4 LR7,lowR.md,Dimension sixteen,Whiteboard p. 65
+CA1,SC1,chain.md,Smaller side,Whiteboard p. 65
+CA2,CA1,chain.md,Finite ranks,Whiteboard p. 65
+CA3,SC1,chain.md,Small trace,Whiteboard p. 65
+CA4,CA2 CA3,chain.md,All-rank cuts,Whiteboard p. 66
+CA5,CA4 SC2 SH1,chain.md,Continuous improvement,Whiteboard p. 66
+NN1,D16 CA5 LR1,d17.md,Layers in dimensions 17 through 20,Whiteboard p. 66
+NN2,NN1 CA4 LR2,d17.md,Stronger ridge bounds,Whiteboard p. 66
+NN3,NN2 LR6,d17.md,Spectral comparisons,Whiteboard p. 66
+NN4,NN3 LR7,d17.md,Ranks eleven and twelve,Whiteboard p. 66
+NN5,NN1 SH2,d17.md,Higher-rank choice,Whiteboard p. 66
+NN6,NN5 NN3 SH3,d17.md,Five supplemental rows,Whiteboard p. 66
+NN7,NN6 SH4,d17.md,Ranks thirteen through twenty-three,Whiteboard p. 66
+D17,K10 D16 NN4 NN7 Dmin,d17.md,Dimension seventeen,Whiteboard p. 66
+RXI1,D17 NN1 CA5 LR3 CY3 DF5 FSZ2,eleven.md,Second-degree cap,Whiteboard p. 66
+MS4,SC3 LL2,multi.md,Density pairs,Whiteboard p. 66
+MS1,JE2,multi.md,Simultaneous exchange,Whiteboard p. 67
+MS2,MS1 JE1,multi.md,Five faces through dimension 54,Whiteboard p. 67
+MS3,MS2 SC4,multi.md,Layer tables,Whiteboard p. 67
+MS5,MS4 MS3,multi.md,Endpoint cliques,Whiteboard p. 67
+RXI2,TK2 MS5,eleven.md,Rank-eleven components,Whiteboard p. 67
+RXI3,RXI2 TK3,eleven.md,Active signs,Whiteboard p. 67
+RXI4,EIT1 NX8 RXI2,eleven.md,Upper rank-eleven ranges,Whiteboard p. 67
+RXI5,D17 K10 JE7 CI5 H8 SX2 FSZ1 FSZ2 TK1,eleven.md,Initial fourth trace,Whiteboard p. 67
+K11,RXI1 RXI3 RXI4 RXI5 K10,eleven.md,Rank eleven,Whiteboard p. 67
+MP1,G3 LL2 Sign,d18.md,Mutual containment,Whiteboard p. 67
+MP2,MP1 LL4 LL5 TWL2,d18.md,Multiple vertices,Whiteboard p. 67
+R18A,MP2 NN1 D17,d18.md,Low ranks,Whiteboard p. 68
+R18B,R18A CA4 CA5 LL2,d18.md,Four and five ridges,Whiteboard p. 68
+R18C,R18B NN3 LR4 DSX3,d18.md,Outer projections,Whiteboard p. 68
+R18D,R18C NN4,d18.md,Low-rank ranges,Whiteboard p. 68
+R18E,D17 NN5 MP2 CA5 SH2 FSZ2,d18.md,First layer,Whiteboard p. 68
+R18F,R18E R18C,d18.md,Higher-rank projections,Whiteboard p. 68
+R18G,R18F NN7 CY3 DF5,d18.md,Higher-rank ranges,Whiteboard p. 68
+D18,D17 K11 Dmin R18D R18G,d18.md,Dimension eighteen,Whiteboard p. 68
+R19A,MP2 NN1,d20.md,Mixed skipped points,Whiteboard p. 68
+R19B,CA5 LL2,d20.md,Endpoint cuts,Whiteboard p. 68
+R19C,R19A R19B R18B,d20.md,Several ridges,Whiteboard p. 68
+R19D,R19C R18C,d20.md,Lower projections,Whiteboard p. 68
+R19E,R19D R18D,d20.md,Lower ranges,Whiteboard p. 69
+R20A,R18E MP2,d20.md,High-rank choices,Whiteboard p. 69
+R20B,R20A R18B,d20.md,Multiple ridges,Whiteboard p. 69
+R20C,R20B R19D,d20.md,Higher projections,Whiteboard p. 69
+R20D,R20C R18G TWL2,d20.md,Higher ranges,Whiteboard p. 69
+D19,D18 Dmin K11 R19E R20D,d20.md,Dimension nineteen,Whiteboard p. 69
+D20,D19 Dmin K11 R19E R20D,d20.md,Dimension twenty,Whiteboard p. 69
+V12B,R19B MS4 CA5 SX2,twelve.md,Two large ridges,Whiteboard p. 69
+V12C,V12B NN5 MS3 LL2,twelve.md,Intersection count,Whiteboard p. 69
+V12A,CY3,twelve.md,Variable angle,Whiteboard p. 69
+V12D,V12C V12A RXI1 LR3 NN1,twelve.md,Constrained profiles,Whiteboard p. 69
+V12K,V12D,twelve.md,Link angles,Whiteboard p. 69
+V12J,MS5 MC1 RXI2,twelve.md,Component tree,Whiteboard p. 70
+V12E,CI4 NX4,twelve.md,Fourth moment,Whiteboard p. 70
+V12F,V12E MP1 UN3 RXI5,twelve.md,Leading cliques,Whiteboard p. 70
+V12G,JE1 JE3 JE5,twelve.md,Projection split,Whiteboard p. 70
+V12H,V12G V12E MP1,twelve.md,Unbounded first clique,Whiteboard p. 70
+V12I,V12H SX2,twelve.md,Projection mass,Whiteboard p. 70
+V12L,V12K V12J V12F V12I RXI3 RXI4 K11 H8 SX2,twelve.md,Low and high ranges,Whiteboard p. 70
+V12M,V12L,twelve.md,Intermediate range,Whiteboard p. 70
+K12,V12M D20 K11 JE7,twelve.md,Rank twelve,Whiteboard p. 70
+R21A,R20A R20B MP1 MP2,d23.md,Seven ridges,Whiteboard p. 70
+R21B,R21A R20C,d23.md,Projection table,Whiteboard p. 70
+R21C,R21B R20D V12A,d23.md,Upper range,Whiteboard p. 70
+D21,D20 K12 Dmin R21C,d23.md,Dimension twenty-one,Whiteboard p. 71
+R22A,R21A MP1 MP2,d23.md,Six ridges,Whiteboard p. 71
+R22B,R22A R21B MP1,d23.md,Two exterior branches,Whiteboard p. 71
+R22C,R22B R21C,d23.md,Upper range,Whiteboard p. 71
+D22,D21 K12 Dmin R22C,d23.md,Dimension twenty-two,Whiteboard p. 71
+R23A,R22A MP1,d23.md,Successive compression,Whiteboard p. 71
+R23B,R23A R19B R22A,d23.md,Three to six ridges,Whiteboard p. 71
+R23C,R23B R22B DSX3 SH2,d23.md,Exterior alternatives,Whiteboard p. 71
+R23D,R23C R22C,d23.md,Upper comparison,Whiteboard p. 71
+D23,D22 K12 Dmin R23D,d23.md,Dimension twenty-three,Whiteboard p. 71
+BA1,LL1 LL5 V12A DF3 MP2,big.md,Prefix breakpoints,Whiteboard p. 72
+BA2,CI5 D20 Dmin NN5 R20A SH2 MP1 LL1 BA1,big.md,Three points,Whiteboard p. 72
+BA3,BA1 BA2 LL1,big.md,First band,Whiteboard p. 72
+BA6,UN3 LR3 Inv2,big.md,Successive interlacing,Whiteboard p. 72
+BA4,CA4 LL2 CI5 G3,big.md,Candidate count,Whiteboard p. 72
+BA7,MP1 BA4 BA1,big.md,Omission graph,Whiteboard p. 72
+BA9,BA3 BA6 BA7,big.md,Second band,Whiteboard p. 72
+BA5,G3 LL2 BA4,big.md,High-degree cut,Whiteboard p. 72
+BA8,BA7 BA5,big.md,Incidence count,Whiteboard p. 72
+BA10,BA9 BA8,big.md,Third band,Whiteboard p. 72
+BA11,BA3 BA6 BA8 BA9,big.md,Middle bands,Whiteboard p. 72
+BA12,BA11,big.md,Fourth band,Whiteboard p. 73
+UB1,G3 JE3,upper.md,Multiplicities,Whiteboard p. 73
+UB2,UB1 PC11 JE4,upper.md,Covered trace,Whiteboard p. 73
+UB3,UB2 PC4,upper.md,Trace errors,Whiteboard p. 73
+UB4,UB3 PC3 PC5 UN3,upper.md,Iteration,Whiteboard p. 73
+UB5,UB1 JE4 Sign,upper.md,Negative-clique vector,Whiteboard p. 73
+UB6,UB5 UB2,upper.md,Exceptional projections,Whiteboard p. 73
+UB7,UB4 UB6 JE5,upper.md,Total vertex loss,Whiteboard p. 73
+UB8,UB7,upper.md,Continuous rectangles,Whiteboard p. 73
+UB9,UB7 JE7 UB8,upper.md,Discrete rectangles,Whiteboard p. 73
+High,G3 P267 Dmin D23 K12 BA10 BA12 UB8 UB9,upper.md,Ranks at least fifty,Whiteboard p. 73
+FM7,BA8,front.md,Five-thirds count,Whiteboard p. 74
+FM2,BA7 BA8,square.md,Combining compressions,Whiteboard p. 74
+WN10,FM7 FM2 BA8,window.md,Eight large ridges,Whiteboard p. 74
+FM4,BA4 BA5,square.md,Exchanging adjacent ridges,Whiteboard p. 74
+FM5,BA6 Sign,square.md,Signed crossings,Whiteboard p. 74
+WN1,High BA3 FM2 FM4 FM5 BA8 BA6,window.md,Basic links for ranks 22 through 36,Whiteboard p. 74
+WN2,FM4 BA5,window.md,Simultaneous exchanges,Whiteboard p. 74
+AT2,UB5 UB6,front.md,Residual inner products,Whiteboard p. 74
+TRQ3,UB2,square.md,Centered projection,Whiteboard p. 74
+TRQ4,TRQ3 UB3 UB4,square.md,Shared compression error,Whiteboard p. 74
+TRQ1,PC2,square.md,Integral kernel,Whiteboard p. 74
+TRQ2,TRQ1 UB4,square.md,Polynomial tail,Whiteboard p. 75
+AT1,TRQ4 TRQ2,front.md,Exact trace,Whiteboard p. 75
+AT3,AT1 TRQ3 BA4 Sign,front.md,Negative triangles,Whiteboard p. 75
+TRQ5,UB6 UB7 JE3,square.md,First-loss weights,Whiteboard p. 75
+AT4,TRQ5 UB1,front.md,Largest initial component,Whiteboard p. 75
+TRQ6,TRQ2 TRQ4 TRQ5 UB9,square.md,Integer thresholds,Whiteboard p. 75
+FM9,BA5,front.md,Stronger two-clique cut,Whiteboard p. 75
+FM1,High BA8 BA6,upper.md,Two-step lower bounds,Whiteboard p. 75
+BA13,BA8 BA6,big.md,Final bands,Whiteboard p. 75
+FM3,FM1 BA13 TRQ6 FM2,square.md,Ranks 44 through 49,Whiteboard p. 75
+FM6,FM3 FM4 FM5,square.md,Ranks 42 and 43,Whiteboard p. 75
+FM8,FM6 FM7,front.md,Ten link intervals,Whiteboard p. 75
+FM10,FM9 FM8,front.md,Last links for ranks 39 through 41,Whiteboard p. 76
+AT5,AT2 AT3 AT4 TRQ6 FM10,front.md,Ranks 40 and 41,Whiteboard p. 76
+AT6,AT5,front.md,Designated ridges,Whiteboard p. 76
+AT7,AT6,front.md,Rank 39,Whiteboard p. 76
+AT8,AT7 JE1 JE2,front.md,Joint directions,Whiteboard p. 76
+WN4,AT8 AT6,window.md,Lost coordinates,Whiteboard p. 76
+WN5,AT1 AT4 AT6 TRQ5,window.md,Unique neighbors,Whiteboard p. 76
+AT9,AT8 FM8,front.md,Rank 38,Whiteboard p. 76
+WN3,WN2 WN1 FM7 FM8 FM9 FM10,window.md,Four intermediate ranks,Whiteboard p. 76
+WN6,WN4 WN5 AT9 WN3,window.md,Ranks 27 through 37,Whiteboard p. 76
+WN7,BA5 UN3,window.md,Grouping projections,Whiteboard p. 76
+WN8,XC1 G3,window.md,Two-point omissions,Whiteboard p. 76
+WN9,BA1 LL4 G3,window.md,Tangent angles,Whiteboard p. 77
+WN11,WN1 WN2 WN6 WN7 WN8 WN9 WN10 FM8,window.md,Ranks 27 through 30,Whiteboard p. 77
+WN12,WN11,window.md,Ranks 24 through 26,Whiteboard p. 77
+WN13,WN12,window.md,Ranks 22 and 23,Whiteboard p. 77
+LW1,WN10 WN13 BA7,lowerwin.md,Oriented deletion,Whiteboard p. 78
+AV1,WN5 TRQ5 JE1,means.md,Average starting size,Whiteboard p. 78
+AV2,AV1 TRQ5 AT8,means.md,Trace weights,Whiteboard p. 78
+AV3,AV1 WN5,means.md,Representative ridges,Whiteboard p. 78
+AV4,AV3,means.md,Shared candidates,Whiteboard p. 78
+AV9,AV2 AV4 WN13,means.md,Higher dimensions at ranks 22 through 26,Whiteboard p. 78
+AV5,WN4,means.md,Coordinate norm,Whiteboard p. 78
+AV10,AV9 AV5,means.md,Nine upper bounds,Whiteboard p. 78
+LW2,LW1 AV10,lowerwin.md,Lower ranges for 18 through 21,Whiteboard p. 78
+LW3,FM5 LL5,lowerwin.md,Uniform recursion,Whiteboard p. 78
+LW4,WN2 WN7 WN8,lowerwin.md,Two tangents,Whiteboard p. 78
+LW5,LW2 LW3 LW4,lowerwin.md,Nine more pairs,Whiteboard p. 79
+LW6,LW4,lowerwin.md,Larger exchange,Whiteboard p. 79
+LW8,LW4 LW1,lowerwin.md,Negative slope,Whiteboard p. 79
+LW7,LW3,lowerwin.md,Fourth prefix,Whiteboard p. 79
+LW9,LW8 LW7 WN9,lowerwin.md,Majorization,Whiteboard p. 79
+LW10,LW5 LW6 LW9,lowerwin.md,Six link branches,Whiteboard p. 79
+LW11,LW10,lowerwin.md,Reselecting the vertex,Whiteboard p. 79
+LW13,LW11,lowerwin.md,Six omissions at degree 501,Whiteboard p. 79
+LW12,UN3 LW7,lowerwin.md,Two-clique projection,Whiteboard p. 79
+LW14,LW13 LW12,lowerwin.md,Nine ridges in dimension 28,Whiteboard p. 79
+LW15,LW11,lowerwin.md,Two cuts in dimension 29,Whiteboard p. 79
+LW16,LW14 LW15,lowerwin.md,Medium and large ridges,Whiteboard p. 80
+LW17,LW16,lowerwin.md,Dimension 29,Whiteboard p. 80
+LW18,LW17,lowerwin.md,Rank sixteen in dimensions 24 to 26,Whiteboard p. 80
+LW19,LW18,lowerwin.md,Large cliques and two cuts,Whiteboard p. 80
+LW20,LW19,lowerwin.md,Eleven and twelve points,Whiteboard p. 80
+LW21,LW19 LW20,lowerwin.md,Thirteen points,Whiteboard p. 80
+LW22,LW18 LW12,lowerwin.md,Local losses,Whiteboard p. 80
+LW23,XC1 LW8,lowerwin.md,Concentration,Whiteboard p. 80
+LW24,LW22 LW23,lowerwin.md,Third cut,Whiteboard p. 80
+LW25,LW24,lowerwin.md,Fourteen points,Whiteboard p. 80
+LW26,LW24 LW25,lowerwin.md,Fifteen points,Whiteboard p. 80
+LW27,LW24,lowerwin.md,Sixteen points,Whiteboard p. 81
+AV7,AV4 AT6,means.md,Loss-free steps,Whiteboard p. 81
+AV8,AV7,means.md,Connected designated ridges,Whiteboard p. 81
+AV14,AV2 AV8,means.md,Weighted traversals,Whiteboard p. 81
+AV23,AV14 AV7,means.md,Four common-face cases,Whiteboard p. 81
+AV6,WN7 LL2 UN3,means.md,Component cuts,Whiteboard p. 81
+AV11,AT1 TRQ4 AV3 AV5 AV6,means.md,Weighted squares,Whiteboard p. 81
+AV17,CI5 TRQ2 AV7 AV6 AV10 AV11,means.md,Integer thresholds,Whiteboard p. 81
+AV15,AV9 AV6 WN12,means.md,Boundary dimensions,Whiteboard p. 81
+AV16,AV15 WN7,means.md,Rank 24 in dimension 46,Whiteboard p. 81
+AV18,AV17 AV16,means.md,Ranks 22 and 23,Whiteboard p. 81
+AV19,AV18,means.md,First nine-rank pass,Whiteboard p. 82
+AV12,AV11 AT3 AT2,means.md,Adjacent matching,Whiteboard p. 82
+AV13,AV7 AT6,means.md,Repeated coverage,Whiteboard p. 82
+AV20,AV19 AV12 AV13 AV14,means.md,Matching check,Whiteboard p. 82
+AV21,AV20,means.md,Isolated start,Whiteboard p. 82
+AV22,AV21,means.md,Rank nineteen,Whiteboard p. 82
+AV24,AV23 AV22,means.md,Second pass,Whiteboard p. 82
+AV25,AV24,means.md,Group enumeration,Whiteboard p. 82
+AV26,AV25 AV12,means.md,A fifth class,Whiteboard p. 82
+AV27,AV25 LW4,means.md,Separated pairs,Whiteboard p. 82
+NG1,LW4 AV17 G3 WN7 UN3 LL2,means.md,Original component spectrum,Whiteboard p. 82
+NG2,NG1 AV2 AV14 AV6,means.md,Zero net correction,Whiteboard p. 83
+AV28,AV26 AV27 NG2,means.md,Seven boundary dimensions,Whiteboard p. 83
+AV29,AV13 AV12 AT3,means.md,Matching projection,Whiteboard p. 83
+AV30,AV27 AV23,means.md,Half weights,Whiteboard p. 83
+AV31,AV28 AV29 AV30,means.md,Final high ends,Whiteboard p. 83
+Mid,LW20 LW21 LW25 LW26 LW27 AV31,finish.md,Joining intervals,Whiteboard p. 84
+LW28,LW24 LW27,lowerwin.md,Two exchanges,Whiteboard p. 84
+LW29,LW28,lowerwin.md,Large-clique cuts,Whiteboard p. 84
+LW30,LW29 LW26 LW28,lowerwin.md,Rank fifteen in dimensions 24 and 25,Whiteboard p. 84
+AV32,AV31,means.md,Upper endpoints,Whiteboard p. 84
+EF1,AV5 WN4,finish.md,Mean spectral loss,Whiteboard p. 84
+EF2,AV12 AV11,finish.md,Matching constants,Whiteboard p. 84
+EF3,AV21 AV3 AV5,finish.md,Facewise rounding,Whiteboard p. 84
+EF4,AV32 EF1 EF2 EF3 LW30,finish.md,Two dimensions per rank,Whiteboard p. 84
+EF5,EF4 AT2 UB5,finish.md,Fixed designation count,Whiteboard p. 84
+EF7,EF5 WN4,finish.md,Negative-clique vector,Whiteboard p. 84
+EF8,EF1 EF7,finish.md,Two mean bounds,Whiteboard p. 85
+EF6,EF5 AV23,finish.md,Common-face penalty,Whiteboard p. 85
+EF9,EF8 EF6,finish.md,Negative-clique sizes,Whiteboard p. 85
+EF10,EF3 AV26 AV14,finish.md,Several isolated ridges,Whiteboard p. 85
+EF11,EF10,finish.md,Overlap of loss sets,Whiteboard p. 85
+EF12,EF11 AV6,finish.md,Cyclic pairing,Whiteboard p. 85
+EF13,EF12,finish.md,Small components,Whiteboard p. 85
+EF14,EF9 EF13 AV17 AV28 AV31,finish.md,Exhausting the alternatives,Whiteboard p. 85
+EF15,EF14,finish.md,First three pairs,Whiteboard p. 85
+EF16,EF15,finish.md,Rank fifteen,Whiteboard p. 85
+EF17,EF16,finish.md,Rank fourteen,Whiteboard p. 85
+EF18,EF17,finish.md,Rank thirteen,Whiteboard p. 85
+End,Mid LW30 AV32 EF18,finish.md,Exhaustion,Whiteboard p. 86
+Lew,G1 G2 G3 G4 P267 Graph High D23 K1 K2 K3 K4 K5 K6 K7 K8 K9 K10 K11 K12 End,finish.md,Returning to the original spectrum,Whiteboard p. 86

@@ -1,0 +1,7 @@
+{
+  "file": "weighted5.py",
+  "sha256": "2b07cc95fe0d0f4042fdfebd3219ba798cb975ca27bee5b11b359754bc23ce79",
+  "exit": 0,
+  "seconds": 0.49,
+  "stdout": "positive [18, 4, 8] 1/166\r\nnegative [30, 0, 0] 13421/9296\r\nproper [18, 4, 8] 1987/464800\r\n"
+}

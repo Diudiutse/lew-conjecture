@@ -1,0 +1,7 @@
+{
+  "file": "compcut.py",
+  "sha256": "3b5b1fa454b281f91da1f1147b699610905fbc05cdd48020a97a455972259237",
+  "exit": 0,
+  "seconds": 3.76,
+  "stdout": "10 198\r\n11 248\r\n12 294\r\n13 352\r\n14 410\r\n15 468\r\n16 516\r\n17 564\r\n18 612\r\n19 660\r\nlarge ok\r\n"
+}

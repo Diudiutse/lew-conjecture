@@ -1,0 +1,7 @@
+{
+  "file": "lowR.py",
+  "sha256": "eec442a783dda1b99f3adc93f5b6c8ff96cebf5a4b055f48b4c185628c19d4c2",
+  "exit": 0,
+  "seconds": 107.26,
+  "stdout": "10 Counter({'angle': 4511, 'split': 2860, 'tail': 60, 'clique': 15})\r\n11 Counter({'angle': 4122, 'tail': 383, 'split': 162, 'clique': 13})\r\n12 Counter({'angle': 2773, 'tail': 400, 'clique': 8, 'split': 2})\r\n11 Counter({'angle': 2746, 'split': 947, 'tail': 60, 'clique': 18})\r\n12 Counter({'angle': 2699, 'tail': 142, 'split': 29, 'clique': 7})\r\n"
+}

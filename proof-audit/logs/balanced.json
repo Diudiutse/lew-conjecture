@@ -1,0 +1,7 @@
+{
+  "file": "balanced.py",
+  "sha256": "129538ef69b8e214f6a366961b0e74037bfbcc3e4bf11734848cb959e54103aa",
+  "exit": 0,
+  "seconds": 0.1,
+  "stdout": "[(Fraction(1, 5), Fraction(33, 50)), (Fraction(3, 10), Fraction(139, 200)), (Fraction(2, 5), Fraction(73, 100)), (Fraction(1, 2), Fraction(763, 1000)), (Fraction(3, 5), Fraction(4, 5))] [Fraction(103, 1280), Fraction(9, 160), Fraction(363, 160), Fraction(863, 120), Fraction(1193, 240), Fraction(1, 1)]\r\n"
+}

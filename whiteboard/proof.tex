@@ -1,0 +1,528 @@
+\noindent{\small\color{sea}\sffamily SPECTRAL COMBINATORICS\quad / \quad PROOF WHITEBOARD}\par
+\vspace{4mm}
+\noindent{\LARGE\bfseries\color{ink}Partial sums of up-Laplacian eigenvalues}\par
+\vspace{2mm}
+\noindent{\large Lew's Conjecture 1.5 for finite simplicial complexes}\par
+\medskip
+Let $X$ be a finite simplicial complex and let $f_i(X)$ denote the number of its $i$-simplices. Choose one orientation of each simplex. Equip each real chain space with the inner product for which the resulting basis is orthonormal. Write
+\[
+ \partial_{r_0}\colon C_{r_0}(X;\mathbb R)\longrightarrow C_{r_0-1}(X;\mathbb R),
+ \qquad L^\uparrow_{r_0-1}=\partial_{r_0}\partial_{r_0}^{\mathsf T}.
+\]
+\begin{thm}\label{main}
+If $2\le r_0\le\dim X$, then for every $1\le\ell\le f_{r_0-1}(X)$,
+\begin{equation}\label{target}
+ \boxed{\displaystyle\sum_{i=1}^{\ell}\lambda_i(L^\uparrow_{r_0-1})
+ \le f_{r_0}(X)+r_0\ell+\binom{\ell}{2}.}
+\end{equation}
+\end{thm}
+\paragraph{Conventions.}
+List the eigenvalues of a real symmetric matrix in nonincreasing order, with multiplicity. For an $n\times n$ matrix $M$ and $0\le j\le n$, write
+\[
+ S_j(M)=\sum_{i=1}^j\lambda_i(M),\qquad
+ T_j(M)=\sum_{i=1}^j\max\{\lambda_i(M),0\}.
+\]
+Empty sums are zero. The superscript $\mathsf T$ denotes transpose. For real $x$ we use $\binom{x}{2}=x(x-1)/2$.
+\paragraph{Why shift the spectrum?}
+Each column of the boundary matrix has exactly $r_0+1$ nonzero entries, each of absolute value one. Passing to the column Gram matrix and subtracting $r_0 I$ makes every diagonal entry equal to $1$. This absorbs $r_0\ell$ in \eqref{target} and lets us delete common vertices without changing the shifted matrix.
+
+\paragraph{Strategy.}
+At a fixed dimension, a violation at any prefix length implies a violation at some length at most $267$. We then choose a new family at the first failing length. Bounds on this length and on the reduced dimension leave just $3\times9$ pairs to check. Green identifiers refer to the supporting results in the appendix.
+
+\section{From the boundary map to a family of sets}
+Let $\F$ consist of $m$ distinct $d$-sets, with $m>0$. Call the sets faces and their subsets of size $d-1$ ridges. Index the rows of the boundary matrix $D$ by ridges and the columns by faces. For $F=[v_1,\ldots,v_d]$,
+\[
+ De_F=\sum_{i=1}^d(-1)^{i-1}
+ [v_1,\ldots,\widehat v_i,\ldots,v_d].
+\]
+Express each term in the chosen row orientation. Put $r=d-1$ and $N=D^{\mathsf T}D-rI_m$. Initially $d=r_0+1$. After deleting common vertices, $r$ denotes the reduced dimension.
+\begin{lem}\label{translation}
+Fix $d$. To obtain the original spectral bound for all such families it suffices to prove
+\begin{equation}\label{prefix}
+ T_j(N)\le m+\binom j2 \qquad(1\le j\le m).
+\end{equation}
+Conversely, the downward closure of a family violating \eqref{prefix} violates the original bound in the corresponding dimension.
+\end{lem}
+\begin{proof}
+If $D^{\mathsf T}Dx=\mu x$ and $\mu>0$, then
+\[
+ DD^{\mathsf T}(Dx)=\mu Dx,\qquad
+ \mu^{-1}D^{\mathsf T}(Dx)=x.
+\]
+Interchanging $D$ and $D^{\mathsf T}$ gives the inverse correspondence. Thus the positive eigenvalues agree with multiplicities. Put $h=\min(\ell,\operatorname{rank}D)$. For $X$, take all its $r_0$-simplices as the columns of $D$. Extra zero rows do not affect the positive spectrum. Hence
+\begin{align*}
+ S_\ell(DD^{\mathsf T})
+ &=\sum_{i=1}^{h}(r_0+\lambda_i(N)) \why{positive spectra agree}\\
+ &\le r_0h+T_h(N) \why{discard negative terms}\\
+ &\le r_0h+m+\binom h2 \why{by \eqref{prefix}}\\
+ &\le r_0\ell+m+\binom\ell2. \why{$h\le\ell$}
+\end{align*}
+Suppose \eqref{prefix} fails at $j$ and exactly $q$ of the first $j$ eigenvalues are positive. Then $1\le q\le\operatorname{rank}D$ and
+\begin{align*}
+ S_q(DD^{\mathsf T})
+ &=rq+T_j(N) \why{sum the $q$ positive terms}\\
+ &>rq+m+\binom j2 \why{failure of \eqref{prefix}}\\
+ &\ge rq+m+\binom q2. \why{$q\le j$}
+\end{align*}
+Taking the downward closure adds no $d$-sets, so this gives the claimed counterexample.
+\end{proof}
+
+\paragraph{Signs and common vertices.}
+Two distinct faces $F,G$ share a ridge precisely when $|F\cap G|=d-1$. Their only common ridge is then $F\cap G$. Thus
+\begin{align*}
+ N_{FF}&=\sum_{R\subset F,\ |R|=d-1}D_{RF}^2-r=d-r=1,\\
+ N_{FG}&=\sum_{R\subset F\cap G,\ |R|=d-1}D_{RF}D_{RG}
+ =\begin{cases}D_{F\cap G,F}D_{F\cap G,G},&|F\cap G|=d-1,\\0,&|F\cap G|<d-1.\end{cases}
+\end{align*}
+We call two faces sharing a ridge adjacent. Reorienting columns conjugates $N$ by a diagonal sign matrix. To adjoin a new common vertex $v$, put $v$ first in each face. List the old faces first among the rows, then the ridges containing $v$. Keep the original column order. This gives
+\begin{align}
+ D'&=\begin{pmatrix}I_m\\-D\end{pmatrix}
+ \why{deleting the first vertex gives the old face}\notag\\
+ (D')^{\mathsf T}D'-(r+1)I_m
+ &=\begin{pmatrix} I_m&-D^{\mathsf T}\end{pmatrix}
+ \begin{pmatrix}I_m\\-D\end{pmatrix}-(r+1)I_m
+ =N.\label{cone}
+\end{align}
+We may therefore delete common vertices one at a time and restore them later. For a family of singletons use the empty face as the only row. Then $N$ is the all-ones matrix and $T_j=m$. A single face satisfies \eqref{prefix} directly.
+
+\hypertarget{external}{}\paragraph{The graph case.}
+A family of distinct two-element sets defines a simple graph $G$. Here $DD^{\mathsf T}$ is the graph Laplacian. Let $q>0$ be the number of positive terms among the first $j$ eigenvalues of $N$. By \href{https://arxiv.org/pdf/2606.12197\#page=2}{Kothari and Tudose, Theorem 3.1},
+\begin{align*}
+ T_j(N)&=S_q(DD^{\mathsf T})-q \why{$r=1$}\\
+ &\le m+\binom{q+1}{2}-q \why{graph bound, $q\le |V(G)|$}\\
+ &=m+\binom q2\le m+\binom j2.
+\end{align*}
+If $q=0$, the left side is zero. We may henceforth assume $r\ge2$ after reduction.
+
+\section{Why a first failure must occur by rank 267}
+We use rank $k$ for the length of a spectral prefix. At the original face size, suppose \eqref{prefix} fails. Choose a violating family with the fewest faces $m$. For this family define
+\[
+ b_j=S_j(N)-m-\binom j2\qquad(0\le j\le m).
+\]
+Let $k$ be the least index maximizing $b_j$. Truncation at the last positive term, as in Lemma~\ref{translation}, gives $\max_j b_j>0$. Since $b_0=-m$ and $b_m=-\binom m2$, we have $1\le k<m$ and
+\begin{equation}\label{peak}
+ \begin{aligned}
+ \lambda_k-(k-1)&=b_k-b_{k-1}>0 \why{first maximizer}\\
+ \lambda_{k+1}-k&=b_{k+1}-b_k\le0. \why{maximality}
+ \end{aligned}
+\end{equation}
+By minimality of $m$, every proper subfamily satisfies \eqref{prefix} at every rank. Equation~\eqref{cone} preserves this property under reduction.
+
+\begin{lem}\label{cut}
+Let $P$ project orthogonally onto a span of $k$ orthonormal eigenvectors of $N$ for its $k$ largest eigenvalues. Split the family at a vertex into nonempty classes $A$ and $B$ of faces avoiding and containing the vertex, respectively. In this order write
+\[
+ N=\begin{pmatrix}N_A&C\\C^{\mathsf T}&N_B\end{pmatrix},
+ \qquad P=\begin{pmatrix}P_A&Z\\ Z^{\mathsf T}&P_B\end{pmatrix}.
+\]
+Put $a=\tr P_A,\ b=\tr P_B,\ T=\tr(Z^{\mathsf T}C)$. Then
+\begin{equation}\label{cross}
+ a+b=k,\qquad 2T>ab-\tfrac14.
+\end{equation}
+\end{lem}
+\begin{proof}
+Consider a proper subfamily $U$ and estimate $\tr(P_U N_U)$. Write $x=\tr P_U=i+\theta$, where $i=\lfloor x\rfloor$ and $0\le\theta<1$. Since $0\preceq P_U\preceq I$, the diagonal entries $w_j$ of $P_U$ in an eigenbasis of $N_U$ belong to $[0,1]$ and sum to $x$. Moving weight from a smaller to a larger eigenvalue cannot decrease the trace. Thus
+\begin{align}
+ \tr(P_U N_U)
+ &=\sum_jw_j\lambda_j(N_U)\notag\\
+ &\le(1-\theta)S_i(N_U)+\theta S_{i+1}(N_U)
+ \why{fill the first $i$ positions}\notag\\
+ &\le |U|+(1-\theta)\binom i2+\theta\binom{i+1}2
+ \why{by \eqref{prefix} on $U$}\notag\\
+ &=|U|+\binom x2+\tfrac12\theta(1-\theta)\notag\\
+ &\le |U|+\binom x2+\tfrac18. \label{interp}
+\end{align}
+When $i=|U|$, omit the next term, whose coefficient is zero. For $i=0$ use $S_0=0\le |U|$.
+
+Since $P$ has rank $k$, $a+b=\tr P=k$. Block multiplication gives
+\[
+ PN=\begin{pmatrix}
+ P_A N_A+ZC^{\mathsf T}&P_A C+ZN_B\\
+ Z^{\mathsf T}N_A+P_B C^{\mathsf T}&Z^{\mathsf T}C+P_B N_B
+ \end{pmatrix}.
+\]
+Consequently,
+\begin{align*}
+ 2T&=S_k(N)-\tr(P_A N_A)-\tr(P_B N_B)
+ \why{$\tr(ZC^{\mathsf T})=T$}\\
+ &>m+\binom k2-\tr(P_A N_A)-\tr(P_B N_B)
+ \why{$b_k>0$}\\
+ &\ge\binom k2-\binom a2-\binom b2-\tfrac14
+ \why{by \eqref{interp} twice, $|A|+|B|=m$}\\
+ &=ab-\tfrac14. \why{$a+b=k$}
+\end{align*}
+\end{proof}
+
+\begin{lem}\label{rank}
+At fixed face size, if \eqref{prefix} fails, then it fails at some rank at most $267$.
+\end{lem}
+\begin{proof}
+Suppose the maximizing rank above satisfies $k\ge268$. For each vertex $v$ put
+\[
+ a_v=\sum_{F\not\ni v}P_{FF},\qquad b_v=\sum_{F\ni v}P_{FF},
+ \qquad q=\frac{51}{4}\frac{k-1}{267}.
+\]
+The layer estimates \nd{PV1}--\nd{PV10} give the following alternative. If $\min(a_v,b_v)\le q$ for every vertex, collect the vertices with omission trace at most $q$. Group faces according to their differences from this set. Summing the bounds in \nd{PV10} gives
+\[
+ \tr(PN)\le m+k\frac{k-1}{2}=m+\binom k2,
+\]
+contradicting $b_k>0$. Thus Lemma~\ref{cut} applies with $a,b>q$. Put $K=268,\ q_0=51/4,\ u=q_0(1-q_0/K)$. Then
+\begin{align*}
+ \frac{ab}{k}&=\frac{a(k-a)}{k}\\
+ &\ge q_0(1-q_0/k) \why{concavity on $[q_0,k-q_0]$}\\
+ &\ge u. \why{$k\ge K$}
+\end{align*}
+Substitution in \eqref{cross} yields
+\begin{align}
+ \frac{T}{\sqrt{kab}}
+ &>\tfrac12\left(1-\frac1{4ab}\right)\sqrt{\frac{ab}{k}}
+ \why{by \eqref{cross}}\notag\\
+ &\ge\tfrac12\left(1-\frac1{4Ku}\right)\sqrt u
+ \why{$ab\ge ku\ge Ku$}\notag\\
+ &\ge\frac{907200185327411}{520710000000000}.
+ \why{\nd{PC8}, square both positive sides}\label{lower}
+\end{align}
+The rational comparisons in \nd{PW7} bound the same ratio strictly below the last term of \eqref{lower} using \nd{PW6}. The subdivision retains both halves of every interval and all quadrants meeting the feasible set. The check covers $1012$ rectangles and $1269$ threshold subintervals. Floating-point arithmetic only suggests points of tangency. Each must pass the exact tests of \nd{PW6}. This contradiction gives $k\le267$.
+\end{proof}
+\paragraph{Choosing the family anew.}
+In the original dimension, minimize the failing length $k$ first, then minimize the number of faces and finally maximize $T_k$. The last maximum exists since relabeling uses at most $dm$ vertices. Lemma~\ref{rank} gives $k\le267$. This time we obtain
+\begin{align}
+ \max(0,\lambda_k)&=T_k(N)-T_{k-1}(N)\notag\\
+ &>m+\binom k2-\left(m+\binom{k-1}2\right)
+ \why{first failure}\notag\\
+ &=k-1.\label{first}
+\end{align}
+In particular $S_k=T_k$. We no longer use the second line of \eqref{peak}. Any improvement in the reduced dimension, in this same order of priorities, would lift by \eqref{cone} to an improvement in the original dimension.
+
+\paragraph{Connectivity.}
+Suppose the face adjacency graph has $s\ge2$ components with matrices $N_i$ and sizes $m_i$. Of the first $k$ eigenvalues of the direct sum let $k_i$ come from block $i$. Then
+\begin{align*}
+ T_k(N)&=\sum_{i=1}^s T_{k_i}(N_i) \why{positive by \eqref{first}}\\
+ &\le\sum_{i=1}^s\left(m_i+\binom{k_i}{2}\right)
+ \why{proper subfamilies, $k_i\le k$}\\
+ &=m+\binom k2-\sum_{1\le i<j\le s}k_i k_j
+ \why{$\sum_i k_i=k$}\\
+ &\le m+\binom k2.
+\end{align*}
+This contradicts the choice of the family, so its adjacency graph is connected.
+
+\section{Local spectral bounds and omitted faces}
+The degree of a ridge $R$ is the number of faces containing $R$. Let $p$ be the largest ridge degree. We first relate $p$ to the largest eigenvalue. We then use the number of faces missing a vertex to restrict the first failing rank.
+
+\begin{lem}\label{inv}
+For every nonempty family,
+\[
+ \lambda_1(N)\le\frac{p+\sqrt{(p-2)^2+8(m-1)}}{2}.
+\]
+\end{lem}
+\begin{proof}
+Put $M=N-I$ and $\lambda=\lambda_1(M)$. If the bound fails, then
+\begin{align}
+ \lambda(\lambda-p+1)
+ &=\lambda(\lambda-p+2)-\lambda\notag\\
+ &>2(m-1)-\lambda \why{square the strict reverse inequality}\notag\\
+ &\ge m-1. \why{absolute row sums at most $m-1$}\label{biglambda}
+\end{align}
+Thus $\lambda>p-1$. Choose an eigenvector for $\lambda$ and normalize a coordinate of largest modulus to $x_X=1$. Orient the neighbors so that $M_{XF}=1$ for each neighbor. Write the neighbors as
+$F_{ij}=(X\setminus\{i\})\cup\{j\}$. Let $E$ be the set of occupied cells and let $a=|E|$. Then
+\[
+ \lambda=\sum_{(i,j)\in E} x_{F_{ij}}\le a.
+\]
+Two cells in a row share a ridge with $X$, so the product of the three signs is positive. Two cells in a column lie with $X$ in a single $(d+1)$-set. Its induced orientations and the identity $\partial^2=0$ give a negative product. Thus the principal block on the neighbors is
+\[
+ H=\sum_i u_iu_i^{\mathsf T}-\sum_j v_jv_j^{\mathsf T},
+\]
+where $u_i,v_j$ indicate row $i$ and column $j$ in $E$. The rows have disjoint supports of size at most $p-1$, so $H\preceq(p-1)I$.
+
+For $t\ge\lambda$ let $w=(tI-H)^{-1}\mathbf1$ and put
+\[
+ A_i=1+\sum_{j:(i,j)\in E}w_{ij},\qquad
+ B_j=\sum_{i:(i,j)\in E}w_{ij}.
+\]
+Let $r_i,c_j$ denote the row and column sizes. Summing $t w_{ij}=A_i-B_j$ over rows and columns gives
+\begin{equation}\label{lines}
+ (t-r_i)A_i=t-\sum_{j:(i,j)\in E}B_j,\qquad
+ (t+c_j)B_j=\sum_{i:(i,j)\in E}A_i.
+\end{equation}
+As $t\to\infty$, $A_i\to1$. Decrease $t$ toward $\lambda$. At a first zero of some $A_i$, all the $A_i$ are nonnegative. Equation~\eqref{lines} gives $B_j\ge0$ and then $A_i\le t/(t-p+1)$. Therefore
+\begin{align*}
+ \sum_j B_j&=\sum_j\frac{\sum_{i:(i,j)\in E} A_i}{t+c_j}
+ \why{by \eqref{lines}}\\
+ &\le \sum_j\frac{c_j}{t-p+1}
+ =\frac{a}{t-p+1} \why{each cell belongs to one column}\\
+ &<t. \why{by \eqref{biglambda}, $a\le m-1$}
+\end{align*}
+This contradicts the equation for that row in \eqref{lines}. Hence $A_i>0$ throughout. Applying \eqref{lines} again puts both $A_i$ and $B_j$ in $[0,t/(t-p+1)]$.
+
+Extend $w_{ij}=(A_i-B_j)/t$ to missing cells. A face $Y$ two exchanges from $X$ determines the deleted elements $i,i'$ and the inserted elements $j,j'$. Only the four corresponding cells can be intermediates. Two in one row form a negative triangle with $Y$, whereas two in one column share a ridge with $Y$. Combining these signs with the signs at $X$ gives alternating signs along each row and column. Up to a common sign the completed sum is
+\[
+ w_{ij}-w_{ij'}-w_{i'j}+w_{i'j'}
+ =\frac{(A_i-B_j)-(A_i-B_{j'})-(A_{i'}-B_j)+(A_{i'}-B_{j'})}{t}=0.
+\]
+With three cells present the sum is the negative of the missing term. With at most two cells use the triangle inequality. Thus the absolute contribution from each $Y$ is at most $2/(t-p+1)$.
+
+Set $t=\lambda$. Order the coordinates by $X$, its neighbors and the remaining faces. Write $x_E,x_*$ for the last two blocks and $C$ for their cross block. The neighbor equation reads $(\lambda I-H)x_E=\mathbf1+Cx_*$. Hence
+\begin{align*}
+ \lambda&=\mathbf1^{\mathsf T}x_E=w^{\mathsf T}(\mathbf1+Cx_*)\\
+ &\le \frac{a+2(m-1-a)}{\lambda-p+1}
+ \why{four-cell cancellation, $|x_Y|\le1$}\\
+ &\le\frac{2(m-1)-\lambda}{\lambda-p+1}. \why{$a\ge\lambda$}
+\end{align*}
+Thus $\lambda(\lambda-p+2)\le2(m-1)$, contradicting the assumption.
+\end{proof}
+
+\subsection{Elimination in the link block}
+In a family chosen at the first failing rank fix a vertex $v$ present in some but not all faces. Put
+\[
+ L=\{F\setminus\{v\}:v\in F\in\F\},\qquad
+ Y=\{F\in\F:v\notin F\},\qquad s=|L|,\quad t=|Y|.
+\]
+Thus $s+t=m$. List faces containing $v$ first and orient them with $v$ first. Let $D_L,D_Y$ be the boundary matrices of the two families. The coordinate inclusion $J$ embeds vectors indexed by $L$ into vectors on ridges avoiding $v$, filling unused positions with zeros. Order rows by ridges avoiding $v$ followed by those containing it. Then
+\begin{align*}
+ D&=\begin{pmatrix}J&D_Y\\-D_L&0\end{pmatrix},\\
+ N&=\begin{pmatrix}J^{\mathsf T}&-D_L^{\mathsf T}\\D_Y^{\mathsf T}&0\end{pmatrix}
+ \begin{pmatrix}J&D_Y\\-D_L&0\end{pmatrix}-rI\\
+ &=\begin{pmatrix}D_L^{\mathsf T}D_L-(r-1)I&C\\ C^{\mathsf T}&N_Y\end{pmatrix},
+ \qquad C=J^{\mathsf T}D_Y.
+\end{align*}
+Put $A=D_LD_L^{\mathsf T}-(r-1)I$, $U=D_LC$ and $H=C^{\mathsf T}C$. Take $z\ge k-1$ and $h=z+r-1>0$. Consider
+\[
+ \begin{pmatrix}
+ -hI&\sqrt h D_L&0\\
+ \sqrt h D_L^{\mathsf T}&-hI&C\\
+ 0&C^{\mathsf T}&N_Y-zI
+ \end{pmatrix}.
+\]
+In taking the Schur complement of the first or the second diagonal block, respectively, we subtract
+\[
+ -\frac1h\binom{\sqrt h D_L^{\mathsf T}}{0}
+ \begin{pmatrix}\sqrt h D_L&0\end{pmatrix},
+ \qquad
+ -\frac1h\binom{\sqrt h D_L}{C^{\mathsf T}}
+ \begin{pmatrix}\sqrt h D_L^{\mathsf T}&C\end{pmatrix}.
+\]
+Both eliminated blocks are negative definite. The resulting matrices $N-zI$ and
+\[
+ M(h^{-1/2})-zI,\qquad
+ M(u)=\begin{pmatrix}A&uU\\uU^{\mathsf T}&N_Y+u^2H\end{pmatrix}
+\]
+therefore have the same positive inertia and nullity.
+
+Let $F(u,z)=T_k(M(u)-zI)$, padding with zeros if needed. This is the maximum trace pairing with an orthogonal projection of rank at most $k$. Each pairing is convex in $u$ since $H\succeq0$. Reversing signs on the first block sends $u$ to $-u$. Thus $F$ is even and convex in $u$, hence nondecreasing for $u\ge0$. Set $u(z)=(z+r-1)^{-1/2}$ and $n(z)=\min(k,\#\{i:\lambda_i(N)>z\})$.
+On any closed interval disjoint from the spectrum of $N$, the moving matrix $M(u(z))-zI$ has spectrum uniformly separated from zero. Take a positive step $\delta$ shorter than that separation, with both endpoints in the interval. Then
+\begin{align*}
+ F(u(z+\delta),z+\delta)
+ &\le F(u(z),z+\delta) \why{$u(z+\delta)\le u(z)$}\\
+ &= F(u(z),z)-\delta n(z). \why{no positive term crosses zero}
+\end{align*}
+Sum the increments and extend to the spectral endpoints by continuity. By \eqref{first} and equality of positive inertia, both matrices at the initial threshold have at least $k$ eigenvalues above $k-1$ before shifting. In the remainder of this section $p=r+k-2$ denotes the elimination denominator. Hence
+\begin{align}
+ S_k(M(p^{-1/2}))-k(k-1)
+ &\ge\int_{k-1}^{\infty}n(z)\,dz\notag\\
+ &=\sum_{i=1}^k\int_{k-1}^\infty\mathbf1_{\{\lambda_i(N)>z\}}\,dz
+ \why{sum the indicators first}\notag\\
+ &=S_k(N)-k(k-1). \why{by \eqref{first}}\label{inertia}
+\end{align}
+
+\subsection{How many faces must a vertex miss?}
+We reduce \eqref{inertia} to a check on integers. Assume $k\ge6$ and keep $p=r+k-2$. For a positive integer $T$ we can prove $t\ge T+1$ by ruling out $1\le t\le T$.
+
+Take a projection onto a leading $k$-dimensional eigenspace of $M(p^{-1/2})$, and let $c$ be its trace on the first block. Choose $0\le j<k$ with $j\le c\le j+1$. The positive spectrum of $A$ agrees with that of the shifted link matrix. Coning the link back gives a proper subfamily. The linear interpolation in \eqref{interp} bounds the first contribution by $s+\binom j2+j(c-j)$. Beyond the size of the link we may pad with zeros and use monotonicity of the bound. Splitting $jI$ from the second block contributes $j(k-c)$. The remaining allowance is
+\begin{align*}
+ m+\binom k2-\left[s+\binom j2+j(c-j)+j(k-c)\right]
+ &=t+\binom k2-\binom j2-j(k-j)\\
+ &=t+\binom{k-j}{2}.
+\end{align*}
+It therefore suffices to bound the sum of all positive eigenvalues of
+\[
+ W=\begin{pmatrix}0&V\\V^{\mathsf T}&B\end{pmatrix},
+ \qquad V=U/\sqrt p,\quad B=N_Y-jI+H/p .
+\]
+
+Let $Q$ be the positive spectral projection of $W$. Choose an orthonormal eigenbasis $e_i$ of $Q_{22}$ with eigenvalues $w_i$. Write $b_i=e_i^{\mathsf T}Be_i$. Then
+\begin{align*}
+ \|Q_{12}e_i\|^2
+ &=e_i^{\mathsf T}(Q_{22}-Q_{22}^2)e_i
+ \why{lower right block of $Q^2=Q$}\\
+ &=w_i(1-w_i).
+\end{align*}
+Hence
+\begin{align}
+ \tr(QW)
+ &=\sum_{i=1}^t\left(w_i b_i+2\langle Q_{12}e_i,Ve_i\rangle\right)\notag\\
+ &\le\sum_{i=1}^t\left(w_i b_i+2\sqrt{w_i(1-w_i)}\|Ve_i\|\right)
+ \why{Cauchy--Schwarz}\notag\\
+ &\le\frac12\sum_{i=1}^t\left(b_i+\sqrt{b_i^2+4\|Ve_i\|^2}\right)
+ \why{two-dimensional Rayleigh bound}\notag\\
+ &\le\frac12\left(\tr B+\sqrt{t(\tr B^2+4\|V\|_F^2)}\right).
+ \why{$\sum b_i^2\le\tr B^2$ and Cauchy--Schwarz}\label{blockbound}
+\end{align}
+The two-dimensional matrix is $\left(\begin{smallmatrix}0&\|Ve_i\|\\\|Ve_i\|&b_i\end{smallmatrix}\right)$ and the unit vector is $(\sqrt{1-w_i},\sqrt{w_i})^{\mathsf T}$.
+
+Write $\binom{I}{2}$ for the set of two-element subsets of $I$. For $F\in Y$ let $I_F=\{R\in L:R\subset F\}$, $h_F=|I_F|$ and $\bar h=t^{-1}\sum_{F\in Y}h_F$. In $U=D_LC$ the boundaries of two selected ridges of the same face meet in exactly one coordinate. Their contributions there have opposite signs by $\partial^2=0$. Thus
+\begin{align*}
+ \|Ue_F\|^2
+ &=\left\|\sum_{R\in I_F} C_{RF}D_Le_R\right\|^2\\
+ &=\sum_{R\in I_F}r-2\sum_{\{R,R'\}\in\binom{I_F}2}1
+ \why{sum over unordered ridge pairs}\\
+ &=rh_F-2\binom{h_F}{2}=h_F(r+1-h_F).
+\end{align*}
+Here $e_F$ is the standard basis vector. Two distinct faces share at most one ridge, so $|B_{FG}|\le1+1/p$ for $F\ne G$. Put $b=1-j+\bar h/p$. Then
+\begin{align*}
+ \frac{\tr B^2+4\|V\|_F^2}{t}
+ &\le\frac1t\sum_{F\in Y}
+ \left[\left(1-j+\frac{h_F}p\right)^2+\frac{4h_F(r+1-h_F)}p\right]\\
+ &\hspace{2em}+(t-1)(1+1/p)^2
+ \why{$t(t-1)$ off-diagonal entries}\\
+ &\le b^2+\frac{4\bar h(r+1-\bar h)}p+(T-1)(1+1/p)^2 .
+ \why{$p^{-2}-4p^{-1}<0$, $t\le T$}
+\end{align*}
+Set $x=1+\binom{k-j}{2}/T$. Since $0\le\bar h\le r+1\le p$, we have $2x-b\ge0$. To bound the right side of \eqref{blockbound} by $tx$ we may compare the square of the normalized radical with $(2x-b)^2$. The difference satisfies
+\begin{align*}
+ &(2x-b)^2-b^2-\frac{4\bar h(r+1-\bar h)}p-(T-1)(1+1/p)^2\\
+ &\quad=4x(x+j-1)-\frac{4\bar h(r+1+x-\bar h)}p-(T-1)(1+1/p)^2\\
+ &\quad\ge 4x(x+j-1)-\frac{(r+1+x)^2}p-(T-1)(1+1/p)^2 .
+ \why{complete the square}
+\end{align*}
+Consequently, if for all $0\le j<k$ we have
+\begin{equation}\label{omit}
+ 4x(x+j-1)\ge\frac{(r+1+x)^2}p+(T-1)(1+1/p)^2,
+\end{equation}
+then $\tr(QW)\le tx\le t+\binom{k-j}2$. Equation~\eqref{inertia} gives $S_k(N)\le m+\binom k2$, a contradiction.
+
+\paragraph{Checking a full interval of dimensions.}
+Fix $k,j,T$. Then $r+1+x=p+3-k+x$. The right side of \eqref{omit} expands to
+\[
+ p+2(3-k+x)+T-1+
+ \frac{(3-k+x)^2+2(T-1)}p+\frac{T-1}{p^2}.
+\]
+This is convex for $p>0$, so only the endpoints of the dimension interval need checking. Set $i=k-j$ and $X_i=2T+i(i-1)=2Tx$. Multiply the left side of \eqref{omit} minus its right side by $4(pT)^2$ to obtain the integer
+\begin{align*}
+ &4X_i\bigl(X_i+2(k-i-1)T\bigr)p^2\\
+ &\qquad-p\bigl(2(r+1)T+X_i\bigr)^2-4(T-1)\bigl((p+1)T\bigr)^2 .
+\end{align*}
+The function \texttt{gap} in \hyperlink{comit}{\texttt{omit.py}} takes the minimum over $1\le i\le k$. Minimizing further over $6\le k\le267$ and the two endpoints in each row gives
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Dimension range&$T$&Minimum&Attained at $(k,r)$\\\midrule
+$2\le r\le k$ &$3k-12$&$50520$&$(6,2)$\\
+$2\le r\le2k$ &$2k-6$&$46320$&$(6,12)$\\
+$2\le r\le3k$ &$k-4$&$5616$&$(6,18)$\\\bottomrule
+\end{tabular}
+\end{center}
+The rows give $t\ge3k-11,\,2k-5,\,k-3$, respectively. In \nd{BA3}, for example, $R<2k$ puts $2,R,R+1$ within the second row.
+
+
+\section{Exhausting the parameter ranges}
+Throughout this section $k,r$ refer to the same extremal family at its first failing rank and reduced dimension. Write $[a,b]_{\mathbb Z}=\{a,a+1,\ldots,b\}$. Each row points to the corresponding estimates and finite checks.
+
+\subsection{Alternating rank and dimension}
+The absolute row sum bound $\lambda_1(N)\le m$ rules out rank one. For small ranks we combine Lemma~\ref{inv} with face deletion, ridge cliques and trace estimates. The table orders the conclusions so that all inputs to each induction step are already available.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Excluded range & Proof steps & Necessary condition\\\midrule
+$1\le k\le5$ &\nd{K1}, \nd{K2}, \nd{K3}, \nd{K4}, \nd{K5}&$6\le k\le267$\\
+$r=2,3$ or $r\le k-7$ &\nd{Dmin}& $r\ge4,\ k\le r+6$\\
+$4\le r\le13$ &\nd{D4}--\nd{D13}& $r\ge14$\\
+$6\le k\le8$ &\nd{K6}, \nd{K7}, \nd{K8}& $k\ge9$\\
+$r=14,15$ &\nd{D14}, \nd{D15}& $r\ge16$\\
+$k=9,10$ &\nd{K9}, \nd{K10}& $k\ge11$\\
+$r=16,17$ &\nd{D16}, \nd{D17}& $r\ge18$\\
+$k=11$ &\nd{K11}& $k\ge12$\\
+$18\le r\le20$ &\nd{D18}, \nd{D19}, \nd{D20}&$r\ge21$\\
+$k=12$ &\nd{K12}&$k\ge13$\\
+$21\le r\le23$ &\nd{D21}, \nd{D22}, \nd{D23}&$r\ge24$\\\bottomrule
+\end{tabular}
+\end{center}
+In particular, the largest dimension needed to prove \nd{K12} is covered by \nd{D20}. Thus the next three dimensions can use \nd{K12} without circularity. The table and Lemma~\ref{rank} yield
+\begin{equation}\label{box}
+ 13\le k\le267,\qquad r\ge\max(24,k-6).
+\end{equation}
+
+\subsection{From 267 to 21}
+For $k\ge50$, vertex links and projection estimates give incompatible bounds on $r/k$. We weaken the estimates where a common threshold already yields a contradiction.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$k$ & $r/k$ exceeds & Source & $r/k$ at most & Source\\\midrule
+$125$--$267$ & $2.70$ &\nd{BA9}&$2.70$&\nd{UB8}\\
+$90$--$124$ & $2.70$ &\nd{BA10}&$2.70$&\nd{UB8}\\
+$70$--$89$ & $2.85$ &\nd{BA10}&$2.85$&\nd{UB8}\\
+$55$--$69$ & $2.72$ &\nd{BA11}, \nd{BA12}&$2.72$&\nd{UB9}\\
+$50$--$54$ & $2.80$ &\nd{BA11}, \nd{BA12}&$2.80$&\nd{UB9}\\\bottomrule
+\end{tabular}
+\end{center}
+Thus \eqref{box} leaves only $13\le k\le49$. For the shorter ranges the next table identifies the steps where the upper and lower bounds meet.
+\begin{center}\small
+\begin{tabular}{cl}
+\toprule
+Excluded $k$ & Proof steps\\\midrule
+$44$--$49$ &\nd{FM1}, \nd{FM2}, \nd{FM3}\\
+$42,43$ &\nd{FM4}, \nd{FM5}, \nd{FM6}\\
+$40,41$ &\nd{AT5}\\
+$39$ &\nd{AT7}\\
+$38$ &\nd{FM8} gives $r\ge97$ and \nd{AT9} gives $r\le96$\\
+$31$--$37$ &\nd{WN1}, \nd{WN3}, \nd{WN6}\\
+$27$--$30$ &\nd{WN6}, \nd{WN11}\\
+$24$--$26$ &\nd{WN12}, \nd{AV9}, \nd{AV15}, \nd{AV16}\\
+$22,23$ &\nd{WN13}, \nd{AV18}\\\bottomrule
+\end{tabular}
+\end{center}
+For $27\le k\le30$, subtract the last low dimensions in \nd{WN11} from the first high dimensions in \nd{WN6} to obtain
+\[
+ (57,59,62,64)-(56,58,61,63)=(1,1,1,1).
+\]
+Thus none of the four joins misses an integer dimension.
+
+\subsection{The last nine ranks}
+For $16\le k\le21$ write $R_k$ for the upper bound in \nd{AV10}. If the low range ends at $b$ and the high range starts at $b+1$, then
+\[
+ [24,R_k]_{\mathbb Z}=[24,b]_{\mathbb Z}\ \dot\cup\ [b+1,R_k]_{\mathbb Z}.
+\]
+The endpoints are as follows.
+\begin{center}\footnotesize
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$k$&$b$&$b+1$&Low range&High range\\\midrule
+21&36&37&\nd{LW5}&\nd{AV19}, \nd{AV20}\\
+20&34&35&\nd{LW5}&\nd{AV19}, \nd{AV20}\\
+19&31&32&\nd{LW10}&\nd{AV19}, \nd{AV20}, \nd{AV22}, \nd{AV24}, \nd{AV28}\\
+18&30&31&\nd{LW11}&\nd{AV19}, \nd{AV24}, \nd{AV28}, \nd{AV31}\\
+17&29&30&\nd{LW17}&\nd{AV19}, \nd{AV24}, \nd{AV28}, \nd{AV31}\\
+16&29&30&\nd{LW20}, \nd{LW21}, \nd{LW25}--\nd{LW27}&\nd{AV19}, \nd{AV24}, \nd{AV28}, \nd{AV31}\\\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\subsection{The last twenty-seven pairs}
+For $k=13,14,15$, \nd{AV28} excludes $r=33$, \nd{AV24} excludes dimensions $34$ through $39$, and \nd{AV19} covers all dimensions from $40$ through the corresponding upper bound. It remains to exclude
+\[
+ \mathcal R=\{13,14,15\}\times [24,32]_{\mathbb Z}.
+\]
+Each row lists the newly excluded dimensions at the indicated rank. An empty entry contributes no pairs.
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Step&$k=13$&$k=14$&$k=15$&Pairs removed\\\midrule
+\nd{LW30}&&&$24$--$25$&$2$\\
+\nd{AV32}&$32$&$31$--$32$&$31$--$32$&$1+2+2=5$\\
+\nd{EF4}&$30$--$31$&$29$--$30$&$29$--$30$&$2+2+2=6$\\
+\nd{EF15}&$29$&$28$&$28$&$1+1+1=3$\\
+\nd{EF16}&&&$26$--$27$&$2$\\
+\nd{EF17}&&$24$--$27$&&$4$\\
+\nd{EF18}&$24$--$28$&&&$5$\\\bottomrule
+\end{tabular}
+\end{center}
+Let $E_i$ be the set of pairs in row $i$. The intervals within each column are disjoint and distinct columns have different first coordinates. Hence
+\begin{align*}
+ \left|\mathcal R\setminus\bigcup_{i=1}^7E_i\right|
+ &=\sum_{k=13}^{15}\sum_{r=24}^{32}
+ \left(1-\sum_{i=1}^7\mathbf1_{E_i}(k,r)\right)
+ \why{disjoint rows}\\
+ &=3(32-24+1)-\sum_{i=1}^7|E_i| \why{interchange finite sums}\\
+ &=27-(2+5+6+3+2+4+5)=0.
+\end{align*}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If \eqref{target} fails, Lemma~\ref{translation} gives a family violating \eqref{prefix}. By Lemma~\ref{rank}, we can choose an extremal family in the original dimension with first failing rank at most $267$. Delete common vertices using \eqref{cone}. The singleton and graph cases were settled in Section~1. Every remaining case must satisfy \eqref{box}. The interval comparisons reduce the possibilities to $\mathcal R$, and the last count shows that no pair in $\mathcal R$ survives.
+\end{proof}

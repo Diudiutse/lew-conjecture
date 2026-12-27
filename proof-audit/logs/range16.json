@@ -1,0 +1,7 @@
+{
+  "file": "range16.py",
+  "sha256": "000a1bf9fad90818f272477236a2c85a86d7e04c9929d0a0bcbdf7ec94c35591",
+  "exit": 0,
+  "seconds": 14.37,
+  "stdout": "13 Counter({'ext': 156, 'red': 146, 'third': 30, 'split': 5})\r\n14 Counter({'ext': 89, 'red': 71, 'third': 2})\r\n15 Counter({'red': 68, 'ext': 43})\r\n16 Counter({'red': 41, 'ext': 34})\r\n17 Counter({'ext': 29, 'red': 27})\r\n18 Counter({'ext': 20, 'red': 18})\r\n19 Counter({'red': 20, 'ext': 10})\r\n20 Counter({'red': 30})\r\n21 Counter({'red': 30})\r\n22 Counter({'red': 30})\r\n"
+}

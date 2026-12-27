@@ -1,0 +1,7 @@
+{
+  "file": "partition.py",
+  "sha256": "ba16033fd0f7712e5ca0c4ef66ccc3a376ff2ade966dda1db0d76f744e25f674",
+  "exit": 0,
+  "seconds": 0.28,
+  "stdout": "1 1\r\n2 3\r\n3 6\r\n4 14\r\n5 27\r\n6 58\r\n7 111\r\n8 223\r\n9 424\r\n10 817\r\n11 1527\r\n"
+}

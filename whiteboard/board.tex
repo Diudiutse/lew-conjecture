@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,array,longtable,xcolor,fancyhdr,needspace}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[unicode,colorlinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{10344B}
+\definecolor{sea}{HTML}{006966}
+\definecolor{slate}{HTML}{466377}
+\hypersetup{linkcolor=sea,urlcolor=sea,pdftitle={Partial sums of up-Laplacian eigenvalues | Proof whiteboard}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Lew's Conjecture 1.5\enspace / \enspace Proof whiteboard}
+\fancyhead[R]{\small\color{slate}\nouppercase{\leftmark}}\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{Section \thesection}{}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\nd}[1]{\hyperlink{n#1}{\textsf{#1}}}
+\newcommand{\why}[1]{&&\text{\footnotesize\color{slate}(#1)}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\evidence}[2]{\par\Needspace{5\baselineskip}\vspace{.8em}\noindent\pdfbookmark[2]{#1. #2}{step#1}\hypertarget{n#1}{\textbf{\color{sea}\textsf{#1}}}\quad{\bfseries\color{ink}#2}\par\nobreak}
+\newcommand{\refs}[1]{\noindent{\footnotesize\color{slate}\raggedright #1\par}\par\nobreak}
+\allowdisplaybreaks[2]\raggedbottom\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\hypersetup{pdfauthor={Dongxiu Cai, Zhengbo Chen, Jia Yang, Xiao-Dong Zhang}}
+\pagenumbering{roman}
+\thispagestyle{empty}
+\pdfbookmark[0]{Title and authors}{authors}
+\noindent{\color{sea}\sffamily SPECTRAL COMBINATORICS\quad / \quad PROOF WHITEBOARD}\par
+\vspace{7mm}\hrule\vspace{16mm}
+\noindent{\fontsize{28}{33}\selectfont\color{ink}\bfseries
+Partial sums of up-Laplacian\\[3pt]eigenvalues}\par
+\vspace{5mm}
+\noindent{\Large Lew's Conjecture 1.5 for finite simplicial complexes}\par
+\vspace{18mm}
+\noindent{\large\bfseries Dongxiu Cai \quad Zhengbo Chen \quad Jia Yang \quad Xiao-Dong Zhang}\par
+\bigskip
+\noindent School of Mathematical Sciences, MOE-LSC, SHL-MAC,\\
+Shanghai Jiao Tong University,\\
+800 Dongchuan Road, Shanghai 200240, P.R. China\par
+\bigskip
+\noindent\begin{tabular}{@{}ll@{}}
+Dongxiu Cai & \href{mailto:diudiutse@sjtu.edu.cn}{\texttt{diudiutse@sjtu.edu.cn}}\\
+Zhengbo Chen & \href{mailto:czb911@sjtu.edu.cn}{\texttt{czb911@sjtu.edu.cn}}\\
+Jia Yang & \href{mailto:yangjia2020@sjtu.edu.cn}{\texttt{yangjia2020@sjtu.edu.cn}}\\
+Xiao-Dong Zhang & \href{mailto:xiaodong@sjtu.edu.cn}{\texttt{xiaodong@sjtu.edu.cn}} (corresponding author)
+\end{tabular}
+\vfill
+\noindent{\bfseries\color{sea}Reading guide}\par
+\noindent Theorem~\ref{main} treats dimensions $r_0\ge2$. For $r_0=1$, the inequality is
+\href{https://arxiv.org/pdf/2606.12197}{Theorem 3.1 of Kothari and Tudose}.
+The green identifiers link the argument to concise proof notes. For the full derivations,
+follow the same identifiers in the repository's proof ledger.\par
+\bigskip\hrule
+\clearpage\pagenumbering{arabic}
+\input{proof}
+\clearpage
+\pdfbookmark[1]{Contents}{contents}
+\markboth{Contents}{}\setcounter{tocdepth}{2}{\small\tableofcontents}
+\appendix\small\setlength{\parindent}{0pt}
+\input{evidence}
+\input{checks}
+\end{document}

@@ -1,0 +1,7 @@
+{
+  "file": "faststars.py",
+  "sha256": "d10489b12da0002ef2e1cf118fc94c44e81bcd2dcea4797105f447fac42472e7",
+  "exit": 0,
+  "seconds": 352.02,
+  "stdout": "28 8 ok\r\n28 9 ok\r\n29 8 ok\r\n29 9 ok\r\n29 10 ok\r\n19 ok\r\n20 ok\r\n30 8 ok\r\n30 9 ok\r\n"
+}

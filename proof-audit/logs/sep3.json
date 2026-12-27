@@ -1,0 +1,7 @@
+{
+  "file": "sep3.py",
+  "sha256": "1713d2207bce7d9c78fb9fe88b5bf56d50c000940b30c3b399f7ce740f20b57f",
+  "exit": 0,
+  "seconds": 55.3,
+  "stdout": "0 2570 25\r\n1 2570 20\r\ntransfer ok\r\n"
+}

@@ -1,0 +1,49 @@
+# Rank nine
+
+## NX1 Initial selection
+
+K8 and the earlier ranks settle lower ranks. D15 and JE7 restrict dimensions to 16–84. H8 bounds ninth degree by 107, CI5 gives first degree at least ten. Initially take up to nine leading ridges of degree at least 28. For $s=3$, entry9.py uses SX2 initial with $100\theta$ values 23, 349, 371, 403, 423, 432, 455, 469, 476, 500, giving residual caps 253, 245, 236, 226, 216, 206, 195, 184, 173, 161. For $h<9$ take $d=28$ with remaining degrees at most 27. At $h=9$ loop over $d=28,\ldots,107$ with remaining degrees at most $d$. Count repetitions by SV5 spanning trees. Decreasing floors are $d-\min(i,a)$ from index zero.
+
+## NX2 Higher dimensions
+
+For $h=0$, nine.js first applies FSZ1 with $H=\min(U+2,\lceil m/4\rceil)$, $v=ip$ for $i=1,\ldots,5$, and $c=B-4$. Clear denominators using $162f(b)$ and $4A$. Multiply the left difference by $64(1+v)$ and compare with $162^2m(4A)^2$ using BigInt for the last step. For $U\le22$, FSZ2 excludes $72p\le4m+405$. As $p$ caps maximum degree, stop downward search upon exclusion.
+
+Otherwise follow EIT5 with $S=25200$. Round the nine-term equal-tail square and cube down separately and round the compression correction down. Total size is at most $9\cdot107+253+36$, so the cubic numerator scaled by $S$ is below $5\cdot10^{13}$. At most ten cliques are deducted, each at most $107^3+6(9\binom{107}2+81\cdot107)$. Check safe integers for raw charges, weighted charges and completion numerators, rounding as in EIT5. Batch keys use bases 11, 108 and 17 for $h\le10,p\le107,c\le16$. Reselect within batches if $h<9,p\le27$. Use EIT2–4 throughout. At $R\ge50$ also try EIT1 when the linear test fails. The tenth clique permits deductions only. The log logs/ninehigh.json covers 78–84, 70–77, 59–69, 50–58, 38–49, 32–37, 28–31, 26–27 and individual dimensions 21–25.
+
+## NX3 Layers of vertices not directly deletable
+
+Fix $X$. Positive-contraction interpolation after deleting $X$ gives $2\sqrt{Du(1-u)}>1+7u$. Squaring the right side and subtracting $32u(1-u)$ gives $(1-9u)^2$, so $D\ge9$. Form layers by the number missing among the $z=r+1-s$ vertices not directly deletable from $X$. Layer zero contains at least ten faces. For dimensions 16–20 LL1 gives omission floors $T=15,15,14,14,13$. The weighted layer sum is at least $zT$. For consecutive sizes $x,y$ and rear total $n$, DF4 gives $xy\min(x,y)>\min(8,n)^2$. The final two layers total at least ten. A two-step path from $X$ to layer one must first delete another vertex, giving at most two addition choices. Deeper layers admit no two-step paths. Thus the total deficit of common neighbors from four over nonneighbors is at least $4n_{1+}-2n_1$, with $n_{1+}$ the total in positive layers.
+
+The program zero9.py starts at one layer. Prepending a layer of size $b$ adds the new total size to the weighted sum. Check the new cut and last two layers. Retain the maximum weight for identical totals and first-layer sizes. Carry shorter sequences forward to cover up to $z$ layers. Above total 100 the deficit is at least 202. At $z=0$ take zero. Taking minima across applicable dimensions gives for $s=1,\ldots,16$ the values 170, 164, 158, 152, 144, 138, 132, 122, 116, 106, 100, 88, 78, 70, 60, 30. From $s=17$ take zero. At $s=16,r=16$ we still have $z=1$, so the unique positive layer has at least fifteen faces and deficit at least thirty. The same recurrence checks the other dimensions.
+
+## NX4 Improved fourth moment
+
+In CI1 retain the original square terms of same-row and same-column extension counts $u,w$ per ordered edge. Use $C=D_2-x-P-4n+\sum\Delta_X$ to eliminate $-vC$, setting $B=H+v-2(p-2)$. Relative to FSZ1 add $-v\sum\Delta_X$ and per edge
+$$-(p-2-u)(u+p+B+v)+w(w-H+2+2(p-2-u)).$$
+Since $w\le H-2$, this is at most $-K(p-2-u)$ with $K=p+B+v-2(H-2)>0$. For $s$ rows totaling $D$, a row of length $d$ contributes $d(p-1-d)$. Concavity minimizes at all but at most one row at endpoints. For $D-s=(p-2)j+w$ the lower bound is $(p-2)(s-j)+w(p-3-w)$. Insert this and NX3 per face and loop over $D=\max(s,9),\ldots,\min(m-1,(p-1)s)$.
+
+For $p=14$ FSZ2 gives $m\le150$. Use $m\ge10,H=\min(m/4,22),v=72,c=46$. The four extra rows are only for $r=16,17$, $H=19$, $p=15,\ldots,18$, $v=84,92,100,108$, $c=40,40,60,60$ and $m$ starting at 105, 123, 140, 154 respectively through 253. The minimum average differences per face in logs/zero9.json are $38473/448,8107/135,105989/2214,39088013/81648,357907477/449064$, all positive.
+
+## NX5 Common-vertex projection
+
+For a common subset of size $b$ layer by missing vertices. Layer zero has at least nine and the weighted sum is at least $bT$. DV1 supplies a lower bound for the squared crossing projection $\phi$ between layers. The entire cut gives upper bound $x-x^2/9$ for rear trace $x$, since the rank-nine compression squared trace is at least $x^2/9$. A layer of size $a$ and trace $w$ satisfies $w-w^2/a$ at least the sum of the two adjacent $\phi$'s. The smaller inverse root $D_a$ is increasing convex through zero, hence superadditive. Working outward, if deeper trace plus this layer's deeper-cut root costs at least $R$, then this cut's rear trace satisfies $x\ge R+D_a(\phi)$. Pass $x$ plus the shallower layer root outward. At the first cut substitute $\phi$ itself for the shallower root. Total cannot exceed nine.
+
+First-cut size is at most $(r+2-b)a$ for first-layer size $a$. With second-layer size $j$ and outside count $q=r+3-b$, each face has at most $2q$ upward neighbors. Two second-layer faces with identical missing sets share at most $q-1$ outside vertices and at most two upward neighbors. Otherwise at most one missing vertex is shared, allowing at most $q$ outside choices. Thus second-cut size $e\le j\min(a,2q)$ and $e^2-ae\le aqj(j-1)$ by summing degree squares. Use products of layer sizes elsewhere. At $b=r$, LL2 requires first layer at least 33.
+
+## NX6 Projection certificate
+
+The proj9.py program uses scale 32. In each cell $[u,u+1]$ take the smaller piecewise-linear endpoint lower bound with rear size capped at 48 and square it to obtain $F$. Test the whole-cut upper bound and use $\lfloor F/(4\cdot32e)\rfloor$ for a lower bound on scaled $\phi$. The cost routine rounds integer square roots up then halves downward, returning a sentinel outside the domain. The choices routine gives an allowed $R$ cap of $u+1$ minus current cost and an outward floor $u$ plus shallower cost. In increasing floor order keep only improved caps. The tail routine fixes total and first size, starting with one layer. Prepending adds the new total. The combine routine takes only the greatest weight satisfying the $R$ limit. Use the strengthened second-cut edge count. For the first cut only an interval accepting the second-cut value is needed. The file logs/proj9.json excludes every $n$ at least $T$ below the tabulated value for every $b$ in dimensions 16–20.
+
+## NX7 Residual counts and increments
+
+Each tree edge in a ridge component loses one point. With $c=h-a$ components, $c=1$ gives at least $r-h+1$ common points. When every clique has at least nine faces, join components at face distance below $D$. Connectivity gives at least $r-a-(c-1)D$ common points. Otherwise MC1 gives $9n^2>64(D-2)^3$. The need routine maximizes the lesser bound over $D=3,\ldots,r$ and also uses SV5. With at least nine faces in the first clique apply NX6. For an isolated ridge with clique size at least nine LL2 gives 33 outside contacts and each nonadjacent ridge covers at most two. Thus if $n<35-2h$ at most $2a$ clique floors reach nine.
+
+The SV5 single-clique terms, base pair terms and adjacency extras sum to at most $H=h^2-\delta$ per new face. A clique nonadjacent to the new ridge can touch only two new faces. Among the other $j$ neighboring ridges a pair extra requires both cliques to provide at least two neighbors each, hence both receive assigned extensions of the new ridge (otherwise only an equal addition is possible). With old extension cap $u$, the terms usable more than twice are bounded by $J=j+\binom j2+\min(\binom u2,\binom{a+1}2)$. Thus add uses $\min(p,2)H+(p-2)_+J$ instead of $pH$. Batch reselection still takes $H=J=h^2$.
+
+## NX8 Initial component and recursion
+
+With $t$ fixed as in EIT3 the convexity budget for other components deducts $\binom t2$, reserving all internal extras of the initial component. In EIT2 save $t^2-1$ for one exception and $t+\binom h2-\binom{h-t}2+\binom t2=ht$ for two. Square savings stay unchanged. Reselection preserves the old-clique budget. For each $t$ limit takes the lesser whole-batch and square-completion bounds, then maximizes over $t$. For $l=0$ use only the whole batch. If $p\le27,h\le9$ and old power parameter $c\le4$, the ancestor arose from at most three cliques and its initial unselected cap is 27. Split actual maximum degree below $p$ or equal to $p$. For equality maximize NX7 increment plus next bound over all $w$, then intersect with the old bound. Actual residual degrees were selected in nonincreasing order, so $p\ge9$ ensures earlier cliques also have size at least nine. Stop at ten cliques. Bounds are relaxed only and thus usable for ancestors. Append $a$ in base eleven to the key and cap $p$ by $n$. For empty remainder exclude if need fails and otherwise give only zero increment.
+
+## K9 Completion of rank nine
+
+The ninelow.js program follows NX2 for each dimension 16–20 with NX4, NX6, NX7 and NX8. Retain every ancestor, screen by the square forest and then compare combined bounds. Descending in $p$ permits early stopping because the cap represents all smaller degrees. The table agrees row by row with logs/proj9.json. Added increments never exceed the old bounds. The check routine enforces safe integers in recursive combinations. The file logs/ninelow.json shows no unresolved tenth-clique branch in any of the five dimensions. Combine with NX2.

@@ -1,0 +1,223 @@
+augment LW10
+average AT5
+b15 FVN5 FSZ2
+balanced EF1 EF2
+band BA3 BA1
+bottom WN13
+boundary5 FB3
+boxes UB8
+cap FC2 FC4
+chain NN1 NN2
+com3 CR1 CR4
+compact13 AV28
+compact14 AV28
+compact15 AV28
+compact16 AV28
+compact17 AV28
+compact18 AV28
+compcut CA2 CA4
+component AV6
+contacts MS5
+core CQ1 CQ6
+couple AT7 AT9
+cover H7 H10 H13 H14 H15
+critical CI5 CI3 CI4
+cut267 PW7
+deficit FD2 FD6
+deg9 XC5
+dim5 DO7 DO4
+disjoint DS7
+distant5 DP4
+dlink LW5
+du13_32 AV32
+du14_31 AV32
+du15_31 AV32
+du16_30 AV31
+du16_31 AV31
+du17_30 AV31
+du17_31 AV31
+du18_31 AV31
+edge25 AV15
+edge49 AV15
+eight EIT1 EIT5
+eleven RXI5 K11
+entry9 NX1
+extra39 FM10
+far5 FR3
+fastcross XC4 XC5 EX1
+faster40 P40
+fastpeel PE3
+faststars ST5
+fifteencut LW28 LW30
+fine5 RF5
+finite UB9
+fivedeg DG2 DG4
+floor5 FL9
+forty FM1
+four K4
+giants LW18 LW19 LW20 LW21
+gp5 GP2
+graph3 RG4 RG5
+group112 R20D
+group23 AV18
+group90 R18G
+high21 R21C
+high22 R22C
+high23 R23D R23A
+incidence I2 IC
+inertia5 LI3
+jex JE6 JE7
+joint JM4 JP3
+large BA6 BA9
+later LW11
+layer7 DV3
+layers FL1 FL6
+link12 V12K V12C V12D
+link5 LK5 LK3
+low18 R18D
+low19 R19E
+low36 WN1
+low5 DL4
+lowEdge46 AV16
+lowEdge47 AV15
+lowEdge48 AV15
+lowR LR7 NN4
+m19_34_35 AV22
+m19_36_39 AV20
+m20_35_36 AV20
+m20_37_41 AV20
+many MP2
+mass12 V12G V12I
+match AV20
+mean AV9
+mean22 AV9
+mean23 AV9
+mean24 AV9
+mean25 AV9
+mix13_24 EF18
+mix13_29 EF15
+mix14_24 EF17
+mix14_25 EF17
+mix14_28 EF15
+mix15_26 EF16
+mix15_27 EF16
+mix15_28 EF15
+mixed WN3
+mixed5 MX1 MX5
+mixture EF8 EF12
+moderate LW15 LW16 LW17
+multi44 FM3 FM2
+near WN6
+near5 NP3
+nearB WN6
+nearC WN6
+netproof NG1 NG2
+nine LW12 LW13 LW14
+ninehigh NX2
+ninelow K9
+omit LL1 BA3
+omit15 OM6
+pair PA7 PA8
+paired AV30 AV31
+param FP4 FP5
+partition AV25 AV27
+pivcover PC2 PC3 PC8 PC7
+pivotlayers PV2 PV10
+prior LW2
+profile5 ST5 PF2 PF3
+proj16 LR1 LR4 NN3 LR6
+proj17 NN6
+proj18 R18A R18C
+proj18h R18F
+proj19 R19A R19D
+proj20 R20C
+proj21 R21B
+proj22 R22B
+proj23 R23C
+proj9 NX6 K9
+radial AV10
+range10 DX6 DX5
+range109 DX6 DX5 DX9
+range10b DX9 DX8
+range10six DX3 DX2
+range11 D11 EN1 EN3
+range116 EL7
+range117 ES6 ES2
+range118 ES8 ES2 ES7
+range12 D12 TWL3
+range126 DT3 CY3
+range127 TT6 TT1 TT4
+range13 HN3 HN2
+range136 TH7 TH1 TH6
+range137 TSX4 TSX3
+range14 FN2 FN1
+range146 FT5 FT6 FT1 FT3
+range148 K8 EIL1
+range14b FN6 FN3
+range15 FVN8
+range15b FVN7
+range16 SH4
+range17 NN5 NN7
+range4 D4 DF2
+range5 D5 DF3 DF5
+range6 D6 DSX4
+range66 DSX5 DSX4
+range7 DV9 D7
+range76 DV7
+range8 DE6 DE1 DE3
+range8b D8
+range9 DN3 DN1 DN2
+range9b DN6 DN5
+ranges LL7 Dmin LL6 LL8
+ref19 AV28
+residual BC
+ridge FM8
+rw13_30 EF4
+rw13_31 EF4
+rw14_29 EF4
+rw14_30 EF4
+rw15_29 EF4
+rw15_30 EF4
+schur10 SC4
+sep3 SR3 SR4 SR5
+seven SV3 SV1
+sevenfast K7
+sevenlow K7 SV6
+short WN12
+signed42 FM6 FM5
+six SX6 K6 SX2
+sixty BA6 BA11 BA12 BA13
+sm13_34 AV24
+sm16_34 AV24
+sm18_33 AV24
+sm19_33 AV24
+sm23_42 AV18
+sm23_44 AV18
+small11 RXI1
+small3 SM1 SM3 SM4 SM5 SM6
+spec19 WG2 WG4
+spec20 TW1 TW4
+split WN11
+square TRQ6 TRQ2 TRQ4
+stars AS6
+sync13 AV19
+sync16 AV19
+sync19 AV19
+sync22 AV18
+tables MS3
+ten K10
+third14 TL5
+three C3
+transfer5 TR3 TR2
+tri BA6 BA10
+triple LW22 LW24 LW25 LW26 LW27
+twelveA V12L
+twelveC V12M
+twentyfive P39 Y25
+two C2
+twospec TS4
+weighted5 WT3
+weights AV2
+wide4run K5
+wide5run K5
+zero9 NX3 NX4

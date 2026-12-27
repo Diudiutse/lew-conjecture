@@ -1,0 +1,31 @@
+# Residual spectrum for arbitrary covers
+
+## UN1 Local complement
+
+Use $W$ for the matrix after subtracting rows as in RU1. On every $d+1$ vertex set $X$, vertex $a$ represents the face obtained by deleting $a$. Assign zero coordinates to absent faces. Take the complement pairs of selected ridges in $X$ as graph edges and keep all their endpoints plus isolated vertices representing actual uncovered faces. Orient local coordinates $x$ by the boundary of $X$. Two distinct faces have opposite signs on their common ridge, or zero contribution if that ridge is subtracted. Every adjacent pair has a unique union, so we must bound $-x^\top A_{\bar G}x$. Write $b$ for edges plus isolated vertices. Allocate $(b-\max(1,\deg))x_a^2$ to each vertex. If exactly two components occur and one is a single edge, replace its endpoint allocations by a weight times the square of the endpoint sum. Use weight one if the other component has one unit, $5/3$ if it has two or three units, and otherwise leave allocations unchanged. This applies to both edge components if present.
+
+In a connected nontrivial graph $b\ge n-1$ suffices to cover each complement degree. If every nontrivial component has at least two units outside and there are at least two components, use
+$$-A_{\bar G}=I+A_G-J.$$
+For a component with $t$ edges the signless Laplacian is the unsigned incidence matrix times its transpose. The reverse product has absolute row sums at most $t+1$. Thus $I+A_G$ on this component is bounded by the diagonal $t+2-\deg$. Isolated vertices are also covered. The empty graph and a single vertex are immediate.
+
+The remaining case has two components with one consisting of a single unit. If both are single units use the sum of squared component sums to cover the cross term. When the larger component $H$ has $t\ge2$ edges and $n$ vertices, the matrix remaining after its internal costs is
+$$Q=(t+2-n)I+\operatorname{diag}(\deg_{\bar H})+A_{\bar H}.$$
+If $n\le t$ then $Q\ge2I\ge(2/t)J$. Otherwise it is a tree. Its complement contains complete graphs on each bipartition class. Discarding other complement edges only decreases the signless Laplacian. On the constant directions of classes of sizes $a,c$ the lower coefficients are $2a-1,2c-1$, so the squared total sum is bounded by $a/(2a-1)+c/(2c-1)\le5/3$ times the available form. Thus for $t=2,3$ the larger component pays $3/5$ of its squared sum, and for larger $t$ at least $2/t$. A small isolated vertex has coefficient $t$. A small edge has coefficient $5/3$ or at least $t/2$ by the original allocation. The product of coefficients is at least one, covering the cross term.
+
+## UN2 Global accounting
+
+Put $L=h+y$. For fixed face $F$ any ridge outside it or other uncovered face co-occurs with it in at most one union. An uncovered face receives at most $L-1$, so adding diagonal one suffices. A face containing $t\ge2$ selected ridges never triggers a replacement. Its allocation is at most $L-t$ and its diagonal nonpositive. Group remaining faces by their unique ridge $R$, orienting coordinates according to the ridge boundary row. Set other extension coordinates to zero. A local single-edge endpoint sum becomes the difference of two coordinates by opposite orientations on the common ridge.
+
+When a ridge adjacent to $R$ occurs in the same union, the complement pairs share an endpoint and never trigger a replacement. Charge at most one per coordinate per such ridge. Other objects co-occur only when their union with $R$ has size $d+1$. Each contributes at most the identity on that coordinate pair. A replacement consumes all such objects in that union. An ordinary edge consumes one and a heavy edge two or three, with weights one and $5/3$ respectively. Distinct unions give distinct coordinate pairs. For $a$ ordinary and $q$ heavy edges put $c=a+2q$. The absolute entries of the weighted oriented incidence edge Gram matrix are bounded by $\operatorname{diag}(w)+vv^\top$ with $v_i=\sqrt{w_i}$. If $q=0,c>0$ or $c\ge4$ then
+$$\sum_i w_i/(c+1-w_i)=a/c+5q/(3c-2)\le1,$$
+Weighted Cauchy gives spectral bound $c+1$, which with the remaining at most $L-1-c$ yields $L$. With no edges use the diagonal directly.
+
+## UN3 Two small exceptions
+
+Only one heavy edge with zero or one ordinary edge remains. If there is a spare object, the ordinary graph spectral bound $a+2$ plus single-edge increment $4/3$ is at most $c+2$. If an unreplaced object concerns only another coordinate pair, bound its unit diagonal together with the graph by $c+2$. It misses at least one heavy endpoint. Enlarge the diagonal to miss only that endpoint. Without an ordinary edge, subtract the matrix from the target and multiply by three. The heavy block has diagonal 7, 4 and off-diagonal modulus five, determinant three. A disjoint ordinary edge is handled blockwise. For an incident ordinary edge order the shared endpoint, other heavy endpoint, other ordinary endpoint. Three times the difference has diagonal $(7,7,9)$ or $(4,10,9)$, remaining first-row moduli five and three, and zero between the last two vertices. Leading minors of order two are 24 or 15 and determinants 153 or 45, all positive.
+
+Otherwise the two heavy-edge objects add two vertices together, the ordinary edge adds at most two and each other object is an adjacent ridge adding at most one. The union $T$ of all selected ridges and uncovered faces has size at most $d-1+2+2a+L-3-a\le d+L-1$. Use the RU1 interior and exterior split directly. Every uncovered face lies in the interior, whose upper bound is $|T|-d+1\le L$. The exterior has bound $h-1$. This bounds the whole matrix in this case. Together with UN1–2, for arbitrary $h,y$ we have $W\preceq(h+y)I$.
+
+## UN4 Interlacing consequences
+
+Delete $\min(y,k-h-1)$ uncovered faces and use perturbation interlacing to obtain $\lambda_k(N)\le h+(y-k+h+1)_+$. Applying the same argument termwise to $W$ itself bounds the first $b$ sum by $bh+\sum_{i=1}^b(y-i+1)_+$. With the preceding rank known, failure requires $y\ge2(k-h)-1$. For $h\le4,k\ge5$ if $y\le k+3-2h$, the values in positions $5,\ldots,k$ are at most $k-1,\ldots,4$ respectively, which suffices after K4. In particular a full cover by four ridges excludes failure at rank five. This argument uses no sampling.

@@ -1,0 +1,7 @@
+{
+  "file": "critical.py",
+  "sha256": "9f69bc461b4b1fe590c1e83e38a55b6284c8b5684f6e7979ec750ce29b7556a1",
+  "exit": 0,
+  "seconds": 1.09,
+  "stdout": "0 1/2 (Fraction(501450789, 95000), 6)\r\n1/2 1 (Fraction(167875401, 95000), 6)\r\n1 3 (Fraction(1311181473, 95000), 6)\r\n"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "mixed5.py",
+  "sha256": "34be500272a46433cebef971e645c1d295f8962fe6e5a541fccf8a70949cad51",
+  "exit": 0,
+  "seconds": 8.36,
+  "stdout": "Counter({'coarse': 33931, 'fine': 3830, 'single': 901, 'small': 162})\r\n"
+}

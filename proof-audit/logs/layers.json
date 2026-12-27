@@ -1,0 +1,7 @@
+{
+  "file": "layers.py",
+  "sha256": "97695d228e0f6111d348fbbcc7d9012f74d9dba8549f6cff79c1a4af0154eb19",
+  "exit": 0,
+  "seconds": 20.18,
+  "stdout": "[8, 11, 14, 15, 16, 16, 17]\r\n"
+}

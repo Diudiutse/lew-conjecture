@@ -1,0 +1,7 @@
+{
+  "file": "range13.py",
+  "sha256": "9089f566b6f65e7f6adf5e625791b13c22bdce814b815259071bb5780e4d6dbf",
+  "exit": 0,
+  "seconds": 1068.21,
+  "stdout": "15022 142\r\n9 layers 13077\r\n10 layers 55372\r\n9 11 16 60 157009\r\n9 Counter({'third': 5051, 'ext': 4983, 'red': 3051, 'moment': 84})\r\n10 11 19 73 354670\r\n10 Counter({'ext': 7737, 'red': 3071, 'third': 1892, 'moment': 1037})\r\n11 11 22 73 25955\r\n11 Counter({'ext': 10258, 'red': 3041, 'moment': 304, 'third': 2})\r\n12 11 25 73 2391\r\n12 Counter({'ext': 8454, 'red': 3050})\r\n13 11 28 73 78\r\n13 Counter({'ext': 5354, 'red': 2818})\r\n14 11 32 78 0\r\n14 Counter({'red': 2474, 'ext': 1314, 'coarse': 6})\r\n15 11 35 90 0\r\n15 Counter({'red': 1290, 'coarse': 895})\r\n16 11 38 103 0\r\n16 Counter({'coarse': 1080, 'red': 17})\r\n17 11 42 118 0\r\n17 Counter({'coarse': 4, 'red': 1})\r\n18 11 46 132 0\r\n18 Counter({'coarse': 3})\r\n19 11 49 149 0\r\n19 Counter({'coarse': 3})\r\n"
+}

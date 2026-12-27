@@ -1,0 +1,7 @@
+{
+  "file": "range4.py",
+  "sha256": "74ed61db33fc833c95dc86f3842a1eb126a657e7f4685fe5940ca5d165672160",
+  "exit": 0,
+  "seconds": 82.76,
+  "stdout": "6 Counter({'quad': 71860, 'triple': 5467, 'water': 1333})\r\n7 Counter({'quad': 7966, 'triple': 585, 'water': 147})\r\n8 Counter({'quad': 9, 'triple': 1})\r\n9 Counter()\r\n10 Counter()\r\n"
+}

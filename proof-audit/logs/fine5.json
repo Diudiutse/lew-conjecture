@@ -1,0 +1,7 @@
+{
+  "file": "fine5.py",
+  "sha256": "56129293b411dfa843cf9e152a8786d3dd0e3b89594eab3404cfe7e7a3160e11",
+  "exit": 0,
+  "seconds": 61.64,
+  "stdout": "True Counter({'triple': 4596, 'chain': 482, 'enter': 442})\r\nFalse Counter({'single': 6814, 'chain': 1709, 'enter': 1651, 'size': 697})\r\n"
+}

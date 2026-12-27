@@ -1,0 +1,7 @@
+{
+  "file": "range76.py",
+  "sha256": "16f757c0c6ad97b8960108173ecc6c3fa676b0d349c9b5e0b4f2c537b6128823",
+  "exit": 0,
+  "seconds": 410.63,
+  "stdout": "90 Counter()\r\n50 Counter({'full': 901, 'refined': 60})\r\n16 Counter({'full': 126022, 'refined': 436, 'size': 28})\r\n9 Counter({'full': 188950, 'refined': 465, 'size': 152})\r\n"
+}

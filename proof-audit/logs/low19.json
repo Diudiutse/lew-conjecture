@@ -1,0 +1,7 @@
+{
+  "file": "low19.py",
+  "sha256": "b17949c745ad838c4fa414c311ff0c349e3078bcfb1d7ece515ef0056c2206bf",
+  "exit": 0,
+  "seconds": 73.6,
+  "stdout": "12 Counter({'angle': 2993, 'split': 1226, 'tail': 48})\r\n12 Counter({'angle': 3281, 'split': 1457, 'tail': 48, 'clique': 7})\r\n"
+}

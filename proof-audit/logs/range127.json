@@ -1,0 +1,7 @@
+{
+  "file": "range127.py",
+  "sha256": "6fe126be651129e937694b3e976a82e028eab7d7dfc42c400ef6a8992075a428",
+  "exit": 0,
+  "seconds": 352.3,
+  "stdout": "60847 779\r\n7 10 11 36 15330\r\n7 10 16 42 162895\r\n7 layers 530\r\n7 0 3 Counter({1: 36220, 2: 110})\r\n7 5 1 Counter({1: 36967, 2: 614})\r\n7 8 0 Counter({1: 37124, 2: 1214})\r\n7 Counter({True: 9560, False: 2229, 'third': 1212, 'split': 283})\r\n8 10 13 46 39385\r\n8 layers 2428\r\n8 0 6 Counter({1: 33928})\r\n8 8 3 Counter({1: 35744, 2: 112})\r\n8 10 2 Counter({1: 36118, 2: 221})\r\n8 Counter({True: 17227, False: 3297, 'third': 1498, 'split': 120})\r\n"
+}

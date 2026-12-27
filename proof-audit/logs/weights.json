@@ -1,0 +1,7 @@
+{
+  "file": "weights.py",
+  "sha256": "4b7aeed44e8c16e7257ca6c33d932efbeda2d8ce2a7597961ac3c009559a5836",
+  "exit": 0,
+  "seconds": 1.25,
+  "stdout": "1986 (Fraction(144, 1265), 16, 1, 10, 25)\r\n"
+}

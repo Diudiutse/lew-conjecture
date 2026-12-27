@@ -1,0 +1,7 @@
+{
+  "file": "range137.py",
+  "sha256": "cccc8735f67b689ba24421ac6337d366aca0e78c8fbff35acef03b94f9755d40",
+  "exit": 0,
+  "seconds": 770.52,
+  "stdout": "95987 1319\r\n7 10 10 35 10628\r\n7 10 16 42 162895\r\n7 11 23 46 532463\r\n7 layers 557\r\n7 0 3 Counter({1: 36775, 2: 445})\r\n7 0 4 Counter({1: 36023, 2: 221})\r\n7 5 2 Counter({1: 36850, 2: 1631})\r\n7 8 1 Counter({1: 36375, 2: 646})\r\n7 9 0 Counter({1: 36661, 2: 606})\r\n7 12 -1 Counter({1: 35818, 2: 1006})\r\n7 0 5 Counter({1: 28385})\r\n7 5 3 Counter({1: 29391})\r\n7 Counter({True: 39304, 'third': 3791, False: 3559, 'split': 219})\r\n8 10 13 46 39385\r\n8 10 19 52 327734\r\n8 layers 2689\r\n8 0 6 Counter({1: 35369, 2: 16})\r\n8 7 3 Counter({1: 36557, 2: 531})\r\n8 10 2 Counter({1: 36757, 2: 1067})\r\n8 14 1 Counter({1: 36601, 2: 2211})\r\n8 1 9 Counter({1: 28585})\r\n8 8 5 Counter({1: 30001})\r\n8 10 4 Counter({1: 30410})\r\n8 14 2 Counter({1: 31234})\r\n8 Counter({True: 38622, 'third': 4562, False: 3276, 'split': 72})\r\n"
+}

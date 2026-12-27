@@ -1,0 +1,7 @@
+{
+  "file": "three.py",
+  "sha256": "bbce55497674c546634c7b2bb94b293bc58f7d8627415cfd6be7f051820c4175",
+  "exit": 0,
+  "seconds": 11.87,
+  "stdout": "Counter({'squareTrue': 2123900, 'squareFalse': 632538, 'near1': 558852, 'near0': 416214, 'small': 343766, 'far': 218765})\r\n"
+}

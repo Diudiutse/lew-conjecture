@@ -1,0 +1,7 @@
+{
+  "file": "range148.py",
+  "sha256": "26c54e689d08c284114256995e5d0749ea3993431e42f738385cc86ccc84cfe7",
+  "exit": 0,
+  "seconds": 7.82,
+  "stdout": "8 layers 1241\r\n8 layers 4803\r\n8 layers 8236\r\n8 layers 27029\r\nCounter({1: 534166, 2: 3495, 0: 768})\r\nCounter({'angle': 1306, 'tail': 400, 'clique': 13})\r\n"
+}

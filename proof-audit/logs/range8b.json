@@ -1,0 +1,7 @@
+{
+  "file": "range8b.py",
+  "sha256": "9ec2a9ab4237f4663a6579722a97dacf969c1f8b3c0a717e068da6ce01743ca4",
+  "exit": 0,
+  "seconds": 186.77,
+  "stdout": "9 Counter({'single': 6294, 5: 1088, 9: 449, 'outer': 55})\r\n10 Counter({'single': 4046, 5: 461, 9: 113})\r\n11 Counter()\r\n"
+}

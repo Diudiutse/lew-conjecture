@@ -1,0 +1,7 @@
+{
+  "file": "range14b.py",
+  "sha256": "ca8876e9d14aa496c73f95d5e44c7fc91ec024c9195337930bb1d289daba815e",
+  "exit": 0,
+  "seconds": 36.2,
+  "stdout": "15022 142\r\n9 layers 10134\r\n12 73 0\r\n12 Counter({'ext': 106, 'red': 78, 'mom': 9, 'split': 6, 'third': 4})\r\n11 73 9\r\n11 Counter({'ext': 101, 'red': 101, 'third': 35, 'mom': 7, 'split': 6})\r\n10 73 7968\r\n10 Counter({'red': 135, 'third': 111, 'ext': 106, 'split': 11, 'mom': 9, 'fine': 7})\r\n9 64 28557\r\n9 Counter({'ext': 4994, 'red': 410, 'split': 232, 'third': 218, 'fine': 72, 'clique': 39, 'mom': 12})\r\n"
+}

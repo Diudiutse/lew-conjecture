@@ -1,0 +1,7 @@
+{
+  "file": "high22.py",
+  "sha256": "b809fa563724e1214e20e309554f237e9bc1639258acf02085e6c8c223fedad7",
+  "exit": 0,
+  "seconds": 71.67,
+  "stdout": "13 Counter({'fixed': 1186, 'group': 517, 'moment': 260, 'ordinary': 167, 'split': 124, 'extra': 118, 'clique': 4})\r\n14 Counter({'group': 287, 'ordinary': 160, 'moment': 150, 'extra': 95, 'split': 14, 'clique': 1})\r\n15 Counter({'group': 193, 'ordinary': 164, 'moment': 87, 'extra': 42, 'split': 11})\r\n16 Counter({'ordinary': 147, 'group': 115, 'moment': 30, 'split': 7})\r\n17 Counter({'ordinary': 203, 'group': 38, 'moment': 28})\r\n18 Counter({'ordinary': 181, 'moment': 25})\r\n19 Counter({'ordinary': 113, 'moment': 18})\r\n20 Counter({'ordinary': 91, 'moment': 12})\r\n21 Counter({'ordinary': 104, 'moment': 42})\r\n22 Counter({'ordinary': 80, 'moment': 32})\r\n23 Counter({'ordinary': 82, 'moment': 23})\r\n24 Counter({'ordinary': 75, 'moment': 12})\r\n25 Counter({'ordinary': 74, 'moment': 9})\r\n26 Counter({'ordinary': 79})\r\n27 Counter({'ordinary': 78})\r\n28 Counter({'ordinary': 78})\r\n"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "deficit.py",
+  "sha256": "e8fd95a7bb8bc50bbcc428bd89488f7685cea01e8ad46bc9d10c1bb66c1ede92",
+  "exit": 0,
+  "seconds": 247.7,
+  "stdout": "Counter({'projection': 249293, 'moments': 3810})\r\n"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "range5.py",
+  "sha256": "c1dcd18c32ff53796648ee9481d89ac02a8fa827556b951217cb7eb9da889124",
+  "exit": 0,
+  "seconds": 10.84,
+  "stdout": "components 64212\r\ncomponents 12812\r\ncomponents 1748\r\n6 Counter({'single': 2325, 'full': 153, 'split': 45, 'water': 28})\r\n7 Counter({'single': 1856})\r\n8 Counter()\r\n9 Counter()\r\n10 Counter()\r\n"
+}

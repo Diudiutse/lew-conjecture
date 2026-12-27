@@ -1,0 +1,7 @@
+{
+  "file": "near5.py",
+  "sha256": "8fadc424d398aaa11bc36f622f5e1c14963007f04d0243fa92bca9155a9083dc",
+  "exit": 0,
+  "seconds": 16.96,
+  "stdout": "0 1 0 Counter({True: 17075, False: 40})\r\n0 1 1 Counter({True: 16881, False: 2})\r\n1 0 0 Counter({True: 17053, False: 62})\r\n1 0 1 Counter({True: 16863, False: 20})\r\n1 1 0 Counter({True: 17095, False: 20})\r\n1 1 1 Counter({True: 16854, False: 29})\r\n"
+}

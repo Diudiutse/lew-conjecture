@@ -1,0 +1,7 @@
+{
+  "file": "proj22.py",
+  "sha256": "a0ece56d0ea60fa4c5075234c0f595866aa31ebb56d44e0812575166823cbef0",
+  "exit": 0,
+  "seconds": 12.63,
+  "stdout": "22 Counter({'h3': 1171843, 'head': 526415, 'h2': 71228})\r\n"
+}

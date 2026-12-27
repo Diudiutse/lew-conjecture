@@ -1,0 +1,7 @@
+{
+  "file": "wide4run.py",
+  "sha256": "039b2e98175894cb2b96c2046e41a1caf33a783da20b4b55567bdd05054e6360",
+  "exit": 0,
+  "seconds": 161.96,
+  "stdout": "4 Counter({'d': 76654, 'l': 36473, 'q': 13193, 'p': 1480})\r\nCacheInfo(hits=4244070, misses=472986, maxsize=500000, currsize=472986)\r\n"
+}

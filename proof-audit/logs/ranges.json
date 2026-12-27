@@ -1,0 +1,7 @@
+{
+  "file": "ranges.py",
+  "sha256": "f87e1f526550838c7021be81e3bba0f91c975e01654899cad6634f365de1c235",
+  "exit": 0,
+  "seconds": 41.0,
+  "stdout": "6 2 Counter({'quad': 2681, 'triple': 304, 'water': 127})\r\n6 3 Counter({'quad': 5854, 'triple': 587, 'water': 270})\r\n7 2 Counter({'quad': 96, 'triple': 11, 'water': 2})\r\n7 3 Counter({'quad': 165, 'triple': 18, 'water': 6})\r\n8 2 Counter()\r\n8 3 Counter()\r\n9 2 Counter()\r\n9 3 Counter()\r\nlarge 6450987\r\n"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "group112.py",
+  "sha256": "9a6b4f00ce1a7a246d03c8227caf6a27f2d536993cc02d3382b301322720725e",
+  "exit": 0,
+  "seconds": 134.56,
+  "stdout": "13 Counter({'group': 338, 'moment': 188, 'ordinary': 114, 'split': 23, 'clique': 20})\r\n14 Counter({'group': 191, 'moment': 111, 'ordinary': 107, 'split': 15, 'clique': 3})\r\n15 Counter({'ordinary': 139, 'group': 104, 'moment': 65, 'clique': 3})\r\n16 Counter({'ordinary': 121, 'moment': 49, 'group': 19})\r\n17 Counter({'ordinary': 66, 'moment': 46, 'group': 3})\r\n18 Counter({'ordinary': 75, 'moment': 34, 'group': 1})\r\n19 Counter({'ordinary': 92, 'moment': 42})\r\n20 Counter({'ordinary': 95, 'moment': 32})\r\n21 Counter({'ordinary': 100, 'moment': 22})\r\n22 Counter({'ordinary': 98, 'moment': 11})\r\n23 Counter({'ordinary': 102, 'moment': 7})\r\n24 Counter({'ordinary': 109})\r\n25 Counter({'ordinary': 108})\r\n26 Counter({'ordinary': 108})\r\n"
+}

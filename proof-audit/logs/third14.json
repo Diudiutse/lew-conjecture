@@ -1,0 +1,7 @@
+{
+  "file": "third14.py",
+  "sha256": "5ae7e6e74f3a92efd881a22785d878778c115307d91d2b11e3722fd80002ab66",
+  "exit": 0,
+  "seconds": 12.36,
+  "stdout": "100 False Counter({1: 284461, 0: 29640, 2: 6559})\r\n100 True Counter({1: 2296, 2: 949, 0: 715})\r\n78 False Counter({1: 274040, 0: 93534})\r\n78 True Counter({1: 2501, 0: 1708})\r\n60 False Counter({1: 365577, 0: 70140, 2: 953})\r\n60 True Counter({1: 3378, 0: 1092, 2: 249})\r\n"
+}

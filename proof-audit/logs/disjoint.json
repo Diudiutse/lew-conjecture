@@ -1,0 +1,7 @@
+{
+  "file": "disjoint.py",
+  "sha256": "27e6e9ce11f1b27bc266b09c6316af9ab7097b65e2427fda95fcc21e82bf2967",
+  "exit": 0,
+  "seconds": 8.27,
+  "stdout": "0 1948867 0\r\n1 2023538 31\r\n"
+}

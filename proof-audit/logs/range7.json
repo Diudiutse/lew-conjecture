@@ -1,0 +1,7 @@
+{
+  "file": "range7.py",
+  "sha256": "274067bd1aa35bd4cfa1a895e575c13c335931796bca32ef3ef8c3cd2c4d4c65",
+  "exit": 0,
+  "seconds": 219.38,
+  "stdout": "7 Counter({(0, 1): 57279, (2, 1): 2228, (5, 1): 1457, (0, 2): 45})\r\n8 Counter({'single': 3302, 9: 406, 5: 158, 'full': 3})\r\n9 Counter({'single': 1379, 9: 101})\r\n10 Counter()\r\n"
+}

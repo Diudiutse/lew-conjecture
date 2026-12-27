@@ -1,0 +1,7 @@
+{
+  "file": "range136.py",
+  "sha256": "029afef8a9bc0d8b792e0c0eda5e5a420b8f23a56cf0a4dc24c6dcd21bce7164",
+  "exit": 0,
+  "seconds": 295.06,
+  "stdout": "6 11 9 30 12684\r\n6 11 14 31 19525\r\n6 11 20 39 753587\r\n13 42680 503\r\nFalse Counter({5: 54040, 10: 4691, 9: 1379})\r\nTrue Counter({5: 1448, 10: 577, 9: 90})\r\nCounter({'group': 31759, 'fixed': 13206, 'clique': 866, 40: 50, 35: 30, 50: 15, 45: 10})\r\n"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "two.py",
+  "sha256": "36c381f0b8b036f10afa420cc7fbba61cce027b812de0197fef5c9d7d9d2fa1a",
+  "exit": 0,
+  "seconds": 0.16,
+  "stdout": "1970 471 (Fraction(44, 1), 3, 2, 2)\r\n"
+}

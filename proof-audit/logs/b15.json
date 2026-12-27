@@ -1,0 +1,7 @@
+{
+  "file": "b15.py",
+  "sha256": "b439066c8bd0878ae8929be80c61bb72230cd5d9b45c86bcddf3882fa92fd6d8",
+  "exit": 0,
+  "seconds": 5.15,
+  "stdout": "9 False 405/256\r\n9 True 19/4\r\n15 False 25992/15625\r\n15 True 19/4\r\n40 False 49/27\r\n40 True 139/36\r\n10 70 2434\r\n8 layers 1247\r\nCounter({1: 560527, 2: 4600, 0: 744})\r\n"
+}

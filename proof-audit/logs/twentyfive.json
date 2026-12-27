@@ -1,0 +1,7 @@
+{
+  "file": "twentyfive.py",
+  "sha256": "11f158d25dc06b346873ea6c7e9e5c985e8dc4989d72532072124dfe66e2bc6a",
+  "exit": 0,
+  "seconds": 277.36,
+  "stdout": "39 10 0 ok\r\n39 11 0 ok\r\n39 12 3788 ok\r\n39 13 303 ok\r\n39 14 0 ok\r\n160 ok\r\n180 ok\r\n200 ok\r\n220 ok\r\n240 ok\r\n260 ok\r\n280 ok\r\n300 ok\r\n320 ok\r\n340 ok\r\n210 ok\r\n"
+}

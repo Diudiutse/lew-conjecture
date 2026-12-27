@@ -1,0 +1,7 @@
+{
+  "file": "wide5run.py",
+  "sha256": "055dbae628206ecdffa96f9cc4d6bfcc1322ae86ea59daa8d615bf3f42654fb7",
+  "exit": 0,
+  "seconds": 114.74,
+  "stdout": "5 Counter({'d': 40030, 'l': 37824, 'q': 13234, 'p': 1480})\r\nCacheInfo(hits=1405624, misses=194438, maxsize=500000, currsize=194438)\r\n"
+}

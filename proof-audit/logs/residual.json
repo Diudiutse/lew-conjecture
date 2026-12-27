@@ -1,0 +1,7 @@
+{
+  "file": "residual.py",
+  "sha256": "13263f6ea75e28bb73464db305045345bf0d3e3494feb4bf69ce20a389e3989f",
+  "exit": 0,
+  "seconds": 23.77,
+  "stdout": "Counter({'near': 229319, 'far': 182701, 'small': 1563, 'large': 16})\r\n"
+}

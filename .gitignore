@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.aux
+*.out
+*.toc
+whiteboard/*.log

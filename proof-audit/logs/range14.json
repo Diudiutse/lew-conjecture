@@ -1,0 +1,7 @@
+{
+  "file": "range14.py",
+  "sha256": "26ec6b383821e8dff420e7caed9da6e26b9c06558f8e5cda105b71edbd2aeb8b",
+  "exit": 0,
+  "seconds": 9.3,
+  "stdout": "10 layers 37863\r\n13 Counter({'red': 101, 'ext': 82})\r\n14 Counter({'red': 75, 'ext': 43})\r\n15 Counter({'red': 48, 'ext': 26})\r\n16 Counter({'red': 27, 'ext': 18})\r\n17 Counter({'red': 19, 'ext': 12})\r\n18 Counter({'red': 30})\r\n19 Counter({'red': 30})\r\n20 Counter({'red': 30})\r\n"
+}

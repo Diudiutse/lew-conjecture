@@ -1,0 +1,7 @@
+{
+  "file": "floor5.py",
+  "sha256": "d95d0beff64d5fe631c14a0dce9bb718fa2244896f3fb1ef12311de4698876bd",
+  "exit": 0,
+  "seconds": 1.16,
+  "stdout": "25 497/21492\r\n[8, 11, 14, 15, 16, 16, 17]\r\n31 46007/4594800\r\n"
+}

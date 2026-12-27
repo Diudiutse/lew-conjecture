@@ -1,0 +1,7 @@
+{
+  "file": "range15b.py",
+  "sha256": "7fc722be47d10c706e33ea7cf3890fe5de0dc9a21b2f32dfd0f0989ba9a89974",
+  "exit": 0,
+  "seconds": 69.19,
+  "stdout": "9 Counter({'angle': 2544, 'tail': 399, 'split': 148, 'clique': 23, 'four': 22})\r\n10 Counter({'angle': 2402, 'tail': 399, 'split': 40, 'clique': 22, 'four': 19})\r\n11 Counter({'angle': 2666, 'tail': 400, 'clique': 13})\r\n12 Counter({'angle': 2754, 'tail': 400, 'clique': 1})\r\n"
+}

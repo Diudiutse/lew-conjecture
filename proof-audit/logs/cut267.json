@@ -1,0 +1,7 @@
+{
+  "file": "cut267.py",
+  "sha256": "4992f0c75f3cda2dea6b8fabb8c37c4dcd8d650d934920346f7882c45ef7b35e",
+  "exit": 0,
+  "seconds": 8.87,
+  "stdout": "Counter({'intervals': 1269, Fraction(64, 1): 557, Fraction(32, 1): 271, Fraction(128, 1): 100, Fraction(16, 1): 36, Fraction(256, 1): 32, Fraction(512, 1): 16}) 1012\r\n"
+}

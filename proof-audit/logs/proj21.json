@@ -1,0 +1,7 @@
+{
+  "file": "proj21.py",
+  "sha256": "071478d5a0130d6a9b8ba51e3b0c33d615133bb90dc42bb41d050f7f81883eed",
+  "exit": 0,
+  "seconds": 11.62,
+  "stdout": "21 Counter({'h3': 1087227, 'head': 435842, 'h2': 66876})\r\n"
+}

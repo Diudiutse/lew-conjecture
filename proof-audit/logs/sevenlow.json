@@ -1,0 +1,7 @@
+{
+  "file": "sevenlow.py",
+  "sha256": "5cf7f20784815ea4116be2fc7441a66d2f205b65f8faddaceff875fe07f4ce05",
+  "exit": 0,
+  "seconds": 1542.02,
+  "stdout": "14 14 [1285, 5196, 32536, 136160, 216087, 54050, 1380, 37200] CacheInfo(hits=2491079, misses=59049, maxsize=None, currsize=59049)\r\n15 15 [1251, 4663, 27426, 99012, 120036, 20238, 654, 37014] CacheInfo(hits=1568121, misses=58757, maxsize=None, currsize=58757)\r\n16 16 [1210, 4209, 22548, 72062, 63953, 7359, 651, 36828] CacheInfo(hits=934293, misses=58434, maxsize=None, currsize=58434)\r\n17 18 [1187, 3768, 19350, 53335, 34909, 2862, 648, 36641] CacheInfo(hits=674188, misses=58214, maxsize=None, currsize=58214)\r\n19 20 [1069, 2967, 12962, 26304, 6865, 561, 641, 36263] CacheInfo(hits=428843, misses=57633, maxsize=None, currsize=57633)\r\n"
+}

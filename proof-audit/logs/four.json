@@ -1,0 +1,7 @@
+{
+  "file": "four.py",
+  "sha256": "f6036003f9b8db0c93a12b36aa5c3ac18bfb511c6f2250525072560962791bc4",
+  "exit": 0,
+  "seconds": 61.36,
+  "stdout": "Counter({(1, 1): 15525, (0, 0): 125, (1, 0): 98})\r\n"
+}

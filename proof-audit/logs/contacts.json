@@ -1,0 +1,7 @@
+{
+  "file": "contacts.py",
+  "sha256": "dc189944eea17c1817fa7e8e47fdd1de160e115ffcc8710359eecbadf836f7a6",
+  "exit": 0,
+  "seconds": 120.21,
+  "stdout": "cut 70\n11 1 1\n11 2 2\n11 3 3\n11 4 4\n11 5 5\n11 6 6\n11 7 5\n11 8 4\n11 9 3\n11 10 2\n11 11 1\ncut 85\n12 1 1\n12 2 2\n12 3 3\n12 4 4\n12 5 5\n12 6 6\n12 7 6\n12 8 5\n12 9 4\n12 10 3\n12 11 2\n12 12 1\n"
+}

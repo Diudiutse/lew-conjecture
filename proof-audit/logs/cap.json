@@ -1,0 +1,7 @@
+{
+  "file": "cap.py",
+  "sha256": "558995d167c25c147fffd402592d7ae8b0a8a161264b125eb757976cddf4ccc1",
+  "exit": 0,
+  "seconds": 15.57,
+  "stdout": "Counter({'two': 104157, 'range': 6305, 'three': 4424, 'one': 170})\r\n"
+}

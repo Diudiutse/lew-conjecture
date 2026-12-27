@@ -1,0 +1,7 @@
+{
+  "file": "proj16.py",
+  "sha256": "3464aec81c1d0e5cdc56b685f319a5c1bd9fec3f404f10f3dd1472fc134523e2",
+  "exit": 0,
+  "seconds": 16.76,
+  "stdout": "16 Counter({'head': 255284, 'h3': 148356, 'h2': 19808})\r\n17 Counter({'h3': 415523, 'head': 413238, 'h2': 30943})\r\n10 79 59544\r\n11 84 2443\r\n12 88 124\r\n"
+}

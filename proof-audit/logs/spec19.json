@@ -1,0 +1,7 @@
+{
+  "file": "spec19.py",
+  "sha256": "b7cb8ab553fe79003c2afaef803062970752c2cd676b5d1d8fa635ddcc1c106d",
+  "exit": 0,
+  "seconds": 12.16,
+  "stdout": "17 17 17/700\r\n18 18 1/9600\r\n19 21 29403/3777200\r\n"
+}
