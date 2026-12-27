@@ -28,7 +28,7 @@ When both clique types have size at most $L$, adjacent pairs have at most $2(L-2
 
 ## FD5 Concave envelope
 
-Put $T=m+6$. Removing two ridge rows bounds the next pair sum by $y+C-\epsilon$ through interlacing. Use lower prefix bounds $p,p+s+\eta$. Include zero, $(4,T)$ and any available third-prefix bound. Actual prefixes are concave and dominate the least concave majorant. Construct it by taking the largest slope to a future point and joining the furthest maximizer, recursively. Subsequent slopes cannot increase and every chord is necessary. The powers routine checks integrality and nonnegativity after scaling slopes by 960. The fourth value exceeds three and total strictly exceeds $T$. Thus both power sums strictly exceed the sums for these slopes. Deduct $p^j+s^j$ and denote the results $D_j$.
+Put $T=m+6$. Removing two ridge rows bounds the next pair sum by $y+C-\epsilon$ through interlacing. Use lower prefix bounds $p,p+s+\eta$. Include zero, $(4,T)$ and any available third-prefix bound. Actual prefixes are concave and dominate the least concave majorant. Construct it by taking the largest slope to a future point and joining the furthest maximizer, recursively. Subsequent slopes cannot increase and every chord is necessary. The powers routine checks integrality and nonnegativity after scaling slopes by 960. The fourth value exceeds three and total strictly exceeds $T$. By convexity and prefix domination, both power sums strictly exceed the corresponding power sums of these slopes. Deduct $p^j+s^j$ and denote the results $D_j$.
 
 Let $Y$ contain $e$ edges. Bound internal positives $H$ by RG2 and FD4 and total triangles below by $L$ from SM3 and FD4. Bound the signed internal and two-clique extension sum $G$ via DS2 breakpoints with capacity $2e$ and budget $(s-2)e$ since each residual edge ridge has original degree at most $s$. Also cap by $H-\binom j3+2e$. Write $B_X$ for covered degree plus signed triangles with two covered faces. Moment increments are at most $9y-2f+2e$ and $y+6(e+G+\sum B_X)$ respectively.
 
@@ -51,7 +51,7 @@ When near or at distance two, a group with only marked labels misses the second 
 
 The compression of $N$ on the two column images is at least $(s-L)I$. When far the off-diagonal is at most $4/\sqrt{ps}$ and also two. When near without overlap use matching norm one. With near overlap put $j=1+t$ and $G=B^\top B$. By FC3, $B^\top(N-sI)B$ has diagonal $p(p-s),0$ and off-diagonal $p-j$. Adding $G$ gives determinant at least $ps(p-s+1)-p^2\ge0$. For $p>s$ completing squares also yields $-(p-1)^2/[p(p-s)]$. Divide by $s-1$ and take the minimum loss with one for $L$. Use compression loss $(s-L)\delta$ to replace FD3's first denominator by $s-L-E$. Adding the third clique constant to both columns bounds the third prefix below by $p+s+q-h(p+s-2h)/(ps-h)$ via FC3 and disjoint supports. Round the deduction up to multiples of $1/80$.
 
-For $q\ge4$ the gap routine tests larger margins on mesh $1/40$ through one. Increase the certified lower bound only if all three types pass the exact PA1 averaging test individually. The second is still above two, sufficient for tail spectra. Bisection proposes candidates only and assumes no interval property. Keep the original lower bound on $f$.
+For $q\ge4$ the gap routine tests larger margins on mesh $1/40$ through one. Increase the certified lower bound only if all three types pass the exact PA1 averaging test individually. The second eigenvalue is still above two, sufficient for tail spectra. Bisection proposes candidates only and assumes no interval property. Keep the original lower bound on $f$.
 
 ## FP3 Two levels of signs
 
@@ -71,7 +71,7 @@ Cross edges $x=e-u-e'$ give at most $2x-(x-z)_+$ since double contacts produce n
 For $m\le79$ the full routine in param.py tests the entire family. Enumerate maximum negative clique $j\ge2$ subject to both FD4 bounds, $L=\max(p,j)$, and $E$ between the larger clique edge count and the minimum of the global and two deletion bounds. Replace $2L-7$ in FD4's two-step inequality by $p+j-7$. Bound positives $A$ using FD4's maximum-negative correction and cap by nonedge inclusion-exclusion less $K=\binom j3$. The signed sum is at most $A-\max(K,L_0-A)$. Jensen and minimum value at most $2-j$ require
 $w=4(m+2E)-(m+6)^2>4(j-2)^2$,
 $v=(m+6)^3-16(m+6E+6(A-\max(K,L_0-A)))<2w^{3/2}$.
-No feasible integer eliminates the pair $m,p$. This whole-family bound uses no 49-face result.
+If no admissible integer choice exists, discard the pair $(m,p)$. This whole-family bound uses no 49-face result.
 
 ## FP5 Sizes 50 through 79
 
@@ -93,7 +93,7 @@ For each $b$ the outside routine maximizes over feasible $r$ to obtain $Y_b$. Un
 
 ## FS3 Combined loss
 
-Internal mixed edges number at least $c=(e-A-b)_+$ and at most $l\min(3,g)$. Suppose $t$ nongraph faces have three covered neighbors. These require the common face and a matched pair so $t>0$ forces $h=1$. They have no residual graph neighbors or unmatched contacts, hence $c\le3(l-t),p-s\le2(y-t)$. Nongraph faces have at most three covered neighbors even including residual graph contacts, and those short of full covered degree have at most two covered contacts. For a forced graph third clique the center has at most $s-q$ covered extensions and each leaf two. Hence $f_*$ is at least
+Internal mixed edges number at least $c=(e-A-b)_+$ and at most $l\min(3,g)$. Suppose $t$ nongraph faces have three covered neighbors. These require the common face and a matched pair so $t>0$ forces $h=1$. They have no residual graph neighbors or unmatched contacts, hence $c\le3(l-t),p-s\le2(y-t)$. Nongraph faces have at most three covered neighbors even including residual graph contacts, and those short of full covered degree have at most two covered contacts. For a forced graph third clique the center has at most $s-q$ covered extensions and each leaf at most two. Hence $f_*$ is at least
 $F=\max(f,l+c,2l-t+[l<q-1]q(q+2-s)_+)$.
 
 Write total loss $\sum(4-B_X)$. Use FD5 on graph faces. Nongraph faces satisfy $B_X=n_X-\binom{n_X}2$ so each loses at least three, at least $u_X+1$ and twice its loss is at least $4-n_X+u_X+2$. At full three contacts these improve by one, three and five respectively. Twice total loss is at least $L(0)$ with $L(k)=\max(6l+2t+2k,2(p-s+l+3t),F+p-s+2l+5t+2k)$.

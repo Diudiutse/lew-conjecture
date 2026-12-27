@@ -618,7 +618,7 @@ At $\Delta=0$ three selected ridges cannot share a face. A nongraph row has at m
 
 \evidence{H13}{Three quadratics}
 \refs{Inputs: \nd{H5}\quad Checks: \hyperlink{ccover}{\texttt{cover.py}}}
-Set $\ell=t$ to relax the estimate. Weighted Cauchy--Schwarz with weights four and $4/3$ gives concave quadratics with maxima below $9/2,6,27/4$.
+For $h\ge3$ relax to $\ell=t$. Weighted Cauchy--Schwarz with weights four and $4/3$ gives quadratics with maxima below $9/2,6,27/4$.
 \[3+a/2+2a(1-z)+(x-2)z+z(2xz+8(1+x)(1-z)/3).\]
 
 \evidence{H14}{Concentration}
@@ -751,9 +751,9 @@ The split of $\binom k2$ remains valid at $j=k-1$. Convexity in the shifted deno
 
 \evidence{DO1}{Ordered vertex losses}
 \refs{Inputs: \nd{G2}, \nd{LT1}}
-Lose at most one vertex within a close component and at most two in each other group. One face must lose at least $r+2-2h+o$ vertices.
+Each further ridge costs at most one vertex within a near component or two when starting another. At least $r+2-2h+o$ singletons must each remove one vertex.
 
-\evidence{SQ1}{Adding a face back}
+\evidence{SQ1}{Adding a column back}
 \refs{Inputs: \nd{G1}}
 The complementary trace is $j+\delta$. Interpolate between two prefixes and maximize $2\sqrt\delta\|Au\|-\delta(s-L)$.
 
@@ -1912,7 +1912,7 @@ Ordinary neighbors are mutually negative. Each exception admits at most one ordi
 Disjoint two-color supports give $\sum f\le\tr(H-H^2)\le k/4$. Apply H\"older to obtain $m_0^3(k-1)^2<kv^2$. Count only $D-2$ interior cuts.
 
 \evidence{FT1}{Two-dimensional induction}
-\refs{Inputs: \nd{D13}, \nd{OM6}, \nd{DF3}, \nd{CI5}, \nd{LL2}, \nd{LL3}, \nd{DV4}, \nd{DV2}, \nd{DV3}, \nd{MC1}\quad Checks: \hyperlink{crange146}{\texttt{range146.py}}}
+\refs{Inputs: \nd{D13}, \nd{OM6}, \nd{DF3}, \nd{CI5}, \nd{LL2}, \nd{LL3}, \nd{DV4}, \nd{DV1}, \nd{DV3}, \nd{MC1}\quad Checks: \hyperlink{crange146}{\texttt{range146.py}}}
 Avoid the two most frequent points. A component in dimension fifteen has at least five faces by the omission test at $(6,16,4)$. Retain only the current minimum beyond the cutoff.
 
 \evidence{FT2}{Three candidates}
@@ -2601,7 +2601,7 @@ Two common neighbors lie in a negative clique. The row sum of the corrected Gram
 
 \evidence{WN1}{Basic links for ranks 22 through 36}
 \refs{Inputs: \nd{High}, \nd{BA3}, \nd{FM2}, \nd{FM4}, \nd{FM5}, \nd{BA8}, \nd{BA6}\quad Checks: \hyperlink{clow36}{\texttt{low36.py}}}
-The three losses are $1+2+4$, $3+2$ and $2+4+6$. With all omissions double, keep $n-1$ points and at least $\lceil n/2\rceil-1$ more high ridges.
+The three losses are $1+2+4$, $3+2$ and $2+4+6$. For double omissions retain $n-1$ ridges. The $\lceil n/2\rceil-1$ high ridges may overlap this set. Take coordinatewise maxima.
 
 \evidence{WN2}{Simultaneous exchanges}
 \refs{Inputs: \nd{FM4}, \nd{BA5}}
@@ -2625,7 +2625,7 @@ The ratio of $p-2$ to $p-1$ is at most $1-\delta$. The derivative at the join is
 
 \evidence{TRQ2}{Polynomial tail}
 \refs{Inputs: \nd{TRQ1}, \nd{UB4}\quad Checks: \hyperlink{csquare}{\texttt{square.py}}}
-For $w^2\ge2c$ use $1/[w^2(1-w)^2]\ge16$. For smaller $w$ enlarge the positive coefficient to $2.23$. Include the leading quartic at infinity.
+For $w^2\ge2c$ use $1/[w^2(1-w)^2]\ge16$. For $w^2<2c$ use the lower bound $B-c\ge2.23$. Include the leading quartic at infinity.
 
 \evidence{AT1}{Exact trace}
 \refs{Inputs: \nd{TRQ4}, \nd{TRQ2}}
@@ -2716,8 +2716,8 @@ Since $k^2v$ is integral, round a strict nongrid threshold down to the preceding
 Fix the leading sum and equalize the remaining squares in two groups. The comparison decreases in $z$, so test at $\min(j,x)$. Check stationary points and boundary values of the quadratic.
 
 \evidence{WN8}{Two-point omissions}
-\refs{Inputs: \nd{XC1}, \nd{G3}}
-Keep the signed difference at double contacts. Use $(1-\alpha)(f-z)^2\ge0$ and $\alpha+1/p\le1$ to absorb the single-contact loss.
+\refs{Inputs: \nd{XC1}, \nd{G3}, \nd{LL2}}
+With just one available coordinate, average the remaining spectrum using $n\ge2c$ by \nd{LL2}. The tangent leaves $(1-\alpha)(f-z)^2\ge0$.
 
 \evidence{WN9}{Tangent angles}
 \refs{Inputs: \nd{BA1}, \nd{LL4}, \nd{G3}}
@@ -2858,7 +2858,7 @@ After centering, a single internal coordinate has projected square $1-1/\ell$. T
 
 \evidence{LW24}{Third cut}
 \refs{Inputs: \nd{LW22}, \nd{LW23}\quad Checks: \hyperlink{ctriple}{\texttt{triple.py}}}
-Reselect a clique covering at least $s+D-2-v$ when $D-3$ is insufficient. For seven omissions in dimension 29 use 122, 107 and 89 as the first count passes 104 and 119.
+Reselect a clique covering at least $s+D-2-v$ when $D-3$ is insufficient. In dimension 29 the bounds are 122, 107 and 89 at the two splits 105 and 120. The code relaxes 107 to 106.
 
 \evidence{LW25}{Fourteen points}
 \refs{Inputs: \nd{LW24}\quad Checks: \hyperlink{ctriple}{\texttt{triple.py}}}
@@ -2882,7 +2882,7 @@ With one outside point the common candidate contributes at most $1+b\le4b/3$ whe
 
 \evidence{AV14}{Weighted traversals}
 \refs{Inputs: \nd{AV2}, \nd{AV8}}
-Different branches require different nonadjacent ridges. Each branch costs at most $2/3$, giving at most $4j/3$ together. Use weight at least $2\ell/3$ in the initial mean.
+For $d<j$, charge $4/3$ per edge and an extra $2/3$ per component. The total is at most $4d/3+2(j-d)/3\le4j/3$. Use weight at least $2\ell/3$ in the initial mean.
 
 \evidence{AV23}{Four common-face cases}
 \refs{Inputs: \nd{AV14}, \nd{AV7}}
@@ -2954,7 +2954,7 @@ A two-point cut exceeds 500 edges. One ridge has at least 126 residual neighbors
 
 \evidence{NG1}{Original component spectrum}
 \refs{Inputs: \nd{LW4}, \nd{AV17}, \nd{G3}, \nd{WN7}, \nd{UN3}, \nd{LL2}\quad Checks: \hyperlink{cnetproof}{\texttt{netproof.py}}}
-A singly covered row has at least one adjacent ridge leaving just one edge. A multiply covered row costs at most $b'-1+2(j-b')\le2j-3$. Keep $j<h$ to invoke the earlier prefix bound.
+For a singly covered face, some adjacent ridge contributes at most one retained edge. A multiply covered row costs at most $b'-1+2(j-b')\le2j-3$. Keep $j<h$ to invoke the earlier prefix bound.
 
 \evidence{NG2}{Zero net correction}
 \refs{Inputs: \nd{NG1}, \nd{AV2}, \nd{AV14}, \nd{AV6}\quad Checks: \hyperlink{cnetproof}{\texttt{netproof.py}}}
@@ -3028,7 +3028,7 @@ Apply the integer gain only to the independent norm estimate. Preserve the trace
 
 \evidence{EF5}{Fixed designation count}
 \refs{Inputs: \nd{EF4}, \nd{AT2}, \nd{UB5}}
-Only nondesignated adjacent ridges repeat. Each column contributes at most $\min(d,t-z)$ and the total is at most $2k(t-z)$. Use the common-face capacity $kd+1$.
+Only nondesignated neighbors cause repeats. With $kd$ bounding the graph degree, $b_i\le k\min(d,t-z)$ and $\sum_i b_i\le2k(t-z)$. The common-face capacity is $kd+1$.
 
 \evidence{EF7}{Negative-clique vector}
 \refs{Inputs: \nd{EF5}, \nd{WN4}}
@@ -3044,11 +3044,11 @@ Two designations force a common extension. Add the common neighbor, $h-j$ privat
 
 \evidence{EF9}{Negative-clique sizes}
 \refs{Inputs: \nd{EF8}, \nd{EF6}}
-Scale by $10^{10}$. Round favorable corrections down and adverse terms up. Enumerate $q$ from the first integer above its strict lower bound through $R+2$.
+Scale by $10^{10}$. Round favorable corrections down and adverse terms up. Take $q$ from the largest of two and the integer lower bounds in EF5 and EF7 through $R+2$.
 
 \evidence{EF10}{Several isolated ridges}
 \refs{Inputs: \nd{EF3}, \nd{AV26}, \nd{AV14}}
-At least $s_0+2$ shared neighbors conflict with the external limit nine, forcing a common group. For sizes $m,1,1$ take the weakest of the three placements.
+An isolated ridge in another group would share at least $(s_0+2)+py-y>9$ neighbors with a maximizer. For sizes $m,1,1$ use the weakest placement.
 
 \evidence{EF11}{Overlap of loss sets}
 \refs{Inputs: \nd{EF10}}

@@ -5,7 +5,7 @@
 In PC2 retain $t_i=(p_i-1)_+$. Given degree cap $P$ let $0\le\delta\le1/(P-1)$, taking zero without a cap. The single-contact cost $p_i-2$ charged to $p_i-1$ paths gives ratio at most $1-\delta$, hence $R\le2(1-\delta)(L-X)$. Combine with PC2's second inequality with weights $1-2c,c$ to get
 $$R+c\|F\|^2+(B-c)X\le BL,\qquad B=2+6c-2\delta(1-2c),\quad X=\operatorname{tr}M^2,\quad L=m(m-1).$$
 
-In the spectral basis of $M$ let $l$ denote a positive-part eigenvalue and fix $a>0$. For $l>a$ put $\gamma=\min(1,2cl^2/(l-a)^2)$, zero otherwise. Let $D_x$ be nonnegative diagonal with squared entries $2\gamma(l-x)_+$ for $x\ge a$. Project by $P_x$ onto the orthogonal complement of $D_xB_j$ for $t_j>x$ and set $C=\int D_xP_xD_x\,dx$ from a to the largest positive value, zero on an empty range. The pseudoinverse representation ensures measurability. Writing $BB^\top$ here for PC2's ridge product, $\operatorname{tr}CBB^\top\le R$ since each column contributes only above $t_j$. Completing squares gives
+In the spectral basis of $M$ let $l$ denote a positive-part eigenvalue and fix $a>0$. For $l>a$ put $\gamma=\min(1,2cl^2/(l-a)^2)$, zero otherwise. Let $D_x$ be nonnegative diagonal with squared entries $2\gamma(l-x)_+$ for $x\ge a$. Project by $P_x$ onto the orthogonal complement of $D_xB_j$ for $t_j>x$ and set $C=\int D_xP_xD_x\,dx$ from a to the largest positive value, zero on an empty range. The pseudoinverse representation ensures measurability. Writing $BB^\top$ here for PC2's ridge product, $\operatorname{tr}CBB^\top\le R$ since each column contributes only for $x\ge t_j$. Completing squares gives
 $$R+c\|F\|^2\ge\operatorname{tr}CM_+^2-\operatorname{tr}C^2/(4c).$$
 Since $C\preceq\operatorname{diag}\gamma(l-a)_+^2$, the right side dominates
 $$\int\sum_i(P_x)_{ii}2(l_i-x)_+G(l_i)\,dx,\qquad G=\gamma(l^2-\gamma(l-a)^2/(4c)).$$
@@ -15,7 +15,7 @@ $$\sum_iG(l_i)(l_i-\max(a,t_i))_+^2+(B-c)X\le BL.$$
 
 ## TRQ2 Polynomial tail
 
-Put $w=(l-a)/l$ on $l>a$. For $w^2\ge2c$ use $G\ge16ca^2$. Otherwise use $l^2\ge(l-\max(a,t))_+^2/w^2$ in X and require $B-c\ge2.23$. For $m_0\ge a$ verify
+Put $w=(l-a)/l$ on $l>a$. For $w^2\ge2c$ use $G\ge16ca^2$. Otherwise use $l^2\ge(l-\max(a,t))_+^2/w^2$ in X and require $B-c\ge2.23$. Since $4c(1-w)^2\ge0$, replacing $B-c$ by its lower bound $2.23$ can only decrease the expression to be proved nonnegative. For $m_0\ge a$ verify
 $$m_0^2w^2(4c-w^2)+(1-w)^2(4c\cdot2.23-64c^2m_0^2w^2)\ge0.$$
 For ranks 13 through 170 square.prove first checks the c range. On $[l,h]$ substitute $w=(l+hX)/(1+X)$, multiply by $(1+X)^4$ and recover the five coefficients from $0,\pm1,\pm2$. Nonnegative coefficients cover the interval including endpoints by constant and leading coefficients. Bisect on failure with asserted depth limit and round radical endpoints up. Take $a=ks-1,m_0=\lceil K's-1\rceil$ and $\delta=1/(K's_+-1)$ if $\tau<1$, otherwise zero. Thus replace b of UB4 by $\sqrt{B/(16c)}/((s-\epsilon)\sqrt K)$ since $1+\max(t_i,a)\le\sigma$ and the positive excess vector has norm at most $m\sqrt{B/(16c)}/a$.
 
@@ -41,13 +41,13 @@ with right radical $\sqrt{2k^2V(kL-p)}$ plus nonnegative terms independent of p.
 
 ## TRQ6 Integer thresholds
 
-For fixed rank use integer thresholds $p_i=\lfloor kS(i/k)\rfloor$. The minimum selected degree is at least $p_h+1$. Put $ks'=\max(p_h+1,m_{h+1})$ using only the first term for a full selection. The rectangle lower endpoint is $(p_{kl}+1)/k$ and upper endpoint $\max(p_{k\tau}+1,p_{k\tau+1})/k$. The upper bound works also without ridges. Verify $s>x+3\epsilon$ per box and otherwise follow UB9.
+For fixed rank use integer thresholds $p_i=\lfloor kS(i/k)\rfloor$. The minimum selected degree is at least $p_h+1$. Put $ks'=\max(p_h+1,m_{h+1})$ using only the first term for a full selection. The rectangle lower endpoint is $(p_{kl}+1)/k$ and upper endpoint $\max(p_{k\tau}+1,p_{k\tau+1})/k$. The two indices in the maximum are $k\tau$ and $k\tau+1$, respectively. The upper bound also holds when no ridge is selected. Verify $s>x+3\epsilon$ per box and otherwise follow UB9.
 
 Using the lower-range table at ranks 37–49 left the leading interval 13/47,1/47 unresolved. Replacing the first five rows by centered's dedicated table resolves all. The archive logs/square.json gives strict upper bounds 2.86 at 45–47, 2.80 at 48–49 and 125/44 at 44. For 13–43 the final per-rank list gives the first excluded r. Only rows needed for the proof are used.
 
 ## FM2 Combining compressions
 
-The m-dimensional compressions in BA7–8 have diagonal d. Subtracting d gives zero spectral sum and squares at most $m(m-1)$. If the jth centered value is $-b<0$ then $j>1$ and the first $j-1$ total at least $(m-j+1)b$. Cauchy gives $b^2\le(j-1)(m-1)/(m-j+1)$. The spectrum routine of multi44 floors the radical and adds one. Interlacing inequalities constrain the same ordered spectrum and can be maximized coordinatewise. Retain $h\le k-2$ bounds $e_i\ge k-1$. In MP2, $P=s+hw-g(w)\ge\sum e_i$. Use first term $P-\sum_{i=2}^he_i$, then $e_2,\ldots,e_h$ and $k-h$ copies of w. Shorter prefixes subtract lower terms from the h-prefix and longer ones use the original tangent. After separating the total lower the first to $e_1$. For each w compressed uses BA1's reverse pairing.
+The m-dimensional compressions in BA7–8 have diagonal d. Subtracting d gives zero spectral sum and squares at most $m(m-1)$. If the jth centered value is $-b<0$ then $j>1$ and the last $m-j+1$ values are each at most $-b$. Hence the first $j-1$ total at least $(m-j+1)b$. Cauchy gives $b^2\le(j-1)(m-1)/(m-j+1)$. The spectrum routine of multi44 floors the radical and adds one. Interlacing inequalities constrain the same ordered spectrum and can be maximized coordinatewise. Retain $h\le k-2$ bounds $e_i\ge k-1$. In MP2, $P=s+hw-g(w)\ge\sum e_i$. Use first term $P-\sum_{i=2}^he_i$, then $e_2,\ldots,e_h$ and $k-h$ copies of w. Shorter prefixes subtract lower terms from the h-prefix and longer ones use the original tangent. After separating the total lower the first to $e_1$. For each w compressed uses BA1's reverse pairing.
 
 ## FM3 Ranks 44 through 49
 
@@ -57,7 +57,7 @@ At [740] and above use BA12's new threshold. Each point also misses a ridge of d
 
 ## FM4 Exchanging adjacent ridges
 
-Suppose n exceptional points each initially have a cover by at most q ridges including B missing at most v. With j shared ridges and l retained intersection points, assume current omission at most V. Let W be the strict LL2 or BA5 minimum rounded down plus one. If $h(V+2j(q-j))<(h-1)W$, at most $h-1$ points lack a new adjacent ridge in their cover since a nonadjacent ridge touches at most $2j$ exterior neighbors. If $l(V+(2k-1)(q-j))<(l-1)W$, the same incidence count forces an adjacent new ridge covering at least $2k$ exterior neighbors. Choose an adjacent ridge maximizing coverage outside the union. It has degree at least $2k$, as does B by maximality. Remove the exceptional $h-1$ points and at most one missed by this ridge. For every other point replace an adjacent ridge in its list by this one. Both contain that point, allowing comparison of full outside coverage. At most $q-j-1$ overlaps with other unselected ridges are lost. Decrease l by h and increase V by $q-j-1$ recursively. At termination $lV<(l-1)W$ contradicts the count.
+Suppose n exceptional points each initially have a cover by at most q ridges including B missing at most v. With j shared ridges and l retained intersection points, assume current omission at most V. Let W be the strict LL2 or BA5 minimum rounded down plus one. If $h(V+2j(q-j))<(h-1)W$, at most $h-1$ points lack a new adjacent ridge in their cover since a nonadjacent ridge touches at most $2j$ exterior neighbors. If $l(V+(2k-1)(q-j))<(l-1)W$, the same incidence count forces an adjacent new ridge covering at least $2k$ exterior neighbors. Choose an adjacent ridge maximizing coverage outside the union. It has degree at least $2k$, as does B by maximality. Remove those exceptional points (at most $h-1$) and at most one missed by this ridge. For every other point replace an adjacent ridge in its list by this one. Both contain that point, allowing comparison of full outside coverage. At most $q-j-1$ overlaps with other unselected ridges are lost. Decrease l by h and increase V by $q-j-1$ recursively. At termination $lV<(l-1)W$ contradicts the count.
 
 ## FM5 Signed crossings
 

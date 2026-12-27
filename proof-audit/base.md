@@ -18,7 +18,7 @@ At fixed dimension minimize failing rank, then family size, then maximize the su
 
 ## G4 Maximum excess
 
-Independently of the choice in G3, minimize the number of faces at fixed face size. Some $S_j-m-\binom j2$ is positive by G1. Choose the first maximizer $k$, setting $S_0=0$. The trace $m$ gives $k<m$. Strict backward and weak forward comparisons give $\lambda_k>k-1,\lambda_{k+1}\le k$. Proper subfamilies satisfy all bounds. The forward comparison is specific to this choice.
+Independently of the choice in G3, minimize the number of faces among counterexamples at fixed face size. Some $S_j-m-\binom j2$ is positive by G1. Choose the first maximizer $k$, setting $S_0=0$. The trace $m$ gives $k<m$. Strict backward and weak forward comparisons give $\lambda_k>k-1,\lambda_{k+1}\le k$. Proper subfamilies satisfy all bounds. The forward comparison is specific to this choice.
 
 ## K1 Rank one
 
@@ -56,7 +56,7 @@ Let $r$ and $e$ count internal nonedges and edges. Each nonedge has at most four
 
 ## C2 Integer breakpoints
 
-[two.py](two.py) scans $2\le y\le10,2\le p\le20,0\le e<\binom y2$ subject to R2a, R2b and R2d. For $0\le t\le\min(H,\lfloor(p-2)e/3\rfloor)$, $Z$ changes slope only at $L,(p-3)e/3$. Test endpoints and adjacent integers at each breakpoint. Of 1970 cases, 471 have positive square slack. All corresponding cube deficits are nonnegative and the minimum squared deficit minus cubed slack is 44.
+[two.py](two.py) scans $2\le y\le10,2\le p\le20,0\le e<\binom y2$ subject to R2a, R2b and R2d. For $0\le t\le\min(H,\lfloor(p-2)e/3\rfloor)$, $Z$ changes slope only at $L,(p-3)e/3$. Test endpoints and adjacent integers at each breakpoint. Of 1970 cases, 471 have positive square slack. All corresponding cube deficits are nonnegative and the minimum squared deficit minus cubed slack is 44. Between successive breakpoints the function is affine, so the two boundary integers of each nonempty piece suffice. No relaxation of the integer domain is needed.
 
 ## K2 Rank two
 

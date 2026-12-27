@@ -994,7 +994,7 @@ Uses [FC1](#fc1), [H1](#h1), [BC](#bc), [AS6](#as6).
 
 ## FD2
 
-[Small remainders](proof-audit/four.md?plain=1#L7-L10) · p. 29
+[Small remainders](proof-audit/four.md?plain=1#L7-L10) · p. 28
 
 Uses [PA7](#pa7).
 
@@ -1068,7 +1068,7 @@ Uses [FP2](#fp2), [FP3](#fp3), [FP4](#fp4), [FD6](#fd6).
 
 ## FS1
 
-[Distant pairs](proof-audit/four.md?plain=1#L80-L83) · p. 30
+[Distant pairs](proof-audit/four.md?plain=1#L80-L83) · p. 29
 
 Uses [PA2](#pa2), [FP5](#fp5).
 
@@ -1162,7 +1162,7 @@ Uses [G2](#g2), [LT1](#lt1).
 
 ## SQ1
 
-[Adding a face back](proof-audit/fivedeg.md?plain=1#L39-L42) · p. 32
+[Adding a column back](proof-audit/fivedeg.md?plain=1#L39-L42) · p. 32
 
 Uses [G1](#g1).
 
@@ -3129,7 +3129,7 @@ Uses [DV1](#dv1).
 
 [Two-dimensional induction](proof-audit/d146.md?plain=1#L7-L12) · p. 59
 
-Uses [D13](#d13), [OM6](#om6), [DF3](#df3), [CI5](#ci5), [LL2](#ll2), [LL3](#ll3), [DV4](#dv4), [DV2](#dv2), [DV3](#dv3), [MC1](#mc1).
+Uses [D13](#d13), [OM6](#om6), [DF3](#df3), [CI5](#ci5), [LL2](#ll2), [LL3](#ll3), [DV4](#dv4), [DV1](#dv1), [DV3](#dv3), [MC1](#mc1).
 
 - [range146.py](proof-audit/range146.py) · [log](proof-audit/logs/range146.json)
 
@@ -4375,7 +4375,7 @@ Uses [BA7](#ba7), [BA8](#ba8).
 
 ## WN10
 
-[Eight large ridges](proof-audit/window.md?plain=1#L59-L62) · p. 74
+[Eight large ridges](proof-audit/window.md?plain=1#L74-L77) · p. 74
 
 Uses [FM7](#fm7), [FM2](#fm2), [BA8](#ba8).
 
@@ -4617,21 +4617,21 @@ Uses [BA5](#ba5), [UN3](#un3).
 
 ## WN8
 
-[Two-point omissions](proof-audit/window.md?plain=1#L41-L46) · p. 76
+[Two-point omissions](proof-audit/window.md?plain=1#L41-L61) · p. 76
 
-Uses [XC1](#xc1), [G3](#g3).
+Uses [XC1](#xc1), [G3](#g3), [LL2](#ll2).
 
 
 ## WN9
 
-[Tangent angles](proof-audit/window.md?plain=1#L47-L58) · p. 77
+[Tangent angles](proof-audit/window.md?plain=1#L62-L73) · p. 77
 
 Uses [BA1](#ba1), [LL4](#ll4), [G3](#g3).
 
 
 ## WN11
 
-[Ranks 27 through 30](proof-audit/window.md?plain=1#L63-L66) · p. 77
+[Ranks 27 through 30](proof-audit/window.md?plain=1#L78-L81) · p. 77
 
 Uses [WN1](#wn1), [WN2](#wn2), [WN6](#wn6), [WN7](#wn7), [WN8](#wn8), [WN9](#wn9), [WN10](#wn10), [FM8](#fm8).
 
@@ -4639,7 +4639,7 @@ Uses [WN1](#wn1), [WN2](#wn2), [WN6](#wn6), [WN7](#wn7), [WN8](#wn8), [WN9](#wn9
 
 ## WN12
 
-[Ranks 24 through 26](proof-audit/window.md?plain=1#L67-L70) · p. 77
+[Ranks 24 through 26](proof-audit/window.md?plain=1#L82-L85) · p. 77
 
 Uses [WN11](#wn11).
 
@@ -4647,7 +4647,7 @@ Uses [WN11](#wn11).
 
 ## WN13
 
-[Ranks 22 and 23](proof-audit/window.md?plain=1#L71-L73) · p. 77
+[Ranks 22 and 23](proof-audit/window.md?plain=1#L86-L88) · p. 77
 
 Uses [WN12](#wn12).
 
@@ -4940,7 +4940,7 @@ Uses [AV2](#av2), [AV8](#av8).
 
 ## AV23
 
-[Four common-face cases](proof-audit/means.md?plain=1#L169-L176) · p. 81
+[Four common-face cases](proof-audit/means.md?plain=1#L175-L182) · p. 81
 
 Uses [AV14](#av14), [AV7](#av7).
 
@@ -4962,7 +4962,7 @@ Uses [AT1](#at1), [TRQ4](#trq4), [AV3](#av3), [AV5](#av5), [AV6](#av6).
 
 ## AV17
 
-[Integer thresholds](proof-audit/means.md?plain=1#L137-L142) · p. 81
+[Integer thresholds](proof-audit/means.md?plain=1#L143-L148) · p. 81
 
 Uses [CI5](#ci5), [TRQ2](#trq2), [AV7](#av7), [AV6](#av6), [AV10](#av10), [AV11](#av11).
 
@@ -4980,7 +4980,7 @@ Uses [AV9](#av9), [AV6](#av6), [WN12](#wn12).
 
 ## AV16
 
-[Rank 24 in dimension 46](proof-audit/means.md?plain=1#L133-L136) · p. 81
+[Rank 24 in dimension 46](proof-audit/means.md?plain=1#L133-L142) · p. 81
 
 Uses [AV15](#av15), [WN7](#wn7).
 
@@ -4988,7 +4988,7 @@ Uses [AV15](#av15), [WN7](#wn7).
 
 ## AV18
 
-[Ranks 22 and 23](proof-audit/means.md?plain=1#L143-L146) · p. 81
+[Ranks 22 and 23](proof-audit/means.md?plain=1#L149-L152) · p. 81
 
 Uses [AV17](#av17), [AV16](#av16).
 
@@ -4999,7 +4999,7 @@ Uses [AV17](#av17), [AV16](#av16).
 
 ## AV19
 
-[First nine-rank pass](proof-audit/means.md?plain=1#L147-L150) · p. 82
+[First nine-rank pass](proof-audit/means.md?plain=1#L153-L156) · p. 82
 
 Uses [AV18](#av18).
 
@@ -5023,7 +5023,7 @@ Uses [AV7](#av7), [AT6](#at6).
 
 ## AV20
 
-[Matching check](proof-audit/means.md?plain=1#L151-L156) · p. 82
+[Matching check](proof-audit/means.md?plain=1#L157-L162) · p. 82
 
 Uses [AV19](#av19), [AV12](#av12), [AV13](#av13), [AV14](#av14).
 
@@ -5034,14 +5034,14 @@ Uses [AV19](#av19), [AV12](#av12), [AV13](#av13), [AV14](#av14).
 
 ## AV21
 
-[Isolated start](proof-audit/means.md?plain=1#L157-L164) · p. 82
+[Isolated start](proof-audit/means.md?plain=1#L163-L170) · p. 82
 
 Uses [AV20](#av20).
 
 
 ## AV22
 
-[Rank nineteen](proof-audit/means.md?plain=1#L165-L168) · p. 82
+[Rank nineteen](proof-audit/means.md?plain=1#L171-L174) · p. 82
 
 Uses [AV21](#av21).
 
@@ -5049,7 +5049,7 @@ Uses [AV21](#av21).
 
 ## AV24
 
-[Second pass](proof-audit/means.md?plain=1#L177-L180) · p. 82
+[Second pass](proof-audit/means.md?plain=1#L183-L186) · p. 82
 
 Uses [AV23](#av23), [AV22](#av22).
 
@@ -5060,7 +5060,7 @@ Uses [AV23](#av23), [AV22](#av22).
 
 ## AV25
 
-[Group enumeration](proof-audit/means.md?plain=1#L181-L192) · p. 82
+[Group enumeration](proof-audit/means.md?plain=1#L187-L198) · p. 82
 
 Uses [AV24](#av24).
 
@@ -5068,14 +5068,14 @@ Uses [AV24](#av24).
 
 ## AV26
 
-[A fifth class](proof-audit/means.md?plain=1#L193-L198) · p. 82
+[A fifth class](proof-audit/means.md?plain=1#L199-L204) · p. 82
 
 Uses [AV25](#av25), [AV12](#av12).
 
 
 ## AV27
 
-[Separated pairs](proof-audit/means.md?plain=1#L199-L206) · p. 82
+[Separated pairs](proof-audit/means.md?plain=1#L205-L212) · p. 82
 
 Uses [AV25](#av25), [LW4](#lw4).
 
@@ -5083,7 +5083,7 @@ Uses [AV25](#av25), [LW4](#lw4).
 
 ## NG1
 
-[Original component spectrum](proof-audit/means.md?plain=1#L239-L254) · p. 82
+[Original component spectrum](proof-audit/means.md?plain=1#L245-L260) · p. 82
 
 Uses [LW4](#lw4), [AV17](#av17), [G3](#g3), [WN7](#wn7), [UN3](#un3), [LL2](#ll2).
 
@@ -5091,7 +5091,7 @@ Uses [LW4](#lw4), [AV17](#av17), [G3](#g3), [WN7](#wn7), [UN3](#un3), [LL2](#ll2
 
 ## NG2
 
-[Zero net correction](proof-audit/means.md?plain=1#L255-L267) · p. 83
+[Zero net correction](proof-audit/means.md?plain=1#L261-L273) · p. 83
 
 Uses [NG1](#ng1), [AV2](#av2), [AV14](#av14), [AV6](#av6).
 
@@ -5099,7 +5099,7 @@ Uses [NG1](#ng1), [AV2](#av2), [AV14](#av14), [AV6](#av6).
 
 ## AV28
 
-[Seven boundary dimensions](proof-audit/means.md?plain=1#L207-L210) · p. 83
+[Seven boundary dimensions](proof-audit/means.md?plain=1#L213-L216) · p. 83
 
 Uses [AV26](#av26), [AV27](#av27), [NG2](#ng2).
 
@@ -5113,14 +5113,14 @@ Uses [AV26](#av26), [AV27](#av27), [NG2](#ng2).
 
 ## AV29
 
-[Matching projection](proof-audit/means.md?plain=1#L211-L224) · p. 83
+[Matching projection](proof-audit/means.md?plain=1#L217-L230) · p. 83
 
 Uses [AV13](#av13), [AV12](#av12), [AT3](#at3).
 
 
 ## AV30
 
-[Half weights](proof-audit/means.md?plain=1#L225-L230) · p. 83
+[Half weights](proof-audit/means.md?plain=1#L231-L236) · p. 83
 
 Uses [AV27](#av27), [AV23](#av23).
 
@@ -5128,7 +5128,7 @@ Uses [AV27](#av27), [AV23](#av23).
 
 ## AV31
 
-[Final high ends](proof-audit/means.md?plain=1#L231-L234) · p. 83
+[Final high ends](proof-audit/means.md?plain=1#L237-L240) · p. 83
 
 Uses [AV28](#av28), [AV29](#av29), [AV30](#av30).
 
@@ -5171,7 +5171,7 @@ Uses [LW29](#lw29), [LW26](#lw26), [LW28](#lw28).
 
 ## AV32
 
-[Upper endpoints](proof-audit/means.md?plain=1#L235-L238) · p. 84
+[Upper endpoints](proof-audit/means.md?plain=1#L241-L244) · p. 84
 
 Uses [AV31](#av31).
 
@@ -5253,21 +5253,21 @@ Uses [EF8](#ef8), [EF6](#ef6).
 
 ## EF10
 
-[Several isolated ridges](proof-audit/finish.md?plain=1#L107-L116) · p. 85
+[Several isolated ridges](proof-audit/finish.md?plain=1#L107-L120) · p. 85
 
 Uses [EF3](#ef3), [AV26](#av26), [AV14](#av14).
 
 
 ## EF11
 
-[Overlap of loss sets](proof-audit/finish.md?plain=1#L117-L124) · p. 85
+[Overlap of loss sets](proof-audit/finish.md?plain=1#L121-L128) · p. 85
 
 Uses [EF10](#ef10).
 
 
 ## EF12
 
-[Cyclic pairing](proof-audit/finish.md?plain=1#L125-L130) · p. 85
+[Cyclic pairing](proof-audit/finish.md?plain=1#L129-L134) · p. 85
 
 Uses [EF11](#ef11), [AV6](#av6).
 
@@ -5275,21 +5275,21 @@ Uses [EF11](#ef11), [AV6](#av6).
 
 ## EF13
 
-[Small components](proof-audit/finish.md?plain=1#L131-L136) · p. 85
+[Small components](proof-audit/finish.md?plain=1#L135-L140) · p. 85
 
 Uses [EF12](#ef12).
 
 
 ## EF14
 
-[Exhausting the alternatives](proof-audit/finish.md?plain=1#L137-L142) · p. 85
+[Exhausting the alternatives](proof-audit/finish.md?plain=1#L141-L146) · p. 85
 
 Uses [EF9](#ef9), [EF13](#ef13), [AV17](#av17), [AV28](#av28), [AV31](#av31).
 
 
 ## EF15
 
-[First three pairs](proof-audit/finish.md?plain=1#L143-L146) · p. 85
+[First three pairs](proof-audit/finish.md?plain=1#L147-L150) · p. 85
 
 Uses [EF14](#ef14).
 
@@ -5299,7 +5299,7 @@ Uses [EF14](#ef14).
 
 ## EF16
 
-[Rank fifteen](proof-audit/finish.md?plain=1#L147-L150) · p. 85
+[Rank fifteen](proof-audit/finish.md?plain=1#L151-L154) · p. 85
 
 Uses [EF15](#ef15).
 
@@ -5308,7 +5308,7 @@ Uses [EF15](#ef15).
 
 ## EF17
 
-[Rank fourteen](proof-audit/finish.md?plain=1#L151-L154) · p. 85
+[Rank fourteen](proof-audit/finish.md?plain=1#L155-L158) · p. 85
 
 Uses [EF16](#ef16).
 
@@ -5317,7 +5317,7 @@ Uses [EF16](#ef16).
 
 ## EF18
 
-[Rank thirteen](proof-audit/finish.md?plain=1#L155-L158) · p. 85
+[Rank thirteen](proof-audit/finish.md?plain=1#L159-L162) · p. 85
 
 Uses [EF17](#ef17).
 
@@ -5325,14 +5325,14 @@ Uses [EF17](#ef17).
 
 ## End
 
-[Exhaustion](proof-audit/finish.md?plain=1#L159-L173) · p. 86
+[Exhaustion](proof-audit/finish.md?plain=1#L163-L177) · p. 86
 
 Uses [Mid](#mid), [LW30](#lw30), [AV32](#av32), [EF18](#ef18).
 
 
 ## Lew
 
-[Returning to the original spectrum](proof-audit/finish.md?plain=1#L174-L178) · p. 86
+[Returning to the original spectrum](proof-audit/finish.md?plain=1#L178-L182) · p. 86
 
 Uses [G1](#g1), [G2](#g2), [G3](#g3), [G4](#g4), [P267](#p267), [Graph](#graph), [High](#high), [D23](#d23), [K1](#k1), [K2](#k2), [K3](#k3), [K4](#k4), [K5](#k5), [K6](#k6), [K7](#k7), [K8](#k8), [K9](#k9), [K10](#k10), [K11](#k11), [K12](#k12), [End](#end).
 

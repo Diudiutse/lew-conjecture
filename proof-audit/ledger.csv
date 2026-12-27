@@ -136,7 +136,7 @@ PA8,PA7 H15,pair.md,Leading degree constraints,Whiteboard p. 28
 FC3,FC2 PA8 PA7,cap.md,Two-ridge projection,Whiteboard p. 28
 FC4,FC3,cap.md,At most 138 faces,Whiteboard p. 28
 FD1,FC1 H1 BC AS6,four.md,Half-size bound,Whiteboard p. 28
-FD2,PA7,four.md,Small remainders,Whiteboard p. 29
+FD2,PA7,four.md,Small remainders,Whiteboard p. 28
 FD3,FC4 FD1 FD2,four.md,Adjacency deficit,Whiteboard p. 29
 FP1,FD1,four.md,Third clique,Whiteboard p. 29
 FP2,FD3 FP1 PA7,four.md,Initial deficit,Whiteboard p. 29
@@ -146,7 +146,7 @@ FP3,FP1 FD5,four.md,Two levels of signs,Whiteboard p. 29
 FP4,FD4 SM3,four.md,Global moment test,Whiteboard p. 29
 FD6,FD5,four.md,Sizes 80 through 138,Whiteboard p. 29
 FP5,FP2 FP3 FP4 FD6,four.md,Sizes 50 through 79,Whiteboard p. 29
-FS1,PA2 FP5,four.md,Distant pairs,Whiteboard p. 30
+FS1,PA2 FP5,four.md,Distant pairs,Whiteboard p. 29
 FS2,FP5 PA3 Graph,four.md,Three contacts,Whiteboard p. 30
 FS3,FS2 FD5,four.md,Combined loss,Whiteboard p. 30
 K4,FS1 FS3,four.md,Rank four,Whiteboard p. 30
@@ -159,7 +159,7 @@ LI2,LI1,link.md,Positive trace,Whiteboard p. 31
 LL6,LL4 LL5 LI1 LI2 LK3 LK4,lo.md,Fixed profile,Whiteboard p. 31
 LL1,LI1 LI2 G3 P267,lo.md,Omission bound,Whiteboard p. 32
 DO1,G2 LT1,dimension.md,Ordered vertex losses,Whiteboard p. 32
-SQ1,G1,fivedeg.md,Adding a face back,Whiteboard p. 32
+SQ1,G1,fivedeg.md,Adding a column back,Whiteboard p. 32
 CQ1,FD4,core.md,Truncated square cost,Whiteboard p. 32
 CQ2,PA3 Graph,core.md,Graph truncation,Whiteboard p. 32
 CQ3,CQ1 CQ2,core.md,Short intervals,Whiteboard p. 32
@@ -423,7 +423,7 @@ SX6,SX2 SX5 H8 LT5 DO1 D13 K5,six.md,After six cliques,Whiteboard p. 59
 SX7,DO1 SX5,six.md,First-loss forest,Whiteboard p. 59
 SX8,SX7 DO2,six.md,Two addition orders,Whiteboard p. 59
 MC1,DV1,d146.md,Multiple cuts,Whiteboard p. 59
-FT1,D13 OM6 DF3 CI5 LL2 LL3 DV4 DV2 DV3 MC1,d146.md,Two-dimensional induction,Whiteboard p. 59
+FT1,D13 OM6 DF3 CI5 LL2 LL3 DV4 DV1 DV3 MC1,d146.md,Two-dimensional induction,Whiteboard p. 59
 FT2,FT1 DN1,d146.md,Three candidates,Whiteboard p. 59
 FT3,FT2 DSX3 DT1,d146.md,Two leading terms,Whiteboard p. 59
 FT4,FT2 MC1,d146.md,Four and five cliques,Whiteboard p. 59
@@ -621,7 +621,7 @@ AT9,AT8 FM8,front.md,Rank 38,Whiteboard p. 76
 WN3,WN2 WN1 FM7 FM8 FM9 FM10,window.md,Four intermediate ranks,Whiteboard p. 76
 WN6,WN4 WN5 AT9 WN3,window.md,Ranks 27 through 37,Whiteboard p. 76
 WN7,BA5 UN3,window.md,Grouping projections,Whiteboard p. 76
-WN8,XC1 G3,window.md,Two-point omissions,Whiteboard p. 76
+WN8,XC1 G3 LL2,window.md,Two-point omissions,Whiteboard p. 76
 WN9,BA1 LL4 G3,window.md,Tangent angles,Whiteboard p. 77
 WN11,WN1 WN2 WN6 WN7 WN8 WN9 WN10 FM8,window.md,Ranks 27 through 30,Whiteboard p. 77
 WN12,WN11,window.md,Ranks 24 through 26,Whiteboard p. 77

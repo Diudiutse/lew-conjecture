@@ -52,7 +52,7 @@ cd lew-conjecture
 python -B verify.py
 ~~~
 
-The command checks the English edition manifest, the correspondence between proof sections and program inputs, and the interval endpoints. It should report 712 mathematical entries, 223 certificates, one external theorem and 2,271 dependency edges. To recompute selected outputs or all 223 programs, follow the [replay instructions](VERIFICATION.md).
+The command checks the English edition manifest, the correspondence between proof sections and program inputs, and the interval endpoints. It should report 712 mathematical entries, 223 certificates, one external theorem and 2,272 dependency edges. To recompute selected outputs or all 223 programs, follow the [replay instructions](VERIFICATION.md).
 
 For an example of how to audit a calculation, read [NG2](INDEX.md#ng2) for the deduction that must be nonnegative, inspect [netproof.py](proof-audit/netproof.py) for the partition enumeration, then compare its [recorded output](proof-audit/logs/netproof.json) with a fresh run.
 

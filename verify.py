@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parent
 AUDIT = ROOT / "proof-audit"
 sys.path.insert(0, str(AUDIT))
 from sources import closure, sha
-from endpoint import bands, check
+from endpoint import bands, check, check_windows
+from reader_check import check_reader_files
 
 
 def require(ok, message):
@@ -96,6 +97,9 @@ def run_checks():
             require(row["rank_first_last"] == " ".join("/".join(map(str, b))
                     for b in bands[key]), f"Interval bounds: {key}")
             count += checked
+    pairs = check_windows(bands)
+    check_reader_files(ROOT, deps)
+    print(f"{pairs} rank-dimension pairs. All scheduled caps, index links and embedded proofs match.")
     reachable = set()
     stack = ["Lew"]
     while stack:
@@ -106,9 +110,9 @@ def run_checks():
     edges = {(u, v) for v, sources in deps.items() for u in sources}
     dot = (AUDIT / "full.dot").read_text("utf8")
     require(edges == set(re.findall(r'"([^"]+)" -> "([^"]+)"', dot)), "Graph mismatch")
-    require(len(certs) == 223 and len(edges) == 2271 and count == 2784 and
+    require(len(certs) == 223 and len(edges) == 2272 and count == 2784 and
             reachable == deps.keys() and len(reachable) == 936, "Incomplete evidence")
-    print("712 mathematical entries, 223 certificates, 1 external theorem, 2271 edges.")
+    print("712 mathematical entries, 223 certificates, 1 external theorem, 2272 edges.")
     print(f"{len(bands)} logs, {sum(map(len, bands.values()))} ranges, {count} interval records.")
     return certs
 

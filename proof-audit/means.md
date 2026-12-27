@@ -61,7 +61,7 @@ Every selected ridge has degree at least $k+1$. For an original component of siz
 
 ## AV7 Tree order and marks
 
-Compute intersections component by component in AV1. In an original component of size $m$ with intersection $I$, the number $z=m-1-(r-|I|)$ of nonroot steps losing no vertex is independent of tree order. At least these steps remain lossless globally. Loss steps repeat at most one face. At lossless step $q$ adding $J$, for each repeated $J+v$ take the earliest old covering ridge $K_v=J-u+v$. From the third such ridge onward its introduction cannot lose a vertex. The first two already intersect inside $J$. The only possible loss is $u$, so the parent must contain $u$ but differ from $J$, hence is $J-w+v$, contradicting earliest coverage. Thus this step repeats at most $q+1$ faces. Summing gives at most $a+z_{\rm tot}(z_{\rm tot}+1)/2$ repetitions. This $z_{\rm tot}$ counts more steps than the $z$ of AV4. The earlier bound still follows by placing lossless steps last.
+Compute intersections component by component in AV1. In an original component of size $m$ with intersection $I$, the number $z=m-1-(r-|I|)$ of nonroot steps losing no vertex is independent of tree order. At least these steps remain lossless globally. Loss steps repeat at most one face. At lossless step $q$ adding $J$, for each repeated $J+v$ take the earliest old covering ridge $K_v=J-u+v$. From the third such ridge onward its introduction cannot lose a vertex. The first two already intersect inside $J$. The only possible loss is $u$, so the parent must contain $u$ but differ from $J$, hence is $J-w+v$, contradicting earliest coverage. Thus this step repeats at most $q+1$ faces. Summing gives at most $a+z_{\rm tot}(z_{\rm tot}+1)/2$ repetitions. This $z_{\rm tot}$ counts all lossless nonroot steps within the original components, whereas AV4 counts only steps with at least two repetitions and minimizes over traversals. The earlier bound still follows by placing lossless steps last.
 
 Designate the $b$ ridges in a fixed $\Omega$ with just one internal extension. A retained pair of the second type in AV4 on one face cannot consist of two designated ridges. They would have distance two and union $\Omega$, placing the residual face inside $\Omega$ without both candidates. Thus one may use $(h-b+1)y$ for $I$ or remove $b(b-1)$ ordered pairs in that bound. Substitute the lower endpoint of $\beta=b/h$. When $b_{\rm low}<1$, the product $b_{\rm low}(b_{\rm low}-1)$ is nonpositive and still safe.
 
@@ -87,12 +87,12 @@ For $k=13,\ldots,21$ radial.py uses AV9 and AV5. The minimum threshold is $1+3\e
 
 ## AV11 Joint square completion
 
-Use normalized columns $V$ as in TRQ4, $H=VV^\top$, range projection $\Pi$, $R=H-\Pi,T=\min(H,I),W'=N-ZZ^\top$. Put $\sigma=ks$ and let $P$ be the leading rank-$k$ projection, $Q=(I-T)P(I-T)$. For nonzero eigenvalues $u\ge1/4$ and $0<\lambda\le\sigma\min(1,\min u)$ we claim
+Use normalized columns $V$ as in TRQ4, $H=VV^\top$, range projection $\Pi$, $R=H-\Pi,T=\min(H,I),W'=N-ZZ^\top$. Let $\sigma\ge ks$ be a common lower bound for the selected degrees $m_i$. In UB4 take the value of $\sigma$ from UB1, which can exceed $ks$. Let $P$ be the leading rank-$k$ projection, $Q=(I-T)P(I-T)$. For nonzero eigenvalues $u\ge1/4$ and $0<\lambda\le\sigma\min(1,\min u)$ we claim
 
 $$\sigma\operatorname{tr}(PTR)+\operatorname{tr}((P-Q)W')
 \le h\lambda/2+(\|W'V\|_F^2+\sigma^2\|R\|_F^2/3)/(2\lambda).$$
 
-The ridge blocks give $\operatorname{tr}(HW')=-\sum_{i\ne j}\langle Z_i,Z_j\rangle^2/m_i\le-\sigma\|R\|_F^2$. Write $P=A+I/2$. The constant is $[\sigma\operatorname{tr}(TR)+\operatorname{tr}((H-TR)W')]/2$, at most $-\operatorname{tr}(TRW')/2$ since $\operatorname{tr}(TR)=\sum_{u<1}(u-1)^2$.
+The norms in this inequality are Frobenius norms. The columns of $V$ are independent by the exclusive faces in UB1. Since $H$ and $V^\top V$ have the same nonzero eigenvalues, $\sigma^2\|R\|_F^2=\sum_{i\ne j}\sigma^2\langle Z_i,Z_j\rangle^2/(m_i m_j)\le\sum_{i\ne j}\langle Z_i,Z_j\rangle^2$. Thus the Gram error bound holds with the same $\sigma$ throughout. For the upper limit on $\lambda$ it suffices to check the stronger condition $\lambda\le ks\min(1,\min u)$. The ridge blocks give $\operatorname{tr}(HW')=-\sum_{i\ne j}\langle Z_i,Z_j\rangle^2/m_i\le-\sigma\|R\|_F^2$. Write $P=A+I/2$. The constant is $[\sigma\operatorname{tr}(TR)+\operatorname{tr}((H-TR)W')]/2$, at most $-\operatorname{tr}(TRW')/2$ since $\operatorname{tr}(TR)=\sum_{u<1}(u-1)^2$.
 
 In a nonzero eigenbasis of $H$ write $t=\min(u,1),\delta=u-1$, with inner block $M$ and lower cross block $B$ of $W'$. Pair the corresponding columns of $A$ with upper block $(t_i+t_j-t_it_j)M_{ij}+\sigma\operatorname{diag}(t\delta)$ and lower block $2BT$. Since $A^2=I/4$, Young gives $h\lambda/2$ plus the squared column norm divided by $8\lambda$. Multiply the remainder by $2\lambda$. Use $t^2\le u$ for the cross block and $1/4\le u$ off diagonal. For $m=M_{ii},c=t(2-t)$ subtract $um^2$ and include the constant to obtain
 
@@ -100,7 +100,7 @@ $$-(u-c^2/4)m^2+(\sigma c/2-\lambda)t\delta m+\sigma^2t^2\delta^2/4.$$
 
 The middle coefficient has magnitude at most $\sigma ct|\delta|/2$. Completing the square bounds this expression by $\sigma^2\delta^2t^2u/(4u-c^2)\le\sigma^2\delta^2/3$. For $u\le1$ the difference after clearing denominators is $u(1-u)(4+u^2)$, and for $u\ge1$ use $4u-1\ge3u$. Sum over all coordinates.
 
-By AT1 and AV3, $\lambda\ge\theta/(2s\kappa_0)$ absorbs the single-contact term, yielding $H_\theta=\lambda/k+(D+\alpha/3)/\lambda$. Check $4x\le3s,\lambda\le k(s-x)$. The isolated-ridge improvement applies only to the AV5 norm. There are at least $h-2a+(\text{largest size}-2)_+$ isolated ridges, each with at least $S=1+\lfloor(k-1)^2/2\rfloor-2(h-1)$ residual neighbors. Starting at one saves $S-2(h-1)$ net. For two and $y<2S-9$ the intersection exceeds nine, forcing distance two. Starting in their group saves $2S-(R-2)-2(h-2)$. Do not transfer this saving to tangents from another distribution.
+By AT1 and AV3, $\lambda\ge\theta/(2s\kappa_0)$ absorbs the single-contact term, yielding $H_\theta=\lambda/k+(D+\alpha/3)/\lambda$. Check $4x\le3s,\lambda\le k(s-x)$. The isolated-ridge improvement applies only to the AV5 norm. There are at least $h-2a+(\text{largest component size}-2)_+$ isolated ridges, each with at least $S=1+\lfloor(k-1)^2/2\rfloor-2(h-1)$ residual neighbors. Starting at one saves $S-2(h-1)$ net. For two and $y<2S-9$ the intersection exceeds nine, forcing distance two. Starting in their group saves $2S-(R-2)-2(h-2)$. Do not transfer this saving to tangents from another distribution.
 
 ## AV12 Matching
 
@@ -128,21 +128,27 @@ where $L'$ bounds the largest normalized group below. This follows from group we
 
 ## AV15 Endpoints
 
-Use edge25.py at dimension 50, edge49.py at 49 and lowEdge48.py and lowEdge47.py at 48 and 47. Each uses only its fixed cap. Take AV3 threshold two and round the residual count bound down again. For spectral left endpoint below $11/10$ use interpolation factor $(5t-1)/4$ clipped to $[0,1]$ at dimension 48. At 47 add $(24t-7)_+/24$ to the first value and cap at the last. Both are nondecreasing and preserve the start. For $h=0$ at 48 and 47 bound unselected degree by the floor of the actual first threshold throughout. At 47, $\operatorname{tr}((N-I)^2)\le y\Delta$ and $S_{24}(N)>y+276$ give $\Delta>(y+252)^2/(24y)\ge42$, saving 42. For $h>0$ use AV6 singletons with at most $2a$ nonisolated ridges. Since $r\ge47$, $\ell>0$. Split boxes crossing $h=0$ to keep denominators positive. The four logs pass. AV9 and WN12 now complete rank 25. Rank 24 retains dimension 46. Use the specialized thresholds for these lower endpoints.
+Use edge25.py at dimension 50, edge49.py at 49 and lowEdge48.py and lowEdge47.py at 48 and 47. Each uses only its fixed cap. Take AV3 threshold two and round the residual count bound down again. For spectral left endpoint below $11/10$ use interpolation factor $(5t-1)/4$ clipped to $[0,1]$ at dimension 48. At 47 add $(24t-7)_+/24$ to the first value and cap at the last. Both are nondecreasing and preserve the start. For $h=0$ at 48 and 47 bound unselected degree by the floor of the actual first threshold throughout. At 47, $\operatorname{tr}((N-I)^2)\le y\Delta$ and $S_{24}(N)>y+276$ give $\Delta>(y+252)^2/(24y)\ge42$, saving 42. For $h>0$ use AV6 singletons with at most $2a$ nonisolated ridges. Since $r\ge47$, $\ell>0$. Split boxes crossing $h=0$ to keep denominators positive. The four logs pass. AV9 and WN12 now complete rank 25. Rank 24 retains dimension 46. The original edge46, edge47 and edge48 trials with ordinary interpolation failed and were discarded. The specialized thresholds are implemented in edgeLow.
 
 ## AV16 Dimension 46
 
 In the AV15 rule for 47 change the first value on $[1.35,1.50]$ to 1.38. The bound $\ell\ge46-2h+2+a$ can be nonpositive only at $h=24,a=0$. Split this box first. All are isolated and each ridge has at least $265-46=219$ residual neighbors. Two faces of a clique supply the exceptional parameters. Use just the residual cap and isolation test without dividing by $\ell$. For $h=2$ a smaller clique of size at most 47 leaves at least $265-47=218$ neighbors. Otherwise use the adjacent cut $D=48,w=225$ or nonadjacent single-ridge count $265-2$. With $\kappa=1$ each residual neighbor contributes at least two, so $2p_{\rm up}y\ge218$ suffices. For $h=0$ the AV15 degree bound increases for $y\ge465$ and exceeds 46 there. Deduct 42 through 464 and 47 thereafter. See lowEdge46.py and its log.
 
+Here are the details of the adjacent cut used above. In WN7 take $k=24$, $j=2$ and $R=1$. Both degrees are at least 48, so the two-column Gram matrix has least eigenvalue at least $48-1=47$. For $i=0,\ldots,23$ and $i\le x\le i+1$, put
+
+$$F_i=(22-i)x-47z+93+\binom{i+1}{2},\qquad Q=x-z^2/2-(x-z)^2/22.$$
+
+The minimum of $F_i$ for $0\le z\le\min(x,2)$ occurs at $z=\min(x,2)$ and one of the two integer endpoints in $x$. Both endpoint values are positive. To check $F_i^2-3600Q$ we may enlarge the domain to the full rectangle $[i,i+1]\times[0,2]$. Its quadratic part is positive definite since it contains $1800z^2+3600(x-z)^2/22$ in addition to a square. Test the four corners, the stationary point on each edge if it lies on the edge, and the solution of the two linear gradient equations if it lies in the rectangle. The smallest value over the 24 rectangles is $41400/5771$ at $i=3$, $x=22355/5771$, $z=2$. The positivity check can also be run from the proof-audit directory with `python -B -c "from moderate import split; split(24,2,225,48,1)"`. Thus WN7 gives $4e\phi>F_i^2\ge3600Q\ge3600\phi$, hence $e>900$. Each outside face has at most two neighbors on each of the two ridges. There are therefore at least $\lceil901/4\rceil=226$ outside faces, more than the required 218.
+
 ## AV17 Integer thresholds
 
 CI5 gives maximum degree at least $k+1$. In a fixed spectral band and shift $b\ge1$, choose the largest $i\le k$ with ridge degree above $k+(i-b)_+$. Thus $h\ge1$. The cap $s_b\ge2$ never reduces this threshold. Selected degrees reach $k+1+(h-b)_+$ and the next, if present, is at most $k+(h+1-b)_+$. Use the corresponding lower and upper rounded endpoints for $s,u$. With $x$ bounding $a/k$ above, check $s>x+3\epsilon$ on every box. At $h=k$ the selected lower bound suffices since the residual-degree terms vanish in TRQ2. The bands start at $(k-1)/k$ with successive endpoints 0.97, 0.99, 1, 1.01, 1.03, 1.10, 1.23, 1.35, 1.50, 1.75, 2 and infinity.
 
-Start visit on $[1,k]\times[0,k-1]$, restricting $a\le h-1$. Largest component size ranges from $\lceil h/(h-a)\rceil$ to $a+1$. Bisect unresolved boxes before enumerating individual sizes. The maximum designated count divided by $h$ is $\beta$. For fixed $h$ enumerate integer $\beta h$ between rounded endpoints. Split $p'$ continuously and require both halves to pass. The AV7 lossless count ranges from zero through $\max(a-1,0)$ since a nontrivial original component loses at least one vertex. Enumerate or bisect as needed, taking upper endpoints for repetitions and lower for first losses. Without a positive denominator use AV6 and residual bounds only. Then $h\ge(r+2)/2,a\le2h-r-2$. Here $r\ge24,k\le23$ and each row has $n>3k/2-2$, hence $h>2a$. An isolated ridge forces nonempty residual support. From $v\le V$ infer $y\le\lfloor k^2V\rfloor$. A small positive addition in updating $T$ only weakens the bound. Check all corners and positivity after floating-point proposals.
+Start visit on $[1,k]\times[0,k-1]$, restricting $a\le h-1$. Largest component size ranges from $\lceil h/(h-a)\rceil$ to $a+1$. Bisect unresolved boxes before enumerating individual sizes. The maximum designated count divided by $h$ is $\beta$. For fixed $h$ enumerate integer $\beta h$ from the ceiling of the lower endpoint to the floor of the upper endpoint. Split $p'$ continuously and require both halves to pass. The AV7 lossless count ranges from zero through $\max(a-1,0)$ since a nontrivial original component loses at least one vertex. Enumerate or bisect as needed, taking upper endpoints for repetitions and lower for first losses. Without a positive denominator use AV6 and residual bounds only. Then $h\ge(r+2)/2,a\le2h-r-2$. Here $r\ge24,k\le23$ and each row has $n>3k/2-2$, hence $h>2a$. An isolated ridge forces nonempty residual support. From $y<k^2V$ infer $y\le\lfloor k^2V\rfloor$. A small positive addition in updating $T$ only weakens the bound. Check all corners and positivity after floating-point proposals.
 
 ## AV18 Ranks 22 and 23
 
-AV9 excludes $r\ge48$ for both. Use group23.py with $b=7$ at 47, sm23_44.py calling small23 with $b=4$ at 44–46, and sm23_42.py calling group23 at 42–43. Split where small denominators prevent a uniform check. Use AV3 threshold two for the directed ratio, AV7 for $\beta$, AV5 for coordinates and AV6 first. The sync22 calculation also takes the better of AV11 and the original estimate, with $b=4$, testing 42–47, 41, 40, 39 in sequence. Each log covers twelve bands, joining WN13.
+AV9 excludes $r\ge48$ for both. Use group23.py with $b=7$ at 47, sm23_44.py calling small23 with $b=4$ at 44–46, and sm23_42.py calling group23 at 42–43. Split where small denominators prevent a uniform check. Use AV3 threshold two for the directed ratio, AV7 for $\beta$, AV5 for coordinates and AV6 first. The sync22 calculation also takes the better of AV11 and the original estimate, with $b=4$, testing 42–47, 41, 40, 39 in sequence. Each log covers twelve bands, joining WN13. Testing the large box directly with small23 failed, so the three ranges use the separate entry points above.
 
 ## AV19 Nine ranks
 
@@ -150,9 +156,9 @@ The programs sync13, sync16, sync19 cover 13–15, 16–18, 19–21 respectively
 
 ## AV20 Matching certificates
 
-Use $b=4$. Replace the AV12 adjacency bound by largest component minus one only in degree terms. When merging average degree and squared sums the three AV12 choices have mean coefficient at least $151/200-2\epsilon/s>0$ (for the five EF2 choices use $33/50-2\epsilon/s>0$). Combine the negative average term of per with the positive terms. AV13 changes only the projection update denominator. Use $\lambda=\max(\sqrt{k\cdot\mathrm{spread}},\theta/(2s\kappa_0))$ and apply matching only below its required cap. Outside the joint estimate match.py uses the original $D+\alpha/3$. Pair any AV14 change of start with the AV2 guarantee.
+Use $b=4$. Replace the AV12 adjacency bound by largest component minus one only in degree terms. When merging average degree and squared sums the three AV12 choices have mean coefficient at least $151/200-2\epsilon/s>0$ (for the five EF2 choices use $33/50-2\epsilon/s>0$). Combine the negative average term of per with the positive terms. AV13 changes only the projection update denominator. Use $\lambda=\max(\sqrt{k\cdot\mathrm{spread}},\theta/(2s\kappa_0))$ and apply matching only when $\lambda$ does not exceed the corresponding cap. The discarded match21 draft incorrectly used the improved spread in the fallback estimate. Outside the joint estimate match.py uses the original $D+\alpha/3$. Pair any AV14 change of start with the AV2 guarantee.
 
-The match log covers rank 21 dimensions 37–41, m20_37_41 and m20_35_36 cover rank 20 dimensions 35–41, and m19_36_39 covers rank 19 dimensions 36–39. The two separate rank-20 checks are required.
+The match log covers rank 21 dimensions 37–41, m20_37_41 and m20_35_36 cover rank 20 dimensions 35–41, and m19_36_39 covers rank 19 dimensions 36–39. The combined m20_35_41 trial failed. Both subranges were rechecked separately.
 
 ## AV21 Isolated starts
 
@@ -164,7 +170,7 @@ For $l>1$ the coefficient of $n$ in the resulting lower bound on $D$ is $(h-2)/(
 
 ## AV22 Rank nineteen
 
-After AV20 use m19_34_35.py calling isolate with cap 35 and the additional AV21 bound. The log verifies dimensions 34–35. The wider 34–39 trial is unnecessary.
+After AV20 use m19_34_35.py calling isolate with cap 35 and the additional AV21 bound. The log verifies dimensions 34–35. The wider m19_34_39 trial did not pass.
 
 ## AV23 Connected configurations
 
@@ -198,7 +204,7 @@ In class two the normalized columns are orthogonal. Take $\rho=1/2$ in AV12 with
 
 ## AV27 Two separated components
 
-For size $m\ge4$ plus a pair, auxiliary connectivity gives net saving $p_{\rm low}hy/(2m/3+3/2)$ by AV14. If separated, use the pair cut $D=24,w=125$ at rank 19 only when selected degrees reach 24, as rechecked by partition.dual. All outside endpoints are residual, so one ridge has at least 126 neighbors. Call that set $A$. The large component contribution $P$ sums to at most $9m$ on $A$. Outside, $P-mD/3\le m/3$ per face by the bounds $0,2m/3,m$ for $D=0,1,2$. For weights $w=m/3,q=3/2$ the traversal thus gives
+For size $m\ge4$ plus a pair, auxiliary connectivity gives net saving $p_{\rm low}hy/(2m/3+3/2)$ by AV14. If separated, use the pair cut $D=24,w=125$ at rank 19 only when selected degrees reach 24, as rechecked by partition.dual. The cut has strictly more than $2\cdot2\cdot125=500$ edges, all with outside endpoints in the residual family. Each outside face contributes at most two edges to each ridge clique. If each ridge had at most 125 distinct residual neighbors, the cut would have at most $2\cdot2\cdot125=500$ edges. Thus one ridge has at least 126 distinct residual neighbors. Call that set $A$. The large component contribution $P$ sums to at most $9m$ on $A$. Outside, $P-mD/3\le m/3$ per face by the bounds $0,2m/3,m$ for $D=0,1,2$. For weights $w=m/3,q=3/2$ the traversal thus gives
 
 $$\frac{p_{\rm low}hy-w(y-126)-9m+2(wm+3)}{w+q}-2h.$$
 
@@ -254,14 +260,14 @@ If $F_i>0$ and $F_i^2\ge8jwQ$, the cut has strictly more than $2jw$ edges. The n
 
 ## NG2 A nonnegative net deduction preserving the trace
 
-In an auxiliary group of size $L$ take any original component of size $j$. Different groups have no adjacent covered faces. Other components in the group consume at most $4j(L-j)$ cut edges. Thus for $j\ge2$ at least $2j(w_j-2(L-j))_+$ edges reach residual faces. For $j=1$ each other ridge takes at most two neighbors, leaving $(w_1-2(L-1))_+$. Let $D_C$ be the residual deduction starting here. For $j=2$ each residual face receives at most $2j$ edges and any contact saves one. For $j\ge3$ the AV14 contribution is at least half the edge count and at most $\max((j+1)/2,2j/3)D_C$. Here $a\ge2$ permits the single-contact coefficient $1/3$. Put
+In an auxiliary group of size $L$ take any original component of size $j$. Different groups have no adjacent covered faces. Other components in the group consume at most $4j(L-j)$ cut edges. Thus for $j\ge2$ at least $2j(w_j-2(L-j))_+$ edges reach residual faces. For $j=1$ each other ridge takes at most two neighbors, leaving $(w_1-2(L-1))_+$. Let $D_C$ be the residual deduction starting here. For $j=2$ each residual face receives at most $2j$ edges and any contact saves at least one. For $j\ge3$ the AV14 contribution is at least half the edge count and at most $\max((j+1)/2,2j/3)D_C$. Here $a\ge2$ permits the single-contact coefficient $1/3$. Put
 
 $$f_1=f_2=1,\quad f_j=j/\max((j+1)/2,2j/3)\quad(j\ge3),$$
 
 $$D_C\ge d(L)=\min_{1\le j\le L}(w_j-2(L-j))_+ f_j,\quad t(L)=d(L)-2(h-L).$$
 
-Give the group weight $L$ when $t(L)\ge0$ and $L/2$ otherwise. AV2 still supplies the LS bound. Nonnegativity follows from $\sum L\max(t(L),2t(L))\ge0$. The netproof program checks 7,369 nonincreasing partitions across 112 pairs $(k,h)$ using fractions. Independently remove a group in any order using
+After charging at most $2(h-L)$ for ridges outside the group, its net deduction is at least $t(L)$. Give the group weight $L$ when $t(L)\ge0$ and $L/2$ otherwise. AV2 still supplies the LS bound. Nonnegativity follows from $\sum L\max(t(L),2t(L))\ge0$. The netproof program checks 7,369 nonincreasing partitions across 112 pairs $(k,h)$ using fractions. Independently remove a group in any order using
 
 $$F(0)=0,\quad F(n)=\min_{1\le L\le n}\{F(n-L)+L\max(t(L),2t(L))\}.$$
 
-Equality at the minimum is allowed. Thus in the final calls of compact, refine, dual, rowcheck and mixcheck, zero corresponds to a traversal budget with the AV2 trace guarantee. It can compete with AV25–AV27 and AV30 even when no partition satisfies the mark threshold. This argument concerns the stated ranks, degree bounds and weighted starting distribution only.
+Equality at the minimum is allowed. Thus in the final calls of compact, refine, dual, rowcheck and mixcheck, zero corresponds to a traversal budget with the AV2 trace guarantee. It can therefore be compared with the individual budgets of AV25–AV27 and AV30. If no partition satisfies the mark threshold, the code's `default=0` remains valid. This argument concerns the stated ranks, degree bounds and weighted starting distribution only.

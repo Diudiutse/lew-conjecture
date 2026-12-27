@@ -2,7 +2,7 @@
 
 ## DG1 Five ridges
 
-Let the fifth largest degree be $s\ge17$, with five columns $B$, Gram $G$ and span projection $Q$. After row removal let $W$ have covered block $J$ and $y\le160$ remaining faces by TR1 and TR3. Let $f$ count far pairs and $t_X$ be coverage multiplicities. The deficit $\Delta=10-\sum(t_X-1)$ is at least $f+\sum\binom{t_X-1}2$ by uniqueness of a common extension. With common core TW4 gives $y\ge21$. If all are near without a core, fix a near pair and a ridge missing their core. This third ridge must lie in their union face, as must every ridge near all three, giving at most four repetitions. If noncore deficit were at most two, H2 forces four ridges with a core. The fifth has at most one extension containing that core so at most seven repetitions occur, impossible. With just one far pair the other three must choose one point of each difference and agree pairwise on a side, impossible in a two-by-two grid. Disconnection forces four far pairs. Connectivity gives union size at most $d+3$ and upper endpoint four by RU1. Otherwise use UN3.
+Let the fifth largest degree be $s\ge17$, with five columns $B$, Gram $G$ and span projection $Q$. After row removal let $W$ have covered block $J$ and $y\le160$ remaining faces by TR1 and TR3. Let $f$ count far pairs and $t_X$ be coverage multiplicities. The deficit $\Delta=10-\sum(t_X-1)$ is at least $f+\sum\binom{t_X-1}2$ by uniqueness of a common extension. With common core TW4 gives $y\ge21$. If all are near without a core, fix a near pair and a ridge missing their core. This third ridge must lie in their union face, as must every ridge near all three, giving at most four repetitions. If noncore deficit were at most two, H2 forces four ridges with a core. The fifth has at most one extension containing that core so at most seven repetitions occur, impossible. With just one far pair the other three must choose one point of each difference and agree pairwise on a side, impossible in a two-by-two grid. Disconnection forces at least four far pairs. Connectivity gives union size at most $d+3$ and upper endpoint four by RU1. Otherwise use UN3.
 
 For complete core coverage without deficit, core with deficit, all near without a core, connected with far pairs and disconnected respectively, use $(D,F,h,\omega)$ for minimum deficit, minimum far count, covered upper endpoint and the next loss:
 $$(0,0,4,4),(1,0,4,5),(6,0,4,5),(3,2,4,22/5),(4,4,5,22/5).$$
@@ -13,7 +13,7 @@ The diagonal of $M=B^\top WB$ cancels the off-diagonal square sum in $G^2$ since
 $$\omega-6\le\sigma K_{ij}\le s_i+s_j-s+\omega-1,$$
 using $b\le\min(s_i,s_j)-1$ and intermediate sum in $[-3,t_O-2]$. For zero-deficit core all intermediates are negative and $t_O=2$, reducing the upper endpoint by three.
 
-Congruence with diagonal factors $\sqrt s/s_i$ gives diagonal at least $\omega$, far entries at most $7/17$ and near at most $1+(\omega-1)/17$ using the smaller degree. The last bound becomes one for zero-deficit core. Use row sums for integer losses. For fractional loss the off-diagonal matrix is traceless so its squared norm is at most $4/5$ of the square trace by Cauchy. Use at least two far pairs. fivedeg.py checks the endpoints, proving $K\succeq0$ and lower bound $s-\omega$ for $N$ on the column space.
+Congruence with diagonal factors $\sqrt s/s_i$ gives diagonal at least $\omega$, far entries at most $7/17$ and near at most $1+(\omega-1)/17$ by setting both degrees to their minimum $s$. The last bound becomes one for zero-deficit core. Use row sums for integer losses. For fractional loss the off-diagonal matrix is traceless so its squared norm is at most $4/5$ of the trace of its square by Cauchy. Use at least two far pairs. fivedeg.py checks the endpoints, proving $K\succeq0$ and lower bound $s-\omega$ for $N$ on the column space.
 
 ## DG3 Cross squares
 
@@ -36,7 +36,7 @@ Tangent $\delta^2$ at $x/4$. Since $P_0$ is a positive contraction of rank at mo
 $$y+D-R/u-5u/289+j(17-\omega-u)+ux(8j-x)/80.$$
 The program fivedeg.py first optimizes integer $k$ separately by rank, then chooses common $2u=30,\ldots,8$ and $x=0,\ldots,10$. In logs/fivedeg.json the five classes in ascending $y$ give 763 successful witnesses. DG3 contradicts failure. Hence the fifth ridge degree is at most sixteen.
 
-## SQ1 Adding a face back
+## SQ1 Adding a column back
 
 Let unit $u$ satisfy $u^\top Au\le0$. If $T_j(A)\le B,T_{j+1}(A)\le B+L$ and $s>L\ge0$ then adding $suu^\top$ gives $T_{j+1}\le s+B+\|Au\|^2/(s-L)$. Pad with zeros. For a leading $j+1$ projection loss $\delta$ off that direction leaves orthogonal trace $j+\delta$ with interpolated contribution at most $B+L\delta$. The rest costs at most $s(1-\delta)+2\sqrt\delta\|Au\|$. Complete squares.
 

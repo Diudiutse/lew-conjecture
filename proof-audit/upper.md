@@ -37,7 +37,7 @@ where $c=2-\mu q_-$, $f=(H_1\sqrt x+2M_1\sqrt D)/\sqrt K$ and $m=M_1^2\epsilon/(
 
 ## UB5 Negative clique
 
-Take the boundary orientation vector $c$ of the $q\ge2$ existing faces in $\Omega$, and $f=(N+(q-2)I)c$. By JE4 it vanishes inside and has modulus at most one outside. The quantity $\alpha_i=Z_i^\top c$ is nonzero precisely for a selected internal ridge with a unique existing internal extension, then of modulus one. Their number is $h_0\le ku$, $u=\tau\beta_+$. From each remove the unique internal face and $b_i$ externally shared faces, leaving $F_i$ with $m_i'=|F_i|$. We have $b_i\le a$, $\sum b_i\le2(h-h_0)$, since a shared exterior face requires another ridge with one outside vertex. Classify the remaining three points according to whether their deletion gives an existing face. There are at most two cross-class pairs.
+In UB5–UB7 let $q$ denote the number of existing faces in $\Omega$, independently of the single-contact ratio in UB2–UB4. Take $q\ge2$ and let $c$ be the boundary orientation vector of those faces, and $f=(N+(q-2)I)c$. By JE4 it vanishes inside and has modulus at most one outside. The quantity $\alpha_i=Z_i^\top c$ is nonzero precisely for a selected internal ridge with a unique existing internal extension, then of modulus one. Their number is $h_0\le ku$, $u=\tau\beta_+$. Denote these ridges by $J_i$. From the clique of each remove the unique internal face and $b_i$ externally shared faces, leaving $F_i$ with $m_i'=|F_i|$. We have $b_i\le a$, $\sum b_i\le2(h-h_0)$, since a shared exterior face requires another ridge with one outside vertex. Classify the remaining three points according to whether their deletion gives an existing face. There are at most two cross-class pairs.
 
 Since $ks-1-a>2$, expand $1/(ks-1-b_i)$ into a base term and a correction proportional to $b_i$. Then
 $$\sum1/m_i'\le A_2=\min\left(\frac u{s-\epsilon-x},\frac{u+2\epsilon(\tau-u)/(s-\epsilon-x)}{s-\epsilon}\right).$$
@@ -63,7 +63,7 @@ Each first-loss face $X$ and its preceding witness give $q\ge2$. JE1 and JE5 giv
 $$w=(g-2\epsilon)/\sqrt g-(A+B_0/(2g-2\epsilon))/\sqrt K.$$
 Suppose $r/k\ge d>2$. UB1 gives $\ell\ge k(d-2\tau+p)$. In JE3, $\sum d_X\le2k^2V$ for $V=\max(0,v^*+\tau\epsilon-\eta(d-2\tau+p)/2)$. Also $\sum S_X\le kL$ where $2-T$ alone suffices for $L$. Apply Cauchy over the $\ell$ terms. If $w>0$ then
 $$(d-2\tau+p+\omega)w<\sqrt{2VL}+B_0V/[g(g-\epsilon)\sqrt K],$$
-where $\omega=\eta$ or $2\eta$ when $l>0$. Check the strict reverse to exclude.
+where $\omega=\eta$ in general and one may take $\omega=2\eta$ when $l>0$. Check the strict reverse to exclude.
 
 ## UB8 Continuous rectangles
 
@@ -71,7 +71,7 @@ The program boxes.py takes $K=125,140,90,70$. The first two ranges need only 2.7
 
 ## UB9 Finite rectangles
 
-As in UB8, finite.py changes interpolation to $(10t-1)/9$ and clips both sides to candidate grid points $i/k$. At each bisection the right child starts at the first grid point strictly above the midpoint, already included on the left. All solutions lie on the grid. At $\tau=0$ use $T=0,Y=2$. For $K\ge50,0<J\le1.35$ split $q$ at $2/5$ with $\mu=0$ below and $3/5$ above. Otherwise leave it unsplit. Use UB6. Check UB4 and UB7 separately on every parameter box. All seven groups pass in logs/finite.json. For 22–29, 30–39, 40–49, 50–54, 55–59, 60–69 the ratio $r/k$ is strictly below 5, 3.85, 3.20, 2.80, 2.72 and 2.65. For 65–69 also check 2.60. Use JE7 for 13–21.
+As in UB8, finite.py changes interpolation to $(10t-1)/9$ and clips both sides to candidate grid points $i/k$. At each bisection the left child includes the midpoint if it is a grid point. The right child starts at the first grid point strictly above the midpoint. All solutions lie on the grid. At $\tau=0$ use $T=0,Y=2$. For $K\ge50,0<J\le1.35$ split $q$ at $2/5$ with $\mu=0$ below and $3/5$ above. Otherwise leave it unsplit. Use UB6. Check UB4 and UB7 separately on every parameter box. All seven groups pass in logs/finite.json. For 22–29, 30–39, 40–49, 50–54, 55–59, 60–69 the ratio $r/k$ is strictly below 5, 3.85, 3.20, 2.80, 2.72 and 2.65. For 65–69 also check 2.60. Use JE7 for 13–21.
 
 ## High Combining bounds
 

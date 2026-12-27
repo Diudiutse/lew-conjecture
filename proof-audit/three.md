@@ -2,7 +2,7 @@
 
 ## Graph Graph boundary case
 
-Invoke [Kothari and Tudose, Theorem 3.1](https://arxiv.org/pdf/2606.12197#page=2) as an external input. Deleting $d-2$ common vertices leaves distinct two-sets, hence a simple graph. By G2 take the number $j$ of positive terms, at most the graph Laplacian rank. Subtracting $j$ from the graph bound gives $m+\binom j2$. The case $j=0$ is immediate.
+Invoke [Kothari and Tudose, Theorem 3.1](https://arxiv.org/pdf/2606.12197#page=2) as an external input. For every simple graph on $n$ vertices with $m$ edges, the eigenvalues $\mu_1\ge\cdots\ge\mu_n$ of its combinatorial Laplacian satisfy $\sum_{i=1}^j\mu_i\le m+\binom{j+1}2$ for every $1\le j\le n$. Deleting $d-2$ common vertices leaves distinct two-sets, hence a simple graph. By G2 the shifted matrix is unchanged. For an oriented incidence matrix $D_G$ of the graph it is $D_G^\top D_G-I$. Thus if $j$ positive terms contribute to the prefix, they sum to $\sum_{i=1}^j\mu_i-j$ by G1, with $j$ at most the graph Laplacian rank. Subtracting $j$ from the graph bound gives $m+\binom j2$. The case $j=0$ is immediate.
 
 ## T1 Minimum degree
 

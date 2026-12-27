@@ -15,7 +15,7 @@ since $N+x\ge a$.
 
 Take unit directions $\xi,\eta$ with $y=\eta^\top Y\eta$. Use the spectral weights of $\xi$ to let $Z$ take eigenvalues of $X$. By AN1 and weighted Cauchy the cross square is at most $y\,\mathbb E b(Z)$. Applying $|q_x|\le1$ to $Z$ and an independent copy gives $\operatorname{Var}q(Z,y)\le\operatorname{Var} Z$. Expanding,
 $$(\mathbb E q)^2\ge (1+\mathbb E Z-y)^2+4y\,\mathbb E b(Z).$$
-Thus the two-direction compression top is bounded by $\mathbb E\Psi(Z,y)$. Decompose the five-space as in LK2, completing the first-side directions to an orthonormal basis. Squared spectral weights form a doubly stochastic matrix. Permutation decomposition gives the upper bound on the largest five paired oppositely to the other side. Apply LK2 prefix dominance on both sides and LK4 endpoint reduction. Substituting $x=u+r-1,y=v+r$, each doubled centered term is
+Thus the two-direction compression top is bounded by $\mathbb E\Psi(Z,y)$. Decompose the five-space as in LK2, completing the first-side directions to an orthonormal basis. The spectral weights, given by the squared moduli of the coordinates in an eigenbasis, form a doubly stochastic matrix. Permutation decomposition gives the upper bound on the largest five paired oppositely to the other side. Apply LK2 prefix dominance on both sides and LK4 endpoint reduction. Substituting $x=u+r-1,y=v+r$, each doubled centered term is
 $$u+v+\sqrt{(u-v)^2+4(v+r)N/(N+u+r-1)}.$$
 The pays routine in angles.py tests all endpoint pairs in each group, trying all endpoints in LK2's aggregate formula if needed. Scale roots by $W$, floor their squares, take integer square roots and add one. Compute dimensions separately and skip this exclusion if either side lacks five dimensions.
 

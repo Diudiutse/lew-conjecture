@@ -37,10 +37,10 @@ For $h=0$ simply use $z=0$.
 
 Put $a=1/\mu$. In JE2, $\mu+b-1>2\mu-2-d$ and the coefficient of $d$ is at most $1/(2\sqrt r)$. Also $(N-2I)e_X$ projects to a vector of length at least $\sqrt\alpha(\mu-2)$ and decomposes into the negative clique sign vector with a global sign and the signed exceptional neighbors. In JE4, $1/(g+q-2)-1/(g+\mu-2)\le d/[g(2g-2)]$. Thus define
 $$f_1(a)=\frac{2(1-2a)(1-a)}{\sqrt a(1+ra)},\qquad f_2(a)=\frac{1-2a}{\sqrt a}-A-\frac{Ba}{1+(g-2)a}.$$
-The first is a product of positive decreasing convex functions and $-a/(1+(g-2)a)$ in the second is also decreasing and convex. Jensen and JE3 with $a=u/\ell$ give
+For each first loss with $q=b+1$ these estimates give $f_1(a)<\sqrt{dS}+d/(2\sqrt r)$ and $f_2(a)<\sqrt{dS}+Bd/[g(2g-2)]$, using Cauchy on the $d$ exceptional projections. The first function is a product of positive decreasing convex functions and $-a/(1+(g-2)a)$ in the second is also decreasing and convex. For $\ell>0$, Jensen and JE3 with $a=u/\ell$ give
 $$\ell f_1(a)<\sqrt{D(2k-T-u)}+D/(2\sqrt r),\qquad
 \ell f_2(a)<\sqrt{D(2k-T-u)}+BD/[g(2g-2)].$$
-Fix relaxed $y,T$ and multiply both sides by $\sqrt u$. The left sides do not increase, and the right sides do not decrease since $u\le k-T$. Use $u=\min(k-T,\ell/g)$. As $\ell$ increases, $u$ does not decrease while $a=u/\ell,D$ do not increase. Relax $r\le\ell+c_0$ on the left. Then $\ell/(1+(\ell+c_0)a)$ does not decrease since $1+c_0a>0$. Use the lower limit for $r$ on the right, applying the second test only when its left side starts nonnegative. It suffices to check minimum $\ell$.
+Fix relaxed $y,T$ and multiply both sides by $\sqrt u$. The left sides do not increase, and the right sides do not decrease since $u\le k-T$. Use $u=\min(k-T,\ell/g)$. As $\ell$ increases, $u$ does not decrease while $a=u/\ell,D$ do not increase. On the left use $r\le\ell+c_0$, where here $c_0=2h-2$ if $h>0$ and $c_0=-1$ otherwise, by JE3. Then $\ell/(1+(\ell+c_0)a)$ does not decrease since $1+c_0a>0$. Use the lower limit for $r$ on the right, applying the second test only when its left side starts nonnegative. It suffices to check minimum $\ell$.
 
 ## JE6 Residual certificate
 

@@ -1,4 +1,5 @@
 from pathlib import Path
+from schedules import schedule, check_windows
 import json
 from fractions import Fraction as F
 root=Path(__file__).resolve().parent
@@ -29,6 +30,8 @@ def check(name,items):
     rec=json.loads((root/'logs'/(name+'.json')).read_text('utf8'))
     assert rec['exit']==0
     lines=[line.split() for line in rec['stdout'].splitlines() if line.strip()]
+    calls=schedule(root/(name+".py"))
+    assert len(calls)==len(lines),name
     pos=0
     for k,n,r in items:
         g=F(k-1,k)
@@ -36,13 +39,15 @@ def check(name,items):
             p=0
             while p<1:
                 a,b,c,d,e,f,x,y,count=map(F,lines[pos])
-                assert (a,b,c,d,e,f,x)==(k,F(n,k),g,F(end,100),100,j,p) and p<y<=1 and count>0,(name,pos,lines[pos])
+                assert (a,b,c,d,e,f,x)==(k,F(n,k),g,F(end,100),100,j,p) and p<y<=1 and count>0 and count.denominator==1,(name,pos,lines[pos])
+                assert k<=n<=r and tuple(calls[pos])==(a,b,c,d,e,f,r,x,y),(name,pos,r,calls[pos])
                 p=y;pos+=1
             g=F(end,100)
     assert pos==len(lines)
     return pos
 if __name__=='__main__':
     assert __debug__
+    print(check_windows(bands),"distinct rank-dimension pairs")
     total=0
     for name,items in bands.items():
         total+=check(name,items)

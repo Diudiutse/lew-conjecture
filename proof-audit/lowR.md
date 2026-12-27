@@ -28,7 +28,7 @@ For $z\ge400$ and $p\le a/5$, the residual head is at most $a/5+9$, $X_1\le a/5+
 
 ## LR6 Exterior block
 
-Suppose $c,d\ge60$. If the second clique leaves $e\le12$ after deleting $Q$, then $p\ge47$ and $z<33$ would leave $z+e<45$ for four ridges, contradicting LR2. For $q\ge k$ add $S$ to obtain $y\ge29$, so SPLIT gives $F=9$. For $e\ge13,c<120$ the proj16.work routine checks DSX3 for each $d$ from 60 to $c+19$, then uses the fixed spectral cap and decreasing errors from $c+20$, obtaining exterior loss eight. For $c\ge120,d\le c-18$ use $(c-16)^2+8(c-1)\le(c-10)^2$. Otherwise $H\le c-12+24/(c-11)$ and the remaining DSX3 errors including this fraction sum to at most $24/109+136/108+240/(103\cdot83)<2$, giving loss ten.
+Suppose $c,d\ge60$. If the second clique leaves $e\le12$ after deleting $Q$, then $z<33$ would imply $p=a-z\ge47$ and leave $z+e<45$ uncovered faces for four ridges, contradicting LR2. For $q\ge k$ add $S$ to obtain $y\ge29$, so SPLIT gives $F=9$. For $e\ge13,c<120$ the proj16.work routine checks DSX3 for each $d$ from 60 to $c+19$, then uses the fixed spectral cap and decreasing errors from $c+20$, obtaining exterior loss eight. For $c\ge120,d\le c-18$ use $(c-16)^2+8(c-1)\le(c-10)^2$. Otherwise $H\le c-12+24/(c-11)$ and the remaining DSX3 errors including this fraction sum to at most $24/109+136/108+240/(103\cdot83)<2$, giving loss ten.
 
 ## LR7 Lower range program
 
